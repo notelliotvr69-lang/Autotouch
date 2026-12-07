@@ -14,10 +14,16 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
-      - name: Checkout
+      - name: Checkout app
         uses: actions/checkout@v4
+      - name: Checkout Stockfish source
+        uses: actions/checkout@v4
+        with:
+          repository: official-stockfish/Stockfish
+          path: stockfish-src
+          fetch-depth: 1
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -27,20 +33,32 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Set up Android SDK
+      - name: Set up Android SDK and NDK
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
-      - name: Install Android SDK platform
+      - name: Install Android SDK platform and NDK
         shell: bash
         run: |
-          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "$SDKMANAGER" ]; then
-            SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
-          fi
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
           test -x "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses >/dev/null || true
-          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
+      - name: Build Stockfish for Android ARM64
+        working-directory: stockfish-src/src
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
+          export PATH="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH"
+          make net
+          make -j2 build ARCH=armv8 COMP=ndk
+          llvm-strip stockfish
+          mkdir -p ../../ChessBubble/app/src/main/assets/engine
+          cp stockfish ../../ChessBubble/app/src/main/assets/engine/stockfish
+      - name: Include Stockfish GPL license and source notice
+        run: |
+          mkdir -p ChessBubble/app/src/main/assets/engine
+          cp stockfish-src/Copying.txt ChessBubble/app/src/main/assets/engine/Copying.txt
+          printf '%s\n' "Stockfish source: https://github.com/official-stockfish/Stockfish" "This APK includes a Stockfish ARM64 binary built from the source checked out by this workflow. Stockfish is licensed under GPL-3.0. The corresponding source is available at the URL above." > ChessBubble/app/src/main/assets/engine/SOURCE.txt
       - name: Build debug APK
         working-directory: ChessBubble
         run: gradle --no-daemon --stacktrace assembleDebug
