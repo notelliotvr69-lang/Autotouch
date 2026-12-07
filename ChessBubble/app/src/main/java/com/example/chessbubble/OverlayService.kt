@@ -88,9 +88,17 @@ class OverlayService : Service() {
             setTextColor(0xFFFFFFFF.toInt())
         })
         content.addView(TextView(this).apply {
-            text = "\nFloating panel is running.\n\nMode: offline / demo analysis\nBoard: not set\nEngine: not connected yet\n\nNext: add a position editor and local Stockfish engine."
+            text = "\nOffline practice panel.\n\nStockfish analysis is available in the main app. Open it to enter a FEN position and analyze it locally."
             textSize = 14f
             setTextColor(0xFFE5E7EB.toInt())
+        })
+        content.addView(Button(this).apply {
+            text = "Open chess analysis"
+            setOnClickListener {
+                val launch = packageManager.getLaunchIntentForPackage(packageName)
+                launch?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                if (launch != null) startActivity(launch)
+            }
         })
         content.addView(Button(this).apply {
             text = "Minimize"
