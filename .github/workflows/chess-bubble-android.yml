@@ -47,8 +47,8 @@ jobs:
       - name: Build Stockfish for Android ARM64
         working-directory: stockfish-src/src
         run: |
-          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
-          export PATH="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH"
+          export ANDROID_NDK="$ANDROID_HOME/ndk/27.2.12479018"
+          export PATH="$ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH"
           make net
           make -j2 build ARCH=armv8 COMP=ndk
           llvm-strip stockfish
