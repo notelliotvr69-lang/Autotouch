@@ -58,7 +58,7 @@ object PhoneHostStreamClient {
     private fun createDecoder(surface: Surface) {
         try { decoder?.stop(); decoder?.release() } catch (_: Exception) {}
         decoder = try {
-            val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, 1280, 720)
+            val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, 960, 540)
             MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_VIDEO_AVC).apply {
                 configure(format, surface, null, 0)
                 start()
