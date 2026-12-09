@@ -81,7 +81,8 @@ public final class HostService extends Service {
         }catch(Exception e){updateNotification("Host error: "+safe(e));stopSelf();}
     }
     private void acceptClients(){
-        while(running.get())try{
+        while(running.get()){
+        try{
             Socket socket=controlServer.accept();
             socket.setSoTimeout(0);
             socket.setKeepAlive(true);
@@ -186,7 +187,7 @@ public final class HostService extends Service {
                     if(data!=null&&info.size>0){
                         byte[] bytes=new byte[info.size];data.position(info.offset);data.limit(info.offset+info.size);data.get(bytes);
                         if((info.flags&MediaCodec.BUFFER_FLAG_CODEC_CONFIG)!=0)sendFragments(videoSocket,bytes,clientAddress,4768,-1);
-                        else { sendFragments(videoSocket,bytes,clientAddress,4768,frame++); encodedFrames.incrementAndGet(); }
+                        else if(clientAddress!=null) { sendFragments(videoSocket,bytes,clientAddress,4768,frame++); encodedFrames.incrementAndGet(); }
                     }
                 }finally{
                     // Always return the encoder buffer, even if a UDP send fails.
@@ -204,7 +205,7 @@ public final class HostService extends Service {
         double seconds=Math.max(0.001,(now-statsWindowStartMs)/1000.0);
         double fps=(frames-statsFramesStart)/seconds;
         double mbps=((bytes-statsBytesStart)*8.0/seconds)/1_000_000.0;
-        String message=String.format(java.util.Locale.US,"Stream %dx%d • %.1f FPS • %.2f Mbps • send errors %d",VIDEO_WIDTH,VIDEO_HEIGHT,fps,mbps,videoSendErrors.get());
+        String message=String.format(java.util.Locale.US,"Stream %dx%d • %.1f forwarded FPS • %.2f Mbps • send errors %d",VIDEO_WIDTH,VIDEO_HEIGHT,fps,mbps,videoSendErrors.get());
         statsWindowStartMs=now;statsFramesStart=frames;statsBytesStart=bytes;
         updateNotification(message);
     }
