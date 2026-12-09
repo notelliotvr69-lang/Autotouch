@@ -14,6 +14,7 @@ import java.net.*;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * VRFlex phone host: TCP control (4765), H.264 video datagrams (4768),
@@ -30,6 +31,13 @@ public final class HostService extends Service {
     public static final String EXTRA_HOST_STATUS="host_status";
     private static final int NOTIFICATION_ID=4765;
     private final AtomicBoolean running=new AtomicBoolean(false);
+    // Conservative first-pass settings for mid-range Android phones on Wi-Fi.
+    private static final int VIDEO_WIDTH=960, VIDEO_HEIGHT=540, VIDEO_FPS=45, VIDEO_BITRATE=3_500_000;
+    private final AtomicLong encodedFrames=new AtomicLong();
+    private final AtomicLong sentVideoBytes=new AtomicLong();
+    private final AtomicLong videoSendErrors=new AtomicLong();
+    private long statsWindowStartMs=SystemClock.elapsedRealtime();
+    private long statsFramesStart=0, statsBytesStart=0;
     private ServerSocket controlServer;
     private DatagramSocket videoSocket, audioSocket, poseSocket;
     private volatile InetAddress clientAddress;
@@ -92,7 +100,7 @@ public final class HostService extends Service {
                 org.json.JSONObject msg=new org.json.JSONObject(line);
                 String type=msg.optString("type");
                 if("hello".equals(type)){
-                    out.write(new org.json.JSONObject().put("type","welcome").put("protocol",1).put("video_port",4768).put("audio_port",4767).put("pose_port",4766).put("video_codec","h264").put("video_width",1280).put("video_height",720).toString());out.newLine();out.flush();
+                    out.write(new org.json.JSONObject().put("type","welcome").put("protocol",1).put("video_port",4768).put("audio_port",4767).put("pose_port",4766).put("video_codec","h264") .put("video_width",VIDEO_WIDTH).put("video_height",VIDEO_HEIGHT).put("video_fps",VIDEO_FPS).toString());out.newLine();out.flush();
                     sendCodecConfig();
                     updateNotification("Quest connected • H.264 video and PCM audio stream active");
                 }else if("launch".equals(type)){
@@ -141,17 +149,16 @@ public final class HostService extends Service {
             // Apply saved VRFlex arm reach/position settings and publish the normalized packet
             // to the in-app runtime adapter. This does not inject input into unrelated apps.
             TrackingProcessor.process(this,incoming,latestPosePackets);
-            if(latestPosePackets==1 || latestPosePackets%120==0)
-                updateNotification("Host streaming • tracking packets: "+latestPosePackets);
+            if(latestPosePackets==1) updateNotification("Quest tracking connected");
         }catch(Exception e){if(running.get())updateNotification("Pose channel: "+safe(e));}
     }
     private void startVideo()throws Exception{
-        final int width=1280,height=720,dpi=getResources().getDisplayMetrics().densityDpi;
+        final int width=VIDEO_WIDTH,height=VIDEO_HEIGHT,dpi=getResources().getDisplayMetrics().densityDpi;
         MediaFormat format=MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC,width,height);
         format.setInteger(MediaFormat.KEY_COLOR_FORMAT,MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface);
-        format.setInteger(MediaFormat.KEY_BIT_RATE,6_000_000);
-        format.setInteger(MediaFormat.KEY_FRAME_RATE,60);
-        format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL,1);
+        format.setInteger(MediaFormat.KEY_BIT_RATE,VIDEO_BITRATE);
+        format.setInteger(MediaFormat.KEY_FRAME_RATE,VIDEO_FPS);
+        format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL,2);
         videoEncoder=MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC);
         videoEncoder.configure(format,null,null,MediaCodec.CONFIGURE_FLAG_ENCODE);
         android.view.Surface surface=videoEncoder.createInputSurface();
@@ -178,14 +185,28 @@ public final class HostService extends Service {
                     ByteBuffer data=videoEncoder.getOutputBuffer(index);
                     if(data!=null&&info.size>0){
                         byte[] bytes=new byte[info.size];data.position(info.offset);data.limit(info.offset+info.size);data.get(bytes);
-                        if((info.flags&MediaCodec.BUFFER_FLAG_CODEC_CONFIG)!=0)sendFragments(videoSocket,bytes,clientAddress,4768,-1);else sendFragments(videoSocket,bytes,clientAddress,4768,frame++);
+                        if((info.flags&MediaCodec.BUFFER_FLAG_CODEC_CONFIG)!=0)sendFragments(videoSocket,bytes,clientAddress,4768,-1);
+                        else { sendFragments(videoSocket,bytes,clientAddress,4768,frame++); encodedFrames.incrementAndGet(); }
                     }
                 }finally{
                     // Always return the encoder buffer, even if a UDP send fails.
                     videoEncoder.releaseOutputBuffer(index,false);
                 }
             }
-        }catch(Exception e){if(running.get())updateNotification("Video encoder: "+safe(e));}
+        }catch(Exception e){if(running.get()){videoSendErrors.incrementAndGet();updateNotification("Video encoder: "+safe(e));}}
+            reportVideoStats();
+        }
+    }
+    private void reportVideoStats(){
+        long now=SystemClock.elapsedRealtime();
+        if(now-statsWindowStartMs<5000)return;
+        long frames=encodedFrames.get(),bytes=sentVideoBytes.get();
+        double seconds=Math.max(0.001,(now-statsWindowStartMs)/1000.0);
+        double fps=(frames-statsFramesStart)/seconds;
+        double mbps=((bytes-statsBytesStart)*8.0/seconds)/1_000_000.0;
+        String message=String.format(java.util.Locale.US,"Stream %dx%d • %.1f FPS • %.2f Mbps • send errors %d",VIDEO_WIDTH,VIDEO_HEIGHT,fps,mbps,videoSendErrors.get());
+        statsWindowStartMs=now;statsFramesStart=frames;statsBytesStart=bytes;
+        updateNotification(message);
     }
     private void startAudio(){
         if(Build.VERSION.SDK_INT<29)return;
@@ -220,6 +241,7 @@ public final class HostService extends Service {
             h.putInt(0x56465831).putInt(sequence).putShort((short)i).putShort((short)count);
             System.arraycopy(bytes,start,packet,12,len);
             socket.send(new DatagramPacket(packet,packet.length,address,port));
+            if(port==4768)sentVideoBytes.addAndGet(packet.length);
         }
     }
     private void createChannel(){
