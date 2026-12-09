@@ -169,7 +169,8 @@ public final class HostService extends Service {
     }
     private void drainVideo(){
         MediaCodec.BufferInfo info=new MediaCodec.BufferInfo();int frame=0;
-        while(running.get())try{
+        while(running.get()){
+            try{
             int index=videoEncoder.dequeueOutputBuffer(info,10_000);
             if(index==MediaCodec.INFO_OUTPUT_FORMAT_CHANGED){
                 MediaFormat outputFormat=videoEncoder.getOutputFormat();
