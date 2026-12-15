@@ -38,7 +38,15 @@ jobs:
           set -euo pipefail
           test -s MoonlitV2.apk
           mkdir -p decompiled
+          set +e
           /tmp/jadx/bin/jadx --show-bad-code --deobf -d decompiled MoonlitV2.apk
+          jadx_status=$?
+          set -e
+          if [ "$jadx_status" -ne 0 ]; then
+            echo "JADX reported recoverable decompilation errors (exit $jadx_status); preserving and uploading the sources it produced."
+            test -d decompiled
+            find decompiled -type f -name '*.java' -print -quit | grep -q .
+          fi
 
       - name: Upload reconstructed Java sources
         uses: actions/upload-artifact@v4
