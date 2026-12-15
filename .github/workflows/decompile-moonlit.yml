@@ -45,7 +45,9 @@ jobs:
           if [ "$jadx_status" -ne 0 ]; then
             echo "JADX reported recoverable decompilation errors (exit $jadx_status); preserving and uploading the sources it produced."
             test -d decompiled
-            find decompiled -type f -name '*.java' -print -quit | grep -q .
+            java_count=$(find decompiled -type f -name '*.java' | wc -l)
+          echo "Recovered Java source files: $java_count"
+          test "$java_count" -gt 0
           fi
 
       - name: Upload reconstructed Java sources
