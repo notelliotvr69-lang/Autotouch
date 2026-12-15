@@ -1,0 +1,49 @@
+name: Decompile MoonlitV2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "MoonlitV2.apk"
+      - ".github/workflows/decompile-moonlit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Download JADX
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 \
+            https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip \
+            -o /tmp/jadx.zip
+          mkdir -p /tmp/jadx
+          unzip -q /tmp/jadx.zip -d /tmp/jadx
+
+      - name: Decompile APK
+        run: |
+          set -euo pipefail
+          test -s MoonlitV2.apk
+          mkdir -p decompiled
+          /tmp/jadx/bin/jadx --show-bad-code --deobf -d decompiled MoonlitV2.apk
+
+      - name: Upload reconstructed Java sources
+        uses: actions/upload-artifact@v4
+        with:
+          name: MoonlitV2-decompiled-source
+          path: decompiled/
+          if-no-files-found: error
+          retention-days: 14
