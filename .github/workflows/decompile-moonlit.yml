@@ -9,7 +9,7 @@ on:
       - ".github/workflows/decompile-moonlit.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -74,3 +74,15 @@ jobs:
           path: MoonlitV2-PullMod-test.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish stable APK download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: moonlit-pullmod-latest
+          name: Moonlit Pull Mod latest test build
+          body: "Latest automated MoonlitV2 Pull Mod test build. The APK is signed with a generated test key."
+          files: MoonlitV2-PullMod-test.apk
+          overwrite_files: true
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
