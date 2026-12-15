@@ -33,7 +33,7 @@ jobs:
           mkdir -p /tmp/jadx
           unzip -q /tmp/jadx.zip -d /tmp/jadx
 
-      - name: Decompile APK
+      - name: Decompile APK with JADX
         run: |
           set -euo pipefail
           test -s MoonlitV2.apk
@@ -42,18 +42,25 @@ jobs:
           /tmp/jadx/bin/jadx --show-bad-code --deobf -d decompiled MoonlitV2.apk
           jadx_status=$?
           set -e
-          if [ "$jadx_status" -ne 0 ]; then
-            echo "JADX reported recoverable decompilation errors (exit $jadx_status); preserving and uploading the sources it produced."
-            test -d decompiled
-            java_count=$(find decompiled -type f -name '*.java' | wc -l)
+          java_count=$(find decompiled -type f -name '*.java' | wc -l)
+          echo "JADX exit status: $jadx_status"
           echo "Recovered Java source files: $java_count"
           test "$java_count" -gt 0
-          fi
 
-      - name: Upload reconstructed Java sources
+      - name: Decode APK with apktool (smali/resources)
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 \
+            https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar \
+            -o /tmp/apktool.jar
+          java -jar /tmp/apktool.jar d -f MoonlitV2.apk -o apktool-decoded
+
+      - name: Upload reconstructed sources and smali
         uses: actions/upload-artifact@v4
         with:
-          name: MoonlitV2-decompiled-source
-          path: decompiled/
+          name: MoonlitV2-analysis-bundle
+          path: |
+            decompiled/
+            apktool-decoded/
           if-no-files-found: error
           retention-days: 14
