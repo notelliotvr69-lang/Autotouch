@@ -54,11 +54,12 @@ jobs:
 
       - name: Set up Android build tools
         uses: android-actions/setup-android@v3
+        with:
+          packages: "build-tools;35.0.0"
 
       - name: Align and sign APK
         run: |
           set -euo pipefail
-          sdkmanager "build-tools;35.0.0"
           BT="$ANDROID_HOME/build-tools/35.0.0"
           "$BT/zipalign" -p -f 4 MoonlitV2-patched-unsigned.apk MoonlitV2-patched-aligned.apk
           keytool -genkeypair -v -keystore /tmp/moonlit-test.keystore -storepass changeit -keypass changeit -alias moonlit-test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Moonlit Test,O=Local Build,C=US"
