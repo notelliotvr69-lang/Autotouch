@@ -1,4 +1,4 @@
-name: Decompile MoonlitV2
+name: Build patched MoonlitV2
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  decompile:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,43 +24,52 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Download JADX
+      - name: Decode APK with apktool
         run: |
           set -euo pipefail
-          curl -L --fail --retry 3 \
-            https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip \
-            -o /tmp/jadx.zip
-          mkdir -p /tmp/jadx
-          unzip -q /tmp/jadx.zip -d /tmp/jadx
-
-      - name: Decompile APK with JADX
-        run: |
-          set -euo pipefail
-          test -s MoonlitV2.apk
-          mkdir -p decompiled
-          set +e
-          /tmp/jadx/bin/jadx --show-bad-code --deobf -d decompiled MoonlitV2.apk
-          jadx_status=$?
-          set -e
-          java_count=$(find decompiled -type f -name '*.java' | wc -l)
-          echo "JADX exit status: $jadx_status"
-          echo "Recovered Java source files: $java_count"
-          test "$java_count" -gt 0
-
-      - name: Decode APK with apktool (smali/resources)
-        run: |
-          set -euo pipefail
-          curl -L --fail --retry 3 \
-            https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar \
-            -o /tmp/apktool.jar
+          curl -L --fail --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o /tmp/apktool.jar
           java -jar /tmp/apktool.jar d -f MoonlitV2.apk -o apktool-decoded
 
-      - name: Upload reconstructed sources and smali
+      - name: Patch Pull Mod sequence
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("apktool-decoded/smali_classes4/dev/delta/quest/DeltaService.smali")
+          s = p.read_text()
+          old = r'''    const-string v4, "setprop debug.oculus.headlock 1; i=1; while [ $i -lt 5 ]; do setprop debug.oculus.headlock.translation.z -$(awk -v i=$i \'BEGIN {print i * 0.5}\'); i=$((i + 1)); done; setprop debug.oculus.headlock.translation.z 999999; setprop debug.oculus.headlock 0"'''
+          new = r'''    const-string v4, "setprop debug.oculus.headlock 1; setprop debug.oculus.headlock.translation.z -0.5; setprop debug.oculus.headlock.translation.z -1.0; setprop debug.oculus.headlock.translation.z -1.5; setprop debug.oculus.headlock.translation.z -2.0; setprop debug.oculus.headlock.translation.z 999999; setprop debug.oculus.headlock 0"'''
+          count = s.count(old)
+          if count != 1:
+              raise SystemExit(f"Expected exactly one Pull Mod command, found {count}; refusing to build.")
+          p.write_text(s.replace(old, new))
+          print("Patched Pull Mod: four explicit movement stages; both grip codes remain enabled.")
+          PY
+          grep -n -A2 -B2 'translation.z -0.5' apktool-decoded/smali_classes4/dev/delta/quest/DeltaService.smali
+
+      - name: Rebuild APK
+        run: |
+          set -euo pipefail
+          java -jar /tmp/apktool.jar b apktool-decoded -o MoonlitV2-patched-unsigned.apk
+
+      - name: Set up Android build tools
+        uses: android-actions/setup-android@v3
+
+      - name: Align and sign APK
+        run: |
+          set -euo pipefail
+          sdkmanager "build-tools;35.0.0"
+          BT="$ANDROID_HOME/build-tools/35.0.0"
+          "$BT/zipalign" -p -f 4 MoonlitV2-patched-unsigned.apk MoonlitV2-patched-aligned.apk
+          keytool -genkeypair -v -keystore /tmp/moonlit-test.keystore -storepass changeit -keypass changeit -alias moonlit-test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Moonlit Test,O=Local Build,C=US"
+          "$BT/apksigner" sign --ks /tmp/moonlit-test.keystore --ks-key-alias moonlit-test --ks-pass pass:changeit --key-pass pass:changeit --out MoonlitV2-PullMod-test.apk MoonlitV2-patched-aligned.apk
+          "$BT/apksigner" verify --verbose MoonlitV2-PullMod-test.apk
+          sha256sum MoonlitV2-PullMod-test.apk
+
+      - name: Upload test APK
         uses: actions/upload-artifact@v4
         with:
-          name: MoonlitV2-analysis-bundle
-          path: |
-            decompiled/
-            apktool-decoded/
+          name: MoonlitV2-PullMod-test
+          path: MoonlitV2-PullMod-test.apk
           if-no-files-found: error
           retention-days: 14
