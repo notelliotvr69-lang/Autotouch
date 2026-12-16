@@ -42,6 +42,12 @@ jobs:
             echo
             echo "=== App package / manifest / entry points ==="
             grep -nE 'package=|activity|service|uses-permission' decoded/AndroidManifest.xml || true
+            echo
+            echo "=== AdbManager event-reader method bytecode ==="
+            sed -n '/.method.*startEventReader/,/.end method/p' decoded/smali_classes4/dev/delta/quest/AdbManager.smali || true
+            echo
+            echo "=== AdbManager connect host assignments ==="
+            grep -n -A110 -B8 'connect(Ljava/lang/String;' decoded/smali_classes4/dev/delta/quest/AdbManager.smali | head -n 150 || true
           } | tee moonlit-inspection.txt
 
       - name: Publish inspection report to repository
