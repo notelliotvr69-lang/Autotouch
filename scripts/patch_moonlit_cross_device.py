@@ -93,10 +93,6 @@ replacement = """.method private connectBlocking()V
     iget v3, p0, Ldev/delta/quest/AdbManager;->pairingPort:I
     if-lez v3, :skip_pair
     iget-object v4, p0, Ldev/delta/quest/AdbManager;->pairingCode:Ljava/lang/String;
-    const-string v5, "\\d{6}"
-    invoke-virtual {v4, v5}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-    move-result v5
-    if-eqz v5, :skip_pair
     invoke-virtual {v1, v2, v3, v4}, Ldev/delta/quest/AdbManager$OcularManager;->pair(Ljava/lang/String;ILjava/lang/String;)Z
     move-result v5
 
