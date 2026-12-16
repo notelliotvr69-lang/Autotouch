@@ -69,6 +69,7 @@ end += len(".end method")
 method = s[start:end]
 count = method.count("if-eqz p5")
 if count != 2:
+    print("CONNECT OVERLOAD FOR DIAGNOSIS:\\n" + method)
     raise SystemExit(f"Expected two pairing-code null checks, found {count}; refusing unsafe patch")
 method = method.replace("if-eqz p5", "if-nez p5")
 s = s[:start] + method + s[end:]
