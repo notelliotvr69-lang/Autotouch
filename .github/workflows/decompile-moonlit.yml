@@ -8,6 +8,7 @@ on:
       - "MoonlitV2.apk"
       - ".github/workflows/decompile-moonlit.yml"
       - "scripts/patch_moonlit_cross_device.py"
+      - "scripts/patch_moonlit_performance.py"
 
 permissions:
   contents: write
@@ -53,6 +54,13 @@ jobs:
           print("Patched Pull Mod: four explicit movement stages; both grip codes remain enabled.")
           PY
           grep -n -A2 -B2 'translation.z -0.5' apktool-decoded/smali_classes4/dev/delta/quest/DeltaService.smali
+
+      - name: Reduce menu rendering and theme-update spikes
+        run: |
+          set -euo pipefail
+          python3 scripts/patch_moonlit_performance.py
+          grep -n -A8 -B3 'postDelayed' apktool-decoded/smali_classes4/dev/delta/quest/StarfieldView.smali | head -n 20
+          grep -n -A14 -B3 'applyMoonlitTheme' apktool-decoded/smali_classes4/dev/delta/quest/MainActivity\$44.smali | head -n 24
 
       - name: Rebuild APK
         run: |
