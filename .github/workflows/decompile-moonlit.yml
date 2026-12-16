@@ -30,6 +30,12 @@ jobs:
           curl -L --fail --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o /tmp/apktool.jar
           java -jar /tmp/apktool.jar d -f MoonlitV2.apk -o apktool-decoded
 
+      - name: Patch Moonlit cross-device ADB
+        run: |
+          set -euo pipefail
+          python3 scripts/patch_moonlit_cross_device.py
+          grep -n -A3 -B2 'mAdbDaemonDiscoveredListener' apktool-decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali | tail -n 12
+
       - name: Patch Pull Mod sequence
         run: |
           set -euo pipefail
