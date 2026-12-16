@@ -50,6 +50,26 @@ jobs:
             grep -n -A110 -B8 'connect(Ljava/lang/String;' decoded/smali_classes4/dev/delta/quest/AdbManager.smali | head -n 150 || true
           } | tee moonlit-inspection.txt
 
+      - name: Decompile app-owned Java sources for menu performance review
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 https://github.com/skylot/jadx/releases/download/v1.5.1/jadx-1.5.1.zip -o /tmp/jadx.zip
+          mkdir -p /tmp/jadx
+          unzip -q /tmp/jadx.zip -d /tmp/jadx
+          chmod +x /tmp/jadx/bin/jadx
+          /tmp/jadx/bin/jadx --show-bad-code -d jadx-src MoonlitV2.apk
+          {
+            echo "=== App-owned source inventory ==="
+            find jadx-src/sources/dev/delta/quest -type f -name '*.java' | sort
+            echo
+            echo "=== UI timers, handlers, polling, rendering and collection hot spots ==="
+            grep -RniE 'Handler|postDelayed|scheduleAtFixedRate|scheduleWithFixedDelay|while *\\(|for *\\(|TimerTask|runOnUiThread|invalidate\\(|requestLayout\\(|notifyDataSetChanged|RecyclerView|ValueAnimator|ObjectAnimator|Thread\\.sleep|new Thread|Executors\\.' jadx-src/sources/dev/delta/quest --include='*.java' | head -n 1000 || true
+            echo
+            echo "=== Main activities and menu/controller classes ==="
+            grep -RnlE 'extends (Activity|AppCompatActivity)|extends (Service)|setContentView|Menu|Overlay|Controller' jadx-src/sources/dev/delta/quest --include='*.java' | sort
+          } | tee moonlit-performance-review.txt
+          cat moonlit-performance-review.txt >> moonlit-inspection.txt
+
       - name: Publish inspection report to repository
         uses: actions/github-script@v7
         with:
