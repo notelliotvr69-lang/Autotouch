@@ -57,7 +57,7 @@ jobs:
           mkdir -p /tmp/jadx
           unzip -q /tmp/jadx.zip -d /tmp/jadx
           chmod +x /tmp/jadx/bin/jadx
-          /tmp/jadx/bin/jadx --show-bad-code -d jadx-src MoonlitV2.apk
+          /tmp/jadx/bin/jadx --show-bad-code -d jadx-src MoonlitV2.apk || echo 'JADX reported recoverable decompilation errors; continuing with successfully recovered sources.'
           {
             echo "=== App-owned source inventory ==="
             find jadx-src/sources/dev/delta/quest -type f -name '*.java' | sort
