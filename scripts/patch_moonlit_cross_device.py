@@ -68,9 +68,9 @@ if end < 0:
 end += len(".end method")
 method = s[start:end]
 count = method.count("if-eqz p5")
-if count != 2:
+if count != 1:
     print("CONNECT OVERLOAD FOR DIAGNOSIS:\\n" + method)
-    raise SystemExit(f"Expected two pairing-code null checks, found {count}; refusing unsafe patch")
+    raise SystemExit(f"Expected one pairing-code null check, found {count}; refusing unsafe patch")
 method = method.replace("if-eqz p5", "if-nez p5")
 s = s[:start] + method + s[end:]
 adb.write_text(s)
@@ -105,10 +105,13 @@ replacement = """.method private connectBlocking()V
     invoke-virtual {v1, v2, v3, v4}, Ldev/delta/quest/AdbManager$OcularManager;->autoConnect(Landroid/content/Context;J)Z
     move-result v5
     :try_end_init
-    .catch Ljava/lang/Exception; {:try_start_init .. :try_end_init} :fallback_pair
+    .catch Ljava/lang/Exception; {:try_start_init .. :try_end_init} :catch_discovery
 
     if-nez v5, :connected_ready
     goto :fallback_pair
+
+    :catch_discovery
+    move-exception v5
 
     :fallback_pair
     :try_start_pair
