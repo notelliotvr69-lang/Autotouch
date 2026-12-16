@@ -42,39 +42,10 @@ if n != 1:
 mdns.write_text(s)
 print("Patched mDNS: remote Quest addresses are accepted.")
 
-# 2) Correct the reversed null check that discarded a real six-digit pairing code.
+# 2) Keep the existing six-digit pairing-code handling unchanged. The
+# compiled bytecode already trims non-null codes and maps null to empty.
 adb = root / "smali_classes4/dev/delta/quest/AdbManager.smali"
 s = adb.read_text()
-pat = re.compile(r"(?ms)(^\.method public synchronized connect\(Ldev/delta/quest/AdbManager\\$ConnectionCallback;Ljava/lang/String;II Ljava/lang/String;\)V.*?^\.end method)")
-# Match the actual descriptor without whitespace (spaces are not legal in descriptors).
-lines = s.splitlines(keepends=True)
-line_offsets = []
-offset = 0
-for line in lines:
-    line_offsets.append(offset)
-    offset += len(line)
-method_line = next((i for i, line in enumerate(lines)
-                    if line.startswith(".method")
-                    and "connect(" in line
-                    and "ConnectionCallback;" in line
-                    and "Ljava/lang/String;II" in line), None)
-if method_line is None:
-    headers = [line.strip() for line in lines if line.startswith(".method") and "connect(" in line]
-    raise SystemExit("Could not locate custom ADB connect overload. Found: " + repr(headers[:20]))
-start = line_offsets[method_line]
-end = s.find(".end method", start)
-if end < 0:
-    raise SystemExit("Could not find end of custom ADB connect overload")
-end += len(".end method")
-method = s[start:end]
-count = method.count("if-eqz p5")
-if count != 1:
-    print("CONNECT OVERLOAD FOR DIAGNOSIS:\\n" + method)
-    raise SystemExit(f"Expected one pairing-code null check, found {count}; refusing unsafe patch")
-method = method.replace("if-eqz p5", "if-nez p5")
-s = s[:start] + method + s[end:]
-adb.write_text(s)
-print("Patched pairing-code null check.")
 
 # 3) Discover the Quest automatically via mDNS, then use the discovered host
 # for the existing pairing-port/code and ADB-port flow. No host/IP field is added.
