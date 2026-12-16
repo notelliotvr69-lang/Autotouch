@@ -9,7 +9,7 @@ on:
       - ".github/workflows/inspect-moonlit.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   inspect:
@@ -43,6 +43,33 @@ jobs:
             echo "=== App package / manifest / entry points ==="
             grep -nE 'package=|activity|service|uses-permission' decoded/AndroidManifest.xml || true
           } | tee moonlit-inspection.txt
+
+      - name: Publish inspection report to repository
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const content = fs.readFileSync('moonlit-inspection.txt', 'utf8');
+            const path = 'moonlit-inspection.txt';
+            let sha;
+            try {
+              const existing = await github.rest.repos.getContent({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path
+              });
+              sha = existing.data.sha;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            await github.rest.repos.createOrUpdateFileContents({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path,
+              message: 'Add Moonlit APK inspection report',
+              content: Buffer.from(content).toString('base64'),
+              ...(sha ? { sha } : {})
+            });
 
       - name: Upload inspection report
         uses: actions/upload-artifact@v4
