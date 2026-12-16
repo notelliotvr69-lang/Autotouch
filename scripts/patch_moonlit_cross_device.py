@@ -47,10 +47,21 @@ adb = root / "smali_classes4/dev/delta/quest/AdbManager.smali"
 s = adb.read_text()
 pat = re.compile(r"(?ms)(^\.method public synchronized connect\(Ldev/delta/quest/AdbManager\\$ConnectionCallback;Ljava/lang/String;II Ljava/lang/String;\)V.*?^\.end method)")
 # Match the actual descriptor without whitespace (spaces are not legal in descriptors).
-match = re.search(r"(?m)^\\.method [^\\n]*connect\\(Ldev/delta/quest/AdbManager\\$ConnectionCallback;Ljava/lang/String;II", s)
-if not match:
-    raise SystemExit("Could not locate custom ADB connect overload")
-start = match.start()
+lines = s.splitlines(keepends=True)
+line_offsets = []
+offset = 0
+for line in lines:
+    line_offsets.append(offset)
+    offset += len(line)
+method_line = next((i for i, line in enumerate(lines)
+                    if line.startswith(".method")
+                    and "connect(" in line
+                    and "ConnectionCallback;" in line
+                    and "Ljava/lang/String;II" in line), None)
+if method_line is None:
+    headers = [line.strip() for line in lines if line.startswith(".method") and "connect(" in line]
+    raise SystemExit("Could not locate custom ADB connect overload. Found: " + repr(headers[:20]))
+start = line_offsets[method_line]
 end = s.find(".end method", start)
 if end < 0:
     raise SystemExit("Could not find end of custom ADB connect overload")
