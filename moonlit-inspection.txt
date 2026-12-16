@@ -1,0 +1,968 @@
+=== Exact loopback / wildcard / socket references ===
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:71:.field private final mSocket:Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:168:    new-instance v1, Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:170:    invoke-direct {v1, p1, p2}, Ljava/net/Socket;-><init>(Ljava/lang/String;I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:172:    iput-object v1, p0, Lio/github/muntashirakon/adb/AdbConnection;->mSocket:Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:180:    iget-object v1, p0, Lio/github/muntashirakon/adb/AdbConnection;->mSocket:Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:182:    invoke-virtual {v1}, Ljava/net/Socket;->getInputStream()Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:189:    iget-object v1, p0, Lio/github/muntashirakon/adb/AdbConnection;->mSocket:Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:191:    invoke-virtual {v1}, Ljava/net/Socket;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:198:    iget-object v1, p0, Lio/github/muntashirakon/adb/AdbConnection;->mSocket:Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:202:    invoke-virtual {v1, v2}, Ljava/net/Socket;->setTcpNoDelay(Z)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:648:    iget-object v0, p0, Lio/github/muntashirakon/adb/AdbConnection;->mSocket:Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:650:    invoke-virtual {v0}, Ljava/net/Socket;->close()V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:876:    iget-object v0, p0, Lio/github/muntashirakon/adb/AdbConnection;->mSocket:Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:878:    invoke-virtual {v0}, Ljava/net/Socket;->isClosed()Z
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:884:    iget-object v0, p0, Lio/github/muntashirakon/adb/AdbConnection;->mSocket:Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:886:    invoke-virtual {v0}, Ljava/net/Socket;->isConnected()Z
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:978:    iget-object v4, p0, Lio/github/muntashirakon/adb/AdbConnection;->mSocket:Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:985:    invoke-virtual {v3, v4, v5, v6, v2}, Ljavax/net/ssl/SSLSocketFactory;->createSocket(Ljava/net/Socket;Ljava/lang/String;IZ)Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:989:    check-cast v3, Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:992:    .local v3, "tlsSocket":Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:993:    invoke-virtual {v3}, Ljavax/net/ssl/SSLSocket;->startHandshake()V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1009:    invoke-virtual {v3}, Ljavax/net/ssl/SSLSocket;->getInputStream()Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1016:    invoke-virtual {v3}, Ljavax/net/ssl/SSLSocket;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1030:    .end local v3    # "tlsSocket":Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1035:    .restart local v3    # "tlsSocket":Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1049:    .end local v3    # "tlsSocket":Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager.smali:402:.method static synthetic lambda$autoConnect$0(Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicInteger;Ljava/util/concurrent/CountDownLatch;Ljava/net/InetAddress;I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager.smali:407:    .param p3, "hostAddress"    # Ljava/net/InetAddress;
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager.smali:414:    invoke-virtual {p3}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager.smali:431:.method static synthetic lambda$autoConnect$1(Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicInteger;Ljava/util/concurrent/CountDownLatch;Ljava/net/InetAddress;I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager.smali:436:    .param p3, "hostAddress"    # Ljava/net/InetAddress;
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager.smali:443:    invoke-virtual {p3}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager.smali:460:.method static synthetic lambda$autoConnect$2(Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicInteger;Ljava/util/concurrent/CountDownLatch;Ljava/net/InetAddress;I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager.smali:465:    .param p3, "hostAddress"    # Ljava/net/InetAddress;
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager.smali:472:    invoke-virtual {p3}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:585:.method private exportKeyingMaterial(Ljavax/net/ssl/SSLSocket;I)[B
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:587:    .param p1, "sslSocket"    # Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:634:    const-class v3, Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:780:    invoke-virtual {v0}, Ljavax/net/ssl/SSLContext;->getServerSocketFactory()Ljavax/net/ssl/SSLServerSocketFactory;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:786:    invoke-virtual {v0, v1}, Ljavax/net/ssl/SSLServerSocketFactory;->createServerSocket(I)Ljava/net/ServerSocket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:790:    check-cast v0, Ljavax/net/ssl/SSLServerSocket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:793:    .local v0, "sslServerSocket":Ljavax/net/ssl/SSLServerSocket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:794:    invoke-virtual {v0}, Ljavax/net/ssl/SSLServerSocket;->accept()Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:799:    .local v0, "socket":Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:803:    .end local v0    # "socket":Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:805:    new-instance v0, Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:811:    invoke-direct {v0, v1, v2}, Ljava/net/Socket;-><init>(Ljava/lang/String;I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:814:    .restart local v0    # "socket":Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:818:    invoke-virtual {v0, v1}, Ljava/net/Socket;->setTcpNoDelay(Z)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:831:    invoke-virtual {v2, v0, v3, v4, v1}, Ljavax/net/ssl/SSLSocketFactory;->createSocket(Ljava/net/Socket;Ljava/lang/String;IZ)Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:835:    check-cast v1, Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:838:    .local v1, "sslSocket":Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:839:    invoke-virtual {v1}, Ljavax/net/ssl/SSLSocket;->startHandshake()V
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:851:    invoke-virtual {v1}, Ljavax/net/ssl/SSLSocket;->getInputStream()Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:862:    invoke-virtual {v1}, Ljavax/net/ssl/SSLSocket;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:873:    invoke-direct {p0, v1, v2}, Lio/github/muntashirakon/adb/PairingConnectionCtx;->exportKeyingMaterial(Ljavax/net/ssl/SSLSocket;I)[B
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager$$ExternalSyntheticLambda2.smali:35:.method public final onPortChanged(Ljava/net/InetAddress;I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager$$ExternalSyntheticLambda2.smali:45:    invoke-static {v0, v1, v2, p1, p2}, Lio/github/muntashirakon/adb/AbsAdbConnectionManager;->lambda$autoConnect$2(Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicInteger;Ljava/util/concurrent/CountDownLatch;Ljava/net/InetAddress;I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager$$ExternalSyntheticLambda0.smali:35:.method public final onPortChanged(Ljava/net/InetAddress;I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager$$ExternalSyntheticLambda0.smali:45:    invoke-static {v0, v1, v2, p1, p2}, Lio/github/muntashirakon/adb/AbsAdbConnectionManager;->lambda$autoConnect$0(Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicInteger;Ljava/util/concurrent/CountDownLatch;Ljava/net/InetAddress;I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager$$ExternalSyntheticLambda1.smali:35:.method public final onPortChanged(Ljava/net/InetAddress;I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager$$ExternalSyntheticLambda1.smali:45:    invoke-static {v0, v1, v2, p1, p2}, Lio/github/muntashirakon/adb/AbsAdbConnectionManager;->lambda$autoConnect$1(Ljava/util/concurrent/atomic/AtomicReference;Ljava/util/concurrent/atomic/AtomicInteger;Ljava/util/concurrent/CountDownLatch;Ljava/net/InetAddress;I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/SslUtils$1.smali:42:.method public chooseClientAlias([Ljava/lang/String;[Ljava/security/Principal;Ljava/net/Socket;)Ljava/lang/String;
+decoded/smali_classes5/io/github/muntashirakon/adb/SslUtils$1.smali:46:    .param p3, "socket"    # Ljava/net/Socket;
+decoded/smali_classes5/io/github/muntashirakon/adb/SslUtils$1.smali:86:.method public chooseServerAlias(Ljava/lang/String;[Ljava/security/Principal;Ljava/net/Socket;)Ljava/lang/String;
+decoded/smali_classes5/io/github/muntashirakon/adb/SslUtils$1.smali:90:    .param p3, "socket"    # Ljava/net/Socket;
+decoded/smali/okio/SocketAsyncTimeout.smali:15:        "Ljava/net/Socket;",
+decoded/smali/okio/SocketAsyncTimeout.smali:16:        "(Ljava/net/Socket;)V",
+decoded/smali/okio/SocketAsyncTimeout.smali:35:.field private final socket:Ljava/net/Socket;
+decoded/smali/okio/SocketAsyncTimeout.smali:39:.method public constructor <init>(Ljava/net/Socket;)V
+decoded/smali/okio/SocketAsyncTimeout.smali:41:    .param p1, "socket"    # Ljava/net/Socket;
+decoded/smali/okio/SocketAsyncTimeout.smali:50:    iput-object p1, p0, Lokio/SocketAsyncTimeout;->socket:Ljava/net/Socket;
+decoded/smali/okio/SocketAsyncTimeout.smali:96:    iget-object v1, p0, Lokio/SocketAsyncTimeout;->socket:Ljava/net/Socket;
+decoded/smali/okio/SocketAsyncTimeout.smali:98:    invoke-virtual {v1}, Ljava/net/Socket;->close()V
+decoded/smali/okio/SocketAsyncTimeout.smali:132:    iget-object v4, p0, Lokio/SocketAsyncTimeout;->socket:Ljava/net/Socket;
+decoded/smali/okio/SocketAsyncTimeout.smali:175:    iget-object v4, p0, Lokio/SocketAsyncTimeout;->socket:Ljava/net/Socket;
+decoded/smali/okio/-DeprecatedOkio.smali:33:        "Ljava/net/Socket;",
+decoded/smali/okio/-DeprecatedOkio.smali:240:.method public final sink(Ljava/net/Socket;)Lokio/Sink;
+decoded/smali/okio/-DeprecatedOkio.smali:242:    .param p1, "socket"    # Ljava/net/Socket;
+decoded/smali/okio/-DeprecatedOkio.smali:259:    invoke-static {p1}, Lokio/Okio;->sink(Ljava/net/Socket;)Lokio/Sink;
+decoded/smali/okio/-DeprecatedOkio.smali:357:.method public final source(Ljava/net/Socket;)Lokio/Source;
+decoded/smali/okio/-DeprecatedOkio.smali:359:    .param p1, "socket"    # Ljava/net/Socket;
+decoded/smali/okio/-DeprecatedOkio.smali:376:    invoke-static {p1}, Lokio/Okio;->source(Ljava/net/Socket;)Lokio/Source;
+decoded/smali/okio/internal/ResourceFileSystem.smali:19:        "\u0000T\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0002\u0008\u0002\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0008\u0005\n\u0002\u0018\u0002\n\u0002\u0008\u0003\n\u0002\u0010\u0002\n\u0002\u0008\r\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0008\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000e\n\u0002\u0008\u0002\u0008\u0000\u0018\u0000 *2\u00020\u0001:\u0001*B\u0017\u0008\u0000\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u00a2\u0006\u0002\u0010\u0006J\u0018\u0010\u000f\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\n2\u0006\u0010\u0012\u001a\u00020\u0005H\u0016J\u0018\u0010\u0013\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\n2\u0006\u0010\u0016\u001a\u00020\nH\u0016J\u0010\u0010\u0017\u001a\u00020\n2\u0006\u0010\u0018\u001a\u00020\nH\u0016J\u0010\u0010\u0019\u001a\u00020\n2\u0006\u0010\u0018\u001a\u00020\nH\u0002J\u0018\u0010\u001a\u001a\u00020\u00142\u0006\u0010\u001b\u001a\u00020\n2\u0006\u0010\u001c\u001a\u00020\u0005H\u0016J\u0018\u0010\u001d\u001a\u00020\u00142\u0006\u0010\u0015\u001a\u00020\n2\u0006\u0010\u0016\u001a\u00020\nH\u0016J\u0018\u0010\u001e\u001a\u00020\u00142\u0006\u0010\u0018\u001a\u00020\n2\u0006\u0010\u0012\u001a\u00020\u0005H\u0016J\u0016\u0010\u001f\u001a\u0008\u0012\u0004\u0012\u00020\n0\u00082\u0006\u0010\u001b\u001a\u00020\nH\u0016J\u0018\u0010 \u001a\n\u0012\u0004\u0012\u00020\n\u0018\u00010\u00082\u0006\u0010\u001b\u001a\u00020\nH\u0016J\u0012\u0010!\u001a\u0004\u0018\u00010\"2\u0006\u0010\u0018\u001a\u00020\nH\u0016J\u0010\u0010#\u001a\u00020$2\u0006\u0010\u0011\u001a\u00020\nH\u0016J \u0010%\u001a\u00020$2\u0006\u0010\u0011\u001a\u00020\n2\u0006\u0010\u001c\u001a\u00020\u00052\u0006\u0010\u0012\u001a\u00020\u0005H\u0016J\u0018\u0010&\u001a\u00020\u00102\u0006\u0010\u0011\u001a\u00020\n2\u0006\u0010\u001c\u001a\u00020\u0005H\u0016J\u0010\u0010\u0015\u001a\u00020\'2\u0006\u0010\u0011\u001a\u00020\nH\u0016J\u000c\u0010(\u001a\u00020)*\u00020\nH\u0002R-\u0010\u0007\u001a\u0014\u0012\u0010\u0012\u000e\u0012\u0004\u0012\u00020\u0001\u0012\u0004\u0012\u00020\n0\t0\u00088BX\u0082\u0084\u0002\u00a2\u0006\u000c\n\u0004\u0008\r\u0010\u000e\u001a\u0004\u0008\u000b\u0010\u000c\u00a8\u0006+"
+decoded/smali/okio/Okio.smali:241:.method public static final sink(Ljava/net/Socket;)Lokio/Sink;
+decoded/smali/okio/Okio.smali:243:    .param p0, "$this$sink"    # Ljava/net/Socket;
+decoded/smali/okio/Okio.smali:251:    invoke-static {p0}, Lokio/Okio__JvmOkioKt;->sink(Ljava/net/Socket;)Lokio/Sink;
+decoded/smali/okio/Okio.smali:321:.method public static final source(Ljava/net/Socket;)Lokio/Source;
+decoded/smali/okio/Okio.smali:323:    .param p0, "$this$source"    # Ljava/net/Socket;
+decoded/smali/okio/Okio.smali:331:    invoke-static {p0}, Lokio/Okio__JvmOkioKt;->source(Ljava/net/Socket;)Lokio/Source;
+decoded/smali/okio/Okio__JvmOkioKt.smali:47:        "Ljava/net/Socket;",
+decoded/smali/okio/Okio__JvmOkioKt.smali:439:.method public static final sink(Ljava/net/Socket;)Lokio/Sink;
+decoded/smali/okio/Okio__JvmOkioKt.smali:441:    .param p0, "$this$sink"    # Ljava/net/Socket;
+decoded/smali/okio/Okio__JvmOkioKt.smali:455:    invoke-direct {v0, p0}, Lokio/SocketAsyncTimeout;-><init>(Ljava/net/Socket;)V
+decoded/smali/okio/Okio__JvmOkioKt.smali:461:    invoke-virtual {p0}, Ljava/net/Socket;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:606:.method public static final source(Ljava/net/Socket;)Lokio/Source;
+decoded/smali/okio/Okio__JvmOkioKt.smali:608:    .param p0, "$this$source"    # Ljava/net/Socket;
+decoded/smali/okio/Okio__JvmOkioKt.smali:622:    invoke-direct {v0, p0}, Lokio/SocketAsyncTimeout;-><init>(Ljava/net/Socket;)V
+decoded/smali/okio/Okio__JvmOkioKt.smali:628:    invoke-virtual {p0}, Ljava/net/Socket;->getInputStream()Ljava/io/InputStream;
+decoded/smali/com/google/firebase/components/ComponentDiscoveryService.smali:18:.method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket$3.smali:8:    value = Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket$2.smali:11:    value = Lcom/google/firebase/database/tubesock/WebSocket;-><init>(Lcom/google/firebase/database/connection/ConnectionContext;Ljava/net/URI;Ljava/lang/String;Ljava/util/Map;)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket$2.smali:21:.field final synthetic this$0:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket$2.smali:25:.method constructor <init>(Lcom/google/firebase/database/tubesock/WebSocket;)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket$2.smali:27:    .param p1, "this$0"    # Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket$2.smali:30:    iput-object p1, p0, Lcom/google/firebase/database/tubesock/WebSocket$2;->this$0:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket$2.smali:43:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket$2;->this$0:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket$2.smali:45:    invoke-static {v0}, Lcom/google/firebase/database/tubesock/WebSocket;->access$000(Lcom/google/firebase/database/tubesock/WebSocket;)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:17:.field private websocket:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:21:.method constructor <init>(Lcom/google/firebase/database/tubesock/WebSocket;)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:23:    .param p1, "websocket"    # Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:34:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocketReceiver;->websocket:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:52:    iput-object p1, p0, Lcom/google/firebase/database/tubesock/WebSocketReceiver;->websocket:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:213:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocketReceiver;->websocket:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:215:    invoke-virtual {v0, p1}, Lcom/google/firebase/database/tubesock/WebSocket;->handleReceiverError(Lcom/google/firebase/database/tubesock/WebSocketException;)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:233:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocketReceiver;->websocket:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:235:    invoke-virtual {v0, p1}, Lcom/google/firebase/database/tubesock/WebSocket;->pong([B)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:401:    iget-object v0, v1, Lcom/google/firebase/database/tubesock/WebSocketReceiver;->websocket:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:403:    invoke-virtual {v0}, Lcom/google/firebase/database/tubesock/WebSocket;->getEventHandler()Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:598:    iget-object v4, v1, Lcom/google/firebase/database/tubesock/WebSocketReceiver;->websocket:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketReceiver.smali:600:    invoke-virtual {v4}, Lcom/google/firebase/database/tubesock/WebSocket;->onCloseOpReceived()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocketWriter$1.smali:11:    value = Lcom/google/firebase/database/tubesock/WebSocketWriter;-><init>(Lcom/google/firebase/database/tubesock/WebSocket;Ljava/lang/String;I)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1:.class public Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:53:.field private volatile socket:Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:75:    sput-object v0, Lcom/google/firebase/database/tubesock/WebSocket;->clientCount:Ljava/util/concurrent/atomic/AtomicInteger;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:84:    sput-object v0, Lcom/google/firebase/database/tubesock/WebSocket;->UTF8:Ljava/nio/charset/Charset;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:91:    sput-object v0, Lcom/google/firebase/database/tubesock/WebSocket;->threadFactory:Ljava/util/concurrent/ThreadFactory;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:98:    sput-object v0, Lcom/google/firebase/database/tubesock/WebSocket;->intializer:Lcom/google/firebase/database/tubesock/ThreadInitializer;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:111:    invoke-direct {p0, p1, p2, v0}, Lcom/google/firebase/database/tubesock/WebSocket;-><init>(Lcom/google/firebase/database/connection/ConnectionContext;Ljava/net/URI;Ljava/lang/String;)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:126:    invoke-direct {p0, p1, p2, p3, v0}, Lcom/google/firebase/database/tubesock/WebSocket;-><init>(Lcom/google/firebase/database/connection/ConnectionContext;Ljava/net/URI;Ljava/lang/String;Ljava/util/Map;)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:157:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->state:Lcom/google/firebase/database/tubesock/WebSocket$State;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:162:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->socket:Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:165:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:168:    sget-object v0, Lcom/google/firebase/database/tubesock/WebSocket;->clientCount:Ljava/util/concurrent/atomic/AtomicInteger;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:174:    iput v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->clientId:I
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:180:    invoke-static {}, Lcom/google/firebase/database/tubesock/WebSocket;->getThreadFactory()Ljava/util/concurrent/ThreadFactory;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:186:    invoke-direct {v1, p0}, Lcom/google/firebase/database/tubesock/WebSocket$2;-><init>(Lcom/google/firebase/database/tubesock/WebSocket;)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:193:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->innerThread:Ljava/lang/Thread;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:196:    iput-object p2, p0, Lcom/google/firebase/database/tubesock/WebSocket;->url:Ljava/net/URI;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:203:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->sslCacheDirectory:Ljava/lang/String;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:222:    iget v3, p0, Lcom/google/firebase/database/tubesock/WebSocket;->clientId:I
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:236:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->logger:Lcom/google/firebase/database/logging/LogWrapper;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:243:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->handshake:Lcom/google/firebase/database/tubesock/WebSocketHandshake;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:248:    invoke-direct {v0, p0}, Lcom/google/firebase/database/tubesock/WebSocketReceiver;-><init>(Lcom/google/firebase/database/tubesock/WebSocket;)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:250:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->receiver:Lcom/google/firebase/database/tubesock/WebSocketReceiver;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:257:    iget v2, p0, Lcom/google/firebase/database/tubesock/WebSocket;->clientId:I
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:259:    invoke-direct {v0, p0, v1, v2}, Lcom/google/firebase/database/tubesock/WebSocketWriter;-><init>(Lcom/google/firebase/database/tubesock/WebSocket;Ljava/lang/String;I)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:261:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->writer:Lcom/google/firebase/database/tubesock/WebSocketWriter;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:267:.method static synthetic access$000(Lcom/google/firebase/database/tubesock/WebSocket;)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:269:    .param p0, "x0"    # Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:272:    invoke-direct {p0}, Lcom/google/firebase/database/tubesock/WebSocket;->runReader()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:284:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->state:Lcom/google/firebase/database/tubesock/WebSocket$State;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:300:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->receiver:Lcom/google/firebase/database/tubesock/WebSocketReceiver;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:305:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->writer:Lcom/google/firebase/database/tubesock/WebSocketWriter;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:310:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->socket:Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:318:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->socket:Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:320:    invoke-virtual {v0}, Ljava/net/Socket;->close()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:329:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:336:    iget-object v1, p0, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:352:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->state:Lcom/google/firebase/database/tubesock/WebSocket$State;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:355:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:378:.method private createSocket()Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:382:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->url:Ljava/net/URI;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:390:    iget-object v1, p0, Lcom/google/firebase/database/tubesock/WebSocket;->url:Ljava/net/URI;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:398:    iget-object v2, p0, Lcom/google/firebase/database/tubesock/WebSocket;->url:Ljava/net/URI;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:429:    new-instance v4, Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:431:    invoke-direct {v4, v1, v2}, Ljava/net/Socket;-><init>(Ljava/lang/String;I)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:439:    .local v3, "socket":Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:443:    .end local v3    # "socket":Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:461:    iget-object v6, p0, Lcom/google/firebase/database/tubesock/WebSocket;->url:Ljava/net/URI;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:530:    iget-object v5, p0, Lcom/google/firebase/database/tubesock/WebSocket;->sslCacheDirectory:Ljava/lang/String;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:539:    iget-object v7, p0, Lcom/google/firebase/database/tubesock/WebSocket;->sslCacheDirectory:Ljava/lang/String;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:559:    iget-object v6, p0, Lcom/google/firebase/database/tubesock/WebSocket;->logger:Lcom/google/firebase/database/logging/LogWrapper;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:584:    invoke-virtual {v5, v1, v2}, Ljavax/net/SocketFactory;->createSocket(Ljava/lang/String;I)Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:588:    check-cast v6, Ljavax/net/ssl/SSLSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:591:    .local v6, "sslSocket":Ljavax/net/ssl/SSLSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:598:    invoke-virtual {v6}, Ljavax/net/ssl/SSLSocket;->getSession()Ljavax/net/ssl/SSLSession;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:615:    .end local v6    # "sslSocket":Ljavax/net/ssl/SSLSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:618:    .local v3, "socket":Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:630:    .end local v3    # "socket":Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:633:    .restart local v6    # "sslSocket":Ljavax/net/ssl/SSLSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:649:    iget-object v11, p0, Lcom/google/firebase/database/tubesock/WebSocket;->url:Ljava/net/URI;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:665:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:673:    .end local v6    # "sslSocket":Ljavax/net/ssl/SSLSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:680:    .restart local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:698:    iget-object v7, p0, Lcom/google/firebase/database/tubesock/WebSocket;->url:Ljava/net/URI;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:774:    sget-object v0, Lcom/google/firebase/database/tubesock/WebSocket;->intializer:Lcom/google/firebase/database/tubesock/ThreadInitializer;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:783:    sget-object v0, Lcom/google/firebase/database/tubesock/WebSocket;->threadFactory:Ljava/util/concurrent/ThreadFactory;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:795:    invoke-direct/range {p0 .. p0}, Lcom/google/firebase/database/tubesock/WebSocket;->createSocket()Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:802:    .local v2, "socket":Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:810:    iput-object v2, v1, Lcom/google/firebase/database/tubesock/WebSocket;->socket:Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:813:    iget-object v0, v1, Lcom/google/firebase/database/tubesock/WebSocket;->state:Lcom/google/firebase/database/tubesock/WebSocket$State;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:823:    iget-object v0, v1, Lcom/google/firebase/database/tubesock/WebSocket;->socket:Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:825:    invoke-virtual {v0}, Ljava/net/Socket;->close()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:837:    iput-object v0, v1, Lcom/google/firebase/database/tubesock/WebSocket;->socket:Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:845:    invoke-virtual/range {p0 .. p0}, Lcom/google/firebase/database/tubesock/WebSocket;->close()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:861:    .end local v2    # "socket":Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:862:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:867:    .restart local v2    # "socket":Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:868:    .restart local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:878:    invoke-virtual {v2}, Ljava/net/Socket;->getInputStream()Ljava/io/InputStream;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:886:    invoke-virtual {v2}, Ljava/net/Socket;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:892:    iget-object v4, v1, Lcom/google/firebase/database/tubesock/WebSocket;->handshake:Lcom/google/firebase/database/tubesock/WebSocketHandshake;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:965:    sget-object v11, Lcom/google/firebase/database/tubesock/WebSocket;->UTF8:Ljava/nio/charset/Charset;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1026:    sget-object v11, Lcom/google/firebase/database/tubesock/WebSocket;->UTF8:Ljava/nio/charset/Charset;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1054:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1059:    .restart local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1067:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1072:    .restart local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1074:    iget-object v9, v1, Lcom/google/firebase/database/tubesock/WebSocket;->handshake:Lcom/google/firebase/database/tubesock/WebSocketHandshake;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1156:    iget-object v10, v1, Lcom/google/firebase/database/tubesock/WebSocket;->handshake:Lcom/google/firebase/database/tubesock/WebSocketHandshake;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1161:    iget-object v10, v1, Lcom/google/firebase/database/tubesock/WebSocket;->writer:Lcom/google/firebase/database/tubesock/WebSocketWriter;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1166:    iget-object v10, v1, Lcom/google/firebase/database/tubesock/WebSocket;->receiver:Lcom/google/firebase/database/tubesock/WebSocketReceiver;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1173:    iput-object v10, v1, Lcom/google/firebase/database/tubesock/WebSocket;->state:Lcom/google/firebase/database/tubesock/WebSocket$State;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1176:    iget-object v10, v1, Lcom/google/firebase/database/tubesock/WebSocket;->writer:Lcom/google/firebase/database/tubesock/WebSocketWriter;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1185:    iget-object v10, v1, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1190:    iget-object v10, v1, Lcom/google/firebase/database/tubesock/WebSocket;->receiver:Lcom/google/firebase/database/tubesock/WebSocketReceiver;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1198:    .end local v2    # "socket":Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1209:    .restart local v2    # "socket":Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1218:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1226:    .end local v2    # "socket":Ljava/net/Socket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1227:    .restart local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1234:    iget-object v2, v1, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1273:    iget-object v2, v1, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1282:    invoke-virtual/range {p0 .. p0}, Lcom/google/firebase/database/tubesock/WebSocket;->close()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1294:    invoke-virtual/range {p0 .. p0}, Lcom/google/firebase/database/tubesock/WebSocket;->close()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1309:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->state:Lcom/google/firebase/database/tubesock/WebSocket$State;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1316:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1331:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1334:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->writer:Lcom/google/firebase/database/tubesock/WebSocketWriter;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1353:    iget-object v1, p0, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1364:    invoke-virtual {p0}, Lcom/google/firebase/database/tubesock/WebSocket;->close()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1396:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->state:Lcom/google/firebase/database/tubesock/WebSocket$State;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1399:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->writer:Lcom/google/firebase/database/tubesock/WebSocketWriter;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1404:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->writer:Lcom/google/firebase/database/tubesock/WebSocketWriter;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1427:    iget-object v1, p0, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1449:    sput-object p0, Lcom/google/firebase/database/tubesock/WebSocket;->threadFactory:Ljava/util/concurrent/ThreadFactory;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1452:    sput-object p1, Lcom/google/firebase/database/tubesock/WebSocket;->intializer:Lcom/google/firebase/database/tubesock/ThreadInitializer;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1469:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->writer:Lcom/google/firebase/database/tubesock/WebSocketWriter;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1484:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->writer:Lcom/google/firebase/database/tubesock/WebSocketWriter;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1494:    invoke-virtual {p0}, Lcom/google/firebase/database/tubesock/WebSocket;->getInnerThread()Ljava/lang/Thread;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1513:    iget-object v1, p0, Lcom/google/firebase/database/tubesock/WebSocket;->state:Lcom/google/firebase/database/tubesock/WebSocket$State;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1526:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1532:    .restart local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1547:    invoke-direct {p0}, Lcom/google/firebase/database/tubesock/WebSocket;->sendCloseHandshake()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1557:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1560:    invoke-direct {p0}, Lcom/google/firebase/database/tubesock/WebSocket;->closeSocket()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1574:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->state:Lcom/google/firebase/database/tubesock/WebSocket$State;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1613:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->state:Lcom/google/firebase/database/tubesock/WebSocket$State;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1620:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1631:    invoke-virtual {p0}, Lcom/google/firebase/database/tubesock/WebSocket;->close()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1641:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1644:    invoke-static {}, Lcom/google/firebase/database/tubesock/WebSocket;->getIntializer()Lcom/google/firebase/database/tubesock/ThreadInitializer;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1648:    invoke-virtual {p0}, Lcom/google/firebase/database/tubesock/WebSocket;->getInnerThread()Ljava/lang/Thread;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1662:    iget v3, p0, Lcom/google/firebase/database/tubesock/WebSocket;->clientId:I
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1677:    iput-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->state:Lcom/google/firebase/database/tubesock/WebSocket$State;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1680:    invoke-virtual {p0}, Lcom/google/firebase/database/tubesock/WebSocket;->getInnerThread()Ljava/lang/Thread;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1709:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1718:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->innerThread:Ljava/lang/Thread;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1728:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1733:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocket;->state:Lcom/google/firebase/database/tubesock/WebSocket$State;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1740:    invoke-virtual {p0}, Lcom/google/firebase/database/tubesock/WebSocket;->close()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1744:    invoke-direct {p0}, Lcom/google/firebase/database/tubesock/WebSocket;->closeSocket()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1754:    invoke-direct {p0}, Lcom/google/firebase/database/tubesock/WebSocket;->closeSocket()V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1770:    invoke-direct {p0, v0, p1}, Lcom/google/firebase/database/tubesock/WebSocket;->send(B[B)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1780:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1801:    sget-object v0, Lcom/google/firebase/database/tubesock/WebSocket;->UTF8:Ljava/nio/charset/Charset;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1809:    invoke-direct {p0, v1, v0}, Lcom/google/firebase/database/tubesock/WebSocket;->send(B[B)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1819:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1842:    invoke-direct {p0, v0, p1}, Lcom/google/firebase/database/tubesock/WebSocket;->send(B[B)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1852:    .end local p0    # "this":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket.smali:1870:    iput-object p1, p0, Lcom/google/firebase/database/tubesock/WebSocket;->eventHandler:Lcom/google/firebase/database/tubesock/WebSocketEventHandler;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket$State.smali:8:    value = Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocket$1.smali:11:    value = Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketWriter.smali:27:.field private websocket:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketWriter.smali:31:.method constructor <init>(Lcom/google/firebase/database/tubesock/WebSocket;Ljava/lang/String;I)V
+decoded/smali/com/google/firebase/database/tubesock/WebSocketWriter.smali:33:    .param p1, "websocket"    # Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketWriter.smali:59:    invoke-static {}, Lcom/google/firebase/database/tubesock/WebSocket;->getThreadFactory()Ljava/util/concurrent/ThreadFactory;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketWriter.smali:75:    invoke-static {}, Lcom/google/firebase/database/tubesock/WebSocket;->getIntializer()Lcom/google/firebase/database/tubesock/ThreadInitializer;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketWriter.smali:108:    iput-object p1, p0, Lcom/google/firebase/database/tubesock/WebSocketWriter;->websocket:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketWriter.smali:347:    iget-object v0, p0, Lcom/google/firebase/database/tubesock/WebSocketWriter;->websocket:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/tubesock/WebSocketWriter.smali:349:    invoke-virtual {v0, p1}, Lcom/google/firebase/database/tubesock/WebSocket;->handleReceiverError(Lcom/google/firebase/database/tubesock/WebSocketException;)V
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection.smali:564:    new-instance v3, Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection.smali:570:    invoke-direct {v3, v4, v1, v5, v2}, Lcom/google/firebase/database/tubesock/WebSocket;-><init>(Lcom/google/firebase/database/connection/ConnectionContext;Ljava/net/URI;Ljava/lang/String;Ljava/util/Map;)V
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection.smali:573:    .local v3, "ws":Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection.smali:576:    invoke-direct {v4, p0, v3, v5}, Lcom/google/firebase/database/connection/WebsocketConnection$WSClientTubesock;-><init>(Lcom/google/firebase/database/connection/WebsocketConnection;Lcom/google/firebase/database/tubesock/WebSocket;Lcom/google/firebase/database/connection/WebsocketConnection$1;)V
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:24:.field private ws:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:28:.method private constructor <init>(Lcom/google/firebase/database/connection/WebsocketConnection;Lcom/google/firebase/database/tubesock/WebSocket;)V
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:30:    .param p2, "ws"    # Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:38:    iput-object p2, p0, Lcom/google/firebase/database/connection/WebsocketConnection$WSClientTubesock;->ws:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:41:    iget-object p1, p0, Lcom/google/firebase/database/connection/WebsocketConnection$WSClientTubesock;->ws:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:43:    invoke-virtual {p1, p0}, Lcom/google/firebase/database/tubesock/WebSocket;->setEventHandler(Lcom/google/firebase/database/tubesock/WebSocketEventHandler;)V
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:49:.method synthetic constructor <init>(Lcom/google/firebase/database/connection/WebsocketConnection;Lcom/google/firebase/database/tubesock/WebSocket;Lcom/google/firebase/database/connection/WebsocketConnection$1;)V
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:52:    .param p2, "x1"    # Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:56:    invoke-direct {p0, p1, p2}, Lcom/google/firebase/database/connection/WebsocketConnection$WSClientTubesock;-><init>(Lcom/google/firebase/database/connection/WebsocketConnection;Lcom/google/firebase/database/tubesock/WebSocket;)V
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:65:    iget-object v0, p0, Lcom/google/firebase/database/connection/WebsocketConnection$WSClientTubesock;->ws:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:67:    invoke-virtual {v0}, Lcom/google/firebase/database/tubesock/WebSocket;->close()V
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:71:    iget-object v0, p0, Lcom/google/firebase/database/connection/WebsocketConnection$WSClientTubesock;->ws:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:73:    invoke-virtual {v0}, Lcom/google/firebase/database/tubesock/WebSocket;->blockClose()V
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:108:    iget-object v0, p0, Lcom/google/firebase/database/connection/WebsocketConnection$WSClientTubesock;->ws:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:110:    invoke-virtual {v0}, Lcom/google/firebase/database/tubesock/WebSocket;->close()V
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:121:    iget-object v0, p0, Lcom/google/firebase/database/connection/WebsocketConnection$WSClientTubesock;->ws:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:123:    invoke-virtual {v0}, Lcom/google/firebase/database/tubesock/WebSocket;->connect()V
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:365:    iget-object v0, p0, Lcom/google/firebase/database/connection/WebsocketConnection$WSClientTubesock;->ws:Lcom/google/firebase/database/tubesock/WebSocket;
+decoded/smali/com/google/firebase/database/connection/WebsocketConnection$WSClientTubesock.smali:367:    invoke-virtual {v0, p1}, Lcom/google/firebase/database/tubesock/WebSocket;->send(Ljava/lang/String;)V
+decoded/smali/com/google/android/gms/auth/api/signin/RevocationBoundService.smali:21:.method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+decoded/smali/com/google/android/gms/internal/firebase-auth-api/zzajg.smali:164:    const-string p4, "http://localhost"
+decoded/smali/com/google/android/gms/internal/firebase-auth-api/zzahb.smali:32:    const-string p1, "http://localhost"
+decoded/smali/com/google/android/recaptcha/internal/zzic.smali:23:    new-instance v0, Ljava/net/Socket;
+decoded/smali/com/google/android/recaptcha/internal/zzic.smali:25:    const-string v1, "localhost"
+decoded/smali/com/google/android/recaptcha/internal/zzic.smali:27:    invoke-direct {v0, v1, p0}, Ljava/net/Socket;-><init>(Ljava/lang/String;I)V
+decoded/smali/com/google/android/recaptcha/internal/zzic.smali:30:    invoke-virtual {v0}, Ljava/net/Socket;->close()V
+decoded/smali/androidx/browser/trusted/TrustedWebActivityService.smali:156:.method public final onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+decoded/smali/androidx/browser/trusted/TrustedWebActivityService.smali:409:.method public final onUnbind(Landroid/content/Intent;)Z
+decoded/smali/androidx/browser/trusted/TrustedWebActivityService.smali:419:    invoke-super {p0, p1}, Landroid/app/Service;->onUnbind(Landroid/content/Intent;)Z
+decoded/smali/androidx/browser/customtabs/PostMessageService.smali:29:.method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+decoded/smali/androidx/browser/customtabs/CustomTabsService.smali:197:.method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+decoded/smali/androidx/core/app/NotificationCompatSideChannelService.smali:113:.method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+decoded/smali/androidx/core/app/JobIntentService.smali:408:.method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+decoded/smali/androidx/core/net/TrafficStatsCompat.smali:81:.method public static tagDatagramSocket(Ljava/net/DatagramSocket;)V
+decoded/smali/androidx/core/net/TrafficStatsCompat.smali:83:    .param p0, "socket"    # Ljava/net/DatagramSocket;
+decoded/smali/androidx/core/net/TrafficStatsCompat.smali:94:    invoke-static {p0}, Landroid/net/TrafficStats;->tagDatagramSocket(Ljava/net/DatagramSocket;)V
+decoded/smali/androidx/core/net/TrafficStatsCompat.smali:100:.method public static tagSocket(Ljava/net/Socket;)V
+decoded/smali/androidx/core/net/TrafficStatsCompat.smali:102:    .param p0, "socket"    # Ljava/net/Socket;
+decoded/smali/androidx/core/net/TrafficStatsCompat.smali:113:    invoke-static {p0}, Landroid/net/TrafficStats;->tagSocket(Ljava/net/Socket;)V
+decoded/smali/androidx/core/net/TrafficStatsCompat.smali:119:.method public static untagDatagramSocket(Ljava/net/DatagramSocket;)V
+decoded/smali/androidx/core/net/TrafficStatsCompat.smali:121:    .param p0, "socket"    # Ljava/net/DatagramSocket;
+decoded/smali/androidx/core/net/TrafficStatsCompat.smali:132:    invoke-static {p0}, Landroid/net/TrafficStats;->untagDatagramSocket(Ljava/net/DatagramSocket;)V
+decoded/smali/androidx/core/net/TrafficStatsCompat.smali:138:.method public static untagSocket(Ljava/net/Socket;)V
+decoded/smali/androidx/core/net/TrafficStatsCompat.smali:140:    .param p0, "socket"    # Ljava/net/Socket;
+decoded/smali/androidx/core/net/TrafficStatsCompat.smali:151:    invoke-static {p0}, Landroid/net/TrafficStats;->untagSocket(Ljava/net/Socket;)V
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:1:.class Landroidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper;
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:3:.source "DatagramSocketWrapper.java"
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:8:    value = Landroidx/core/net/DatagramSocketWrapper;
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:13:    name = "DatagramSocketImplWrapper"
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:18:.method constructor <init>(Ljava/net/DatagramSocket;Ljava/io/FileDescriptor;)V
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:20:    .param p1, "socket"    # Ljava/net/DatagramSocket;
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:27:    invoke-virtual {p1}, Ljava/net/DatagramSocket;->getLocalPort()I
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:31:    iput v0, p0, Landroidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper;->localport:I
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:34:    iput-object p2, p0, Landroidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper;->fd:Ljava/io/FileDescriptor;
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:75:.method protected bind(Ljava/net/InetAddress;I)V
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:77:    .param p1, "address"    # Ljava/net/InetAddress;
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:127:.method protected connect(Ljava/net/InetAddress;I)V
+decoded/smali/androidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper.smali:129:    .param p1, "address"    # Ljava/net/InetAddress;
+decoded/smali/androidx/core/net/DatagramSocketWrapper.smali:1:.class Landroidx/core/net/DatagramSocketWrapper;
+decoded/smali/androidx/core/net/DatagramSocketWrapper.smali:2:.super Ljava/net/Socket;
+decoded/smali/androidx/core/net/DatagramSocketWrapper.smali:3:.source "DatagramSocketWrapper.java"
+decoded/smali/androidx/core/net/DatagramSocketWrapper.smali:9:        Landroidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper;
+decoded/smali/androidx/core/net/DatagramSocketWrapper.smali:15:.method constructor <init>(Ljava/net/DatagramSocket;Ljava/io/FileDescriptor;)V
+decoded/smali/androidx/core/net/DatagramSocketWrapper.smali:17:    .param p1, "socket"    # Ljava/net/DatagramSocket;
+decoded/smali/androidx/core/net/DatagramSocketWrapper.smali:26:    new-instance v0, Landroidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper;
+decoded/smali/androidx/core/net/DatagramSocketWrapper.smali:28:    invoke-direct {v0, p1, p2}, Landroidx/core/net/DatagramSocketWrapper$DatagramSocketImplWrapper;-><init>(Ljava/net/DatagramSocket;Ljava/io/FileDescriptor;)V
+decoded/smali/androidx/core/net/DatagramSocketWrapper.smali:30:    invoke-direct {p0, v0}, Ljava/net/Socket;-><init>(Ljava/net/SocketImpl;)V
+decoded/smali/androidx/credentials/playservices/CredentialProviderMetadataHolder.smali:64:.method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+decoded/smali_classes6/org/bouncycastle/jce/provider/X509CertificateObject.smali:439:    invoke-static {v1}, Ljava/net/InetAddress;->getByAddress([B)Ljava/net/InetAddress;
+decoded/smali_classes6/org/bouncycastle/jce/provider/X509CertificateObject.smali:443:    invoke-virtual {v1}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+decoded/smali_classes6/org/bouncycastle/jce/X509LDAPCertStoreParameters$Builder.smali:94:    const-string v0, "ldap://localhost:389"
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:87:    invoke-virtual {v0, p1, p2}, Ljavax/net/ssl/SSLSocketFactory;->createSocket(Ljava/lang/String;I)Ljava/net/Socket;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:91:    check-cast p2, Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:95:    invoke-virtual {p2, v0}, Ljavax/net/ssl/SSLSocket;->setSoTimeout(I)V
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:117:    invoke-virtual {p2}, Ljavax/net/ssl/SSLSocket;->getSupportedCipherSuites()[Ljava/lang/String;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:190:    invoke-virtual {p2, v0}, Ljavax/net/ssl/SSLSocket;->setEnabledCipherSuites([Ljava/lang/String;)V
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:220:    invoke-virtual {p2, v0}, Ljavax/net/ssl/SSLSocket;->setEnabledCipherSuites([Ljava/lang/String;)V
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:224:    invoke-virtual {p2}, Ljavax/net/ssl/SSLSocket;->startHandshake()V
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:232:    invoke-virtual {p2}, Ljavax/net/ssl/SSLSocket;->getSession()Ljavax/net/ssl/SSLSession;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:255:    invoke-virtual {p2}, Ljavax/net/ssl/SSLSocket;->getSession()Ljavax/net/ssl/SSLSession;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:291:    invoke-virtual {p2}, Ljavax/net/ssl/SSLSocket;->getSession()Ljavax/net/ssl/SSLSession;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:311:    invoke-virtual {p2}, Ljavax/net/ssl/SSLSocket;->getSession()Ljavax/net/ssl/SSLSession;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:331:    invoke-virtual {p2}, Ljavax/net/ssl/SSLSocket;->getSession()Ljavax/net/ssl/SSLSession;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:351:    invoke-virtual {p2}, Ljavax/net/ssl/SSLSocket;->getSession()Ljavax/net/ssl/SSLSession;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:373:    invoke-virtual {p2}, Ljavax/net/ssl/SSLSocket;->getSession()Ljavax/net/ssl/SSLSession;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:418:    invoke-direct {p1, p2, v0, v1}, Lorg/bouncycastle/est/jcajce/LimitedSSLSocketSource;-><init>(Ljavax/net/ssl/SSLSocket;Lorg/bouncycastle/est/jcajce/ChannelBindingProvider;Ljava/lang/Long;)V
+decoded/smali_classes6/org/bouncycastle/est/jcajce/DefaultESTClientSourceProvider.smali:424:    invoke-virtual {p2}, Ljavax/net/ssl/SSLSocket;->close()V
+decoded/smali_classes6/org/bouncycastle/est/jcajce/JsseESTServiceBuilder$1.smali:36:.method public canAccessChannelBinding(Ljava/net/Socket;)Z
+decoded/smali_classes6/org/bouncycastle/est/jcajce/JsseESTServiceBuilder$1.smali:44:.method public getChannelBinding(Ljava/net/Socket;Ljava/lang/String;)[B
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:28:.field protected final socket:Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:32:.method public constructor <init>(Ljavax/net/ssl/SSLSocket;Lorg/bouncycastle/est/jcajce/ChannelBindingProvider;Ljava/lang/Long;)V
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:37:    iput-object p1, p0, Lorg/bouncycastle/est/jcajce/LimitedSSLSocketSource;->socket:Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:56:    iget-object v0, p0, Lorg/bouncycastle/est/jcajce/LimitedSSLSocketSource;->socket:Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:58:    invoke-virtual {v0}, Ljavax/net/ssl/SSLSocket;->close()V
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:79:    iget-object v0, p0, Lorg/bouncycastle/est/jcajce/LimitedSSLSocketSource;->socket:Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:81:    invoke-virtual {v0}, Ljavax/net/ssl/SSLSocket;->getInputStream()Ljava/io/InputStream;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:96:    iget-object v0, p0, Lorg/bouncycastle/est/jcajce/LimitedSSLSocketSource;->socket:Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:98:    invoke-virtual {v0}, Ljavax/net/ssl/SSLSocket;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:118:    iget-object v0, p0, Lorg/bouncycastle/est/jcajce/LimitedSSLSocketSource;->socket:Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:120:    invoke-virtual {v0}, Ljavax/net/ssl/SSLSocket;->getSession()Ljavax/net/ssl/SSLSession;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:138:    iget-object v1, p0, Lorg/bouncycastle/est/jcajce/LimitedSSLSocketSource;->socket:Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:142:    invoke-interface {v0, v1, v2}, Lorg/bouncycastle/est/jcajce/ChannelBindingProvider;->getChannelBinding(Ljava/net/Socket;Ljava/lang/String;)[B
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:163:    iget-object v1, p0, Lorg/bouncycastle/est/jcajce/LimitedSSLSocketSource;->socket:Ljavax/net/ssl/SSLSocket;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/LimitedSSLSocketSource.smali:165:    invoke-interface {v0, v1}, Lorg/bouncycastle/est/jcajce/ChannelBindingProvider;->canAccessChannelBinding(Ljava/net/Socket;)Z
+decoded/smali_classes6/org/bouncycastle/est/jcajce/ChannelBindingProvider.smali:6:.method public abstract canAccessChannelBinding(Ljava/net/Socket;)Z
+decoded/smali_classes6/org/bouncycastle/est/jcajce/ChannelBindingProvider.smali:9:.method public abstract getChannelBinding(Ljava/net/Socket;Ljava/lang/String;)[B
+decoded/smali_classes6/org/bouncycastle/est/jcajce/JsseDefaultHostnameAuthorizer.smali:429:    invoke-static {p1}, Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/JsseDefaultHostnameAuthorizer.smali:441:    invoke-static {v0}, Ljava/net/InetAddress;->getByName(Ljava/lang/String;)Ljava/net/InetAddress;
+decoded/smali_classes6/org/bouncycastle/est/jcajce/JsseDefaultHostnameAuthorizer.smali:445:    invoke-virtual {v3, v0}, Ljava/net/InetAddress;->equals(Ljava/lang/Object;)Z
+decoded/smali_classes6/org/bouncycastle/pkix/jcajce/PKIXCertPathReviewer.smali:101:    invoke-static {p1}, Ljava/net/InetAddress;->getByAddress([B)Ljava/net/InetAddress;
+decoded/smali_classes6/org/bouncycastle/pkix/jcajce/PKIXCertPathReviewer.smali:105:    invoke-virtual {v0}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+decoded/smali_classes6/org/bouncycastle/x509/PKIXCertPathReviewer.smali:101:    invoke-static {p1}, Ljava/net/InetAddress;->getByAddress([B)Ljava/net/InetAddress;
+decoded/smali_classes6/org/bouncycastle/x509/PKIXCertPathReviewer.smali:105:    invoke-virtual {v0}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+decoded/smali_classes6/org/bouncycastle/jcajce/provider/asymmetric/x509/X509CertificateImpl.smali:642:    invoke-static {v1}, Ljava/net/InetAddress;->getByAddress([B)Ljava/net/InetAddress;
+decoded/smali_classes6/org/bouncycastle/jcajce/provider/asymmetric/x509/X509CertificateImpl.smali:646:    invoke-virtual {v1}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+decoded/smali_classes6/org/bouncycastle/cert/jcajce/JcaX509ExtensionUtils.smali:150:    invoke-static {v1}, Ljava/net/InetAddress;->getByAddress([B)Ljava/net/InetAddress;
+decoded/smali_classes6/org/bouncycastle/cert/jcajce/JcaX509ExtensionUtils.smali:154:    invoke-virtual {v1}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:173:    new-instance v1, Ljava/net/ServerSocket;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:175:    invoke-direct {v1}, Ljava/net/ServerSocket;-><init>()V
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:180:    .local v1, "socket":Ljava/net/ServerSocket;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:192:    invoke-virtual {v1, v2, v0}, Ljava/net/ServerSocket;->bind(Ljava/net/SocketAddress;I)V
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:201:    invoke-virtual {v1}, Ljava/net/ServerSocket;->close()V
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:215:    invoke-virtual {v1}, Ljava/net/ServerSocket;->close()V
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:235:    .end local v1    # "socket":Ljava/net/ServerSocket;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:313:    invoke-virtual {p1}, Landroid/net/nsd/NsdServiceInfo;->getHost()Ljava/net/InetAddress;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:319:    invoke-interface {v0, v1, v2}, Lio/github/muntashirakon/adb/android/AdbMdns$OnAdbDaemonDiscoveredListener;->onPortChanged(Ljava/net/InetAddress;I)V
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:367:    invoke-virtual {v1}, Ljava/net/NetworkInterface;->getInetAddresses()Ljava/util/Enumeration;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:390:    check-cast v3, Ljava/net/InetAddress;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:393:    .local v3, "inetAddress":Ljava/net/InetAddress;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:394:    invoke-virtual {v3}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:400:    invoke-virtual {p1}, Landroid/net/nsd/NsdServiceInfo;->getHost()Ljava/net/InetAddress;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:404:    invoke-virtual {v5}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:435:    invoke-virtual {p1}, Landroid/net/nsd/NsdServiceInfo;->getHost()Ljava/net/InetAddress;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:443:    invoke-interface {v5, v6, v7}, Lio/github/muntashirakon/adb/android/AdbMdns$OnAdbDaemonDiscoveredListener;->onPortChanged(Ljava/net/InetAddress;I)V
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali:448:    .end local v3    # "inetAddress":Ljava/net/InetAddress;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns$OnAdbDaemonDiscoveredListener.smali:18:.method public abstract onPortChanged(Ljava/net/InetAddress;I)V
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AndroidUtils.smali:45:    invoke-static {}, Ljava/net/InetAddress;->getLoopbackAddress()Ljava/net/InetAddress;
+decoded/smali_classes4/io/github/muntashirakon/adb/android/AndroidUtils.smali:49:    invoke-virtual {v0}, Ljava/net/InetAddress;->getHostAddress()Ljava/lang/String;
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:4545:.method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+decoded/smali_classes3/com/tananaev/adblib/AdbConnection.smali:43:.field private socket:Ljava/net/Socket;
+decoded/smali_classes3/com/tananaev/adblib/AdbConnection.smali:201:.method public static create(Ljava/net/Socket;Lcom/tananaev/adblib/AdbCrypto;)Lcom/tananaev/adblib/AdbConnection;
+decoded/smali_classes3/com/tananaev/adblib/AdbConnection.smali:203:    .param p0, "socket"    # Ljava/net/Socket;
+decoded/smali_classes3/com/tananaev/adblib/AdbConnection.smali:221:    iput-object p0, v0, Lcom/tananaev/adblib/AdbConnection;->socket:Ljava/net/Socket;
+decoded/smali_classes3/com/tananaev/adblib/AdbConnection.smali:224:    invoke-virtual {p0}, Ljava/net/Socket;->getInputStream()Ljava/io/InputStream;
+decoded/smali_classes3/com/tananaev/adblib/AdbConnection.smali:231:    invoke-virtual {p0}, Ljava/net/Socket;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes3/com/tananaev/adblib/AdbConnection.smali:240:    invoke-virtual {p0, v1}, Ljava/net/Socket;->setTcpNoDelay(Z)V
+decoded/smali_classes3/com/tananaev/adblib/AdbConnection.smali:469:    iget-object v0, p0, Lcom/tananaev/adblib/AdbConnection;->socket:Ljava/net/Socket;
+decoded/smali_classes3/com/tananaev/adblib/AdbConnection.smali:471:    invoke-virtual {v0}, Ljava/net/Socket;->close()V
+
+=== Network, thread, timing and repeated-work references ===
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:61:.field private final mPlainInputStream:Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:63:.field private final mPlainOutputStream:Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:73:.field private volatile mTlsInputStream:Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:75:.field private volatile mTlsOutputStream:Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:182:    invoke-virtual {v1}, Ljava/net/Socket;->getInputStream()Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:186:    iput-object v1, p0, Lio/github/muntashirakon/adb/AdbConnection;->mPlainInputStream:Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:191:    invoke-virtual {v1}, Ljava/net/Socket;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:195:    iput-object v1, p0, Lio/github/muntashirakon/adb/AdbConnection;->mPlainOutputStream:Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:393:.method private getInputStream()Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:401:    iget-object v0, p0, Lio/github/muntashirakon/adb/AdbConnection;->mTlsInputStream:Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:407:    check-cast v0, Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:412:    iget-object v0, p0, Lio/github/muntashirakon/adb/AdbConnection;->mPlainInputStream:Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:418:.method private getOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:426:    iget-object v0, p0, Lio/github/muntashirakon/adb/AdbConnection;->mTlsOutputStream:Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:432:    check-cast v0, Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:437:    iget-object v0, p0, Lio/github/muntashirakon/adb/AdbConnection;->mPlainOutputStream:Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:802:    invoke-direct {p0}, Lio/github/muntashirakon/adb/AdbConnection;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:806:    invoke-virtual {v1}, Ljava/io/OutputStream;->flush()V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:929:    invoke-direct {p0}, Lio/github/muntashirakon/adb/AdbConnection;->getInputStream()Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:937:    invoke-static {v0, v1, v2}, Lio/github/muntashirakon/adb/AdbProtocol$Message;->parse(Ljava/io/InputStream;II)Lio/github/muntashirakon/adb/AdbProtocol$Message;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1009:    invoke-virtual {v3}, Ljavax/net/ssl/SSLSocket;->getInputStream()Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1013:    iput-object v4, p0, Lio/github/muntashirakon/adb/AdbConnection;->mTlsInputStream:Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1016:    invoke-virtual {v3}, Ljavax/net/ssl/SSLSocket;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1020:    iput-object v4, p0, Lio/github/muntashirakon/adb/AdbConnection;->mTlsOutputStream:Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1591:    invoke-direct {p0}, Lio/github/muntashirakon/adb/AdbConnection;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1596:    .local v1, "os":Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1597:    invoke-virtual {v1, p1}, Ljava/io/OutputStream;->write([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1600:    invoke-virtual {v1}, Ljava/io/OutputStream;->flush()V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbConnection.smali:1603:    .end local v1    # "os":Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:22:.field private static sUrandomIn:Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:24:.field private static sUrandomOut:Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:63:.method private getUrandomInputStream()Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:73:    sget-object v1, Lio/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom;->sUrandomIn:Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:81:    new-instance v1, Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:83:    new-instance v2, Ljava/io/FileInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:87:    invoke-direct {v2, v3}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:89:    invoke-direct {v1, v2}, Ljava/io/DataInputStream;-><init>(Ljava/io/InputStream;)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:91:    sput-object v1, Lio/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom;->sUrandomIn:Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:144:    sget-object v1, Lio/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom;->sUrandomIn:Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:161:.method private getUrandomOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:176:    sget-object v1, Lio/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom;->sUrandomOut:Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:181:    new-instance v1, Ljava/io/FileOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:185:    invoke-direct {v1, v2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:187:    sput-object v1, Lio/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom;->sUrandomOut:Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:191:    sget-object v1, Lio/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom;->sUrandomOut:Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:252:    invoke-direct {p0}, Lio/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom;->getUrandomInputStream()Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:257:    .local v1, "in":Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:270:    invoke-virtual {v1, p1}, Ljava/io/DataInputStream;->readFully([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:276:    .end local v1    # "in":Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:283:    .restart local v1    # "in":Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:299:    .end local v1    # "in":Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:369:    invoke-direct {p0}, Lio/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom;->getUrandomOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:374:    .local v2, "out":Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:381:    invoke-virtual {v2, p1}, Ljava/io/OutputStream;->write([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:384:    invoke-virtual {v2}, Ljava/io/OutputStream;->flush()V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes$LinuxPRNGSecureRandom.smali:390:    .end local v2    # "out":Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager.smali:286:    const-string v3, "Timed out while trying to find a valid host address and port"
+decoded/smali_classes5/io/github/muntashirakon/adb/AbsAdbConnectionManager.smali:724:    const-string v4, "Timed out while trying to find a valid host address and port"
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:31:.field private mInputStream:Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:33:.field private mOutputStream:Ljava/io/DataOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:336:    iget-object v4, p0, Lio/github/muntashirakon/adb/PairingConnectionCtx;->mInputStream:Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:338:    invoke-virtual {v4, v2}, Ljava/io/DataInputStream;->readFully([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:484:    iget-object v8, p0, Lio/github/muntashirakon/adb/PairingConnectionCtx;->mInputStream:Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:486:    invoke-virtual {v8, v7}, Ljava/io/DataInputStream;->readFully([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:502:    const-string v5, "Unsupported payload while decrypting peer info."
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:738:    iget-object v1, p0, Lio/github/muntashirakon/adb/PairingConnectionCtx;->mInputStream:Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:740:    invoke-virtual {v1, v0}, Ljava/io/DataInputStream;->readFully([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:849:    new-instance v2, Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:851:    invoke-virtual {v1}, Ljavax/net/ssl/SSLSocket;->getInputStream()Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:855:    invoke-direct {v2, v3}, Ljava/io/DataInputStream;-><init>(Ljava/io/InputStream;)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:857:    iput-object v2, p0, Lio/github/muntashirakon/adb/PairingConnectionCtx;->mInputStream:Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:860:    new-instance v2, Ljava/io/DataOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:862:    invoke-virtual {v1}, Ljavax/net/ssl/SSLSocket;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:866:    invoke-direct {v2, v3}, Ljava/io/DataOutputStream;-><init>(Ljava/io/OutputStream;)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:868:    iput-object v2, p0, Lio/github/muntashirakon/adb/PairingConnectionCtx;->mOutputStream:Ljava/io/DataOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:965:    iget-object v1, p0, Lio/github/muntashirakon/adb/PairingConnectionCtx;->mOutputStream:Ljava/io/DataOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:971:    invoke-virtual {v1, v2}, Ljava/io/DataOutputStream;->write([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:974:    iget-object v1, p0, Lio/github/muntashirakon/adb/PairingConnectionCtx;->mOutputStream:Ljava/io/DataOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:976:    invoke-virtual {v1, p2}, Ljava/io/DataOutputStream;->write([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:996:    iget-object v0, p0, Lio/github/muntashirakon/adb/PairingConnectionCtx;->mInputStream:Ljava/io/DataInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:998:    invoke-virtual {v0}, Ljava/io/DataInputStream;->close()V
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:1012:    iget-object v0, p0, Lio/github/muntashirakon/adb/PairingConnectionCtx;->mOutputStream:Ljava/io/DataOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PairingConnectionCtx.smali:1014:    invoke-virtual {v0}, Ljava/io/DataOutputStream;->close()V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:87:    new-instance v0, Ljava/io/ByteArrayOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:89:    invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:92:    .local v0, "seedBuffer":Ljava/io/ByteArrayOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:93:    new-instance v1, Ljava/io/DataOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:95:    invoke-direct {v1, v0}, Ljava/io/DataOutputStream;-><init>(Ljava/io/OutputStream;)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:98:    .local v1, "seedBufferOut":Ljava/io/DataOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:103:    invoke-virtual {v1, v2, v3}, Ljava/io/DataOutputStream;->writeLong(J)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:110:    invoke-virtual {v1, v2, v3}, Ljava/io/DataOutputStream;->writeLong(J)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:117:    invoke-virtual {v1, v2}, Ljava/io/DataOutputStream;->writeInt(I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:127:    invoke-virtual {v1, v2}, Ljava/io/DataOutputStream;->writeInt(I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:132:    invoke-virtual {v1, v2}, Ljava/io/DataOutputStream;->write([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:135:    invoke-virtual {v1}, Ljava/io/DataOutputStream;->close()V
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:138:    invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:147:    .end local v0    # "seedBuffer":Ljava/io/ByteArrayOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/PRNGFixes.smali:148:    .end local v1    # "seedBufferOut":Ljava/io/DataOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbStream.smali:454:.method public openInputStream()Lio/github/muntashirakon/adb/AdbInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbStream.smali:458:    new-instance v0, Lio/github/muntashirakon/adb/AdbInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbStream.smali:460:    invoke-direct {v0, p0}, Lio/github/muntashirakon/adb/AdbInputStream;-><init>(Lio/github/muntashirakon/adb/AdbStream;)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbStream.smali:465:.method public openOutputStream()Lio/github/muntashirakon/adb/AdbOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbStream.smali:469:    new-instance v0, Lio/github/muntashirakon/adb/AdbOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbStream.smali:471:    invoke-direct {v0, p0}, Lio/github/muntashirakon/adb/AdbOutputStream;-><init>(Lio/github/muntashirakon/adb/AdbStream;)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbStream.smali:476:.method public read([BII)I
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbStream.smali:723:.method public write([BII)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AndroidPubkey.smali:764:    new-instance v1, Lio/github/muntashirakon/adb/ByteArrayNoThrowOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AndroidPubkey.smali:774:    invoke-direct {v1, v2}, Lio/github/muntashirakon/adb/ByteArrayNoThrowOutputStream;-><init>(I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AndroidPubkey.smali:777:    .local v1, "bos":Lio/github/muntashirakon/adb/ByteArrayNoThrowOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AndroidPubkey.smali:787:    invoke-virtual {v1, v2}, Lio/github/muntashirakon/adb/ByteArrayNoThrowOutputStream;->write([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AndroidPubkey.smali:794:    invoke-virtual {v1, v2}, Lio/github/muntashirakon/adb/ByteArrayNoThrowOutputStream;->write([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AndroidPubkey.smali:797:    invoke-virtual {v1}, Lio/github/muntashirakon/adb/ByteArrayNoThrowOutputStream;->toByteArray()[B
+decoded/smali_classes5/io/github/muntashirakon/adb/AndroidPubkey.smali:804:    invoke-virtual {v1}, Lio/github/muntashirakon/adb/ByteArrayNoThrowOutputStream;->close()V
+decoded/smali_classes5/io/github/muntashirakon/adb/AndroidPubkey.smali:814:    invoke-virtual {v1}, Lio/github/muntashirakon/adb/ByteArrayNoThrowOutputStream;->close()V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:1:.class public Lio/github/muntashirakon/adb/AdbOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:2:.super Ljava/io/OutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:3:.source "AdbOutputStream.java"
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:16:    invoke-direct {p0}, Ljava/io/OutputStream;-><init>()V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:19:    iput-object p1, p0, Lio/github/muntashirakon/adb/AdbOutputStream;->mAdbStream:Lio/github/muntashirakon/adb/AdbStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:36:    invoke-virtual {p0}, Lio/github/muntashirakon/adb/AdbOutputStream;->flush()V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:51:    iget-object v0, p0, Lio/github/muntashirakon/adb/AdbOutputStream;->mAdbStream:Lio/github/muntashirakon/adb/AdbStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:81:    invoke-virtual {p0, v1}, Lio/github/muntashirakon/adb/AdbOutputStream;->write([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:87:.method public write([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:101:    invoke-virtual {p0, p1, v0, v1}, Lio/github/muntashirakon/adb/AdbOutputStream;->write([BII)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:107:.method public write([BII)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:119:    iget-object v0, p0, Lio/github/muntashirakon/adb/AdbOutputStream;->mAdbStream:Lio/github/muntashirakon/adb/AdbStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbOutputStream.smali:121:    invoke-virtual {v0, p1, p2, p3}, Lio/github/muntashirakon/adb/AdbStream;->write([BII)V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:1:.class public Lio/github/muntashirakon/adb/AdbInputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:2:.super Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:3:.source "AdbInputStream.java"
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:16:    invoke-direct {p0}, Ljava/io/InputStream;-><init>()V
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:19:    iput-object p1, p0, Lio/github/muntashirakon/adb/AdbInputStream;->mAdbStream:Lio/github/muntashirakon/adb/AdbStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:36:    iget-object v0, p0, Lio/github/muntashirakon/adb/AdbInputStream;->mAdbStream:Lio/github/muntashirakon/adb/AdbStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:67:    invoke-virtual {p0, v0}, Lio/github/muntashirakon/adb/AdbInputStream;->read([B)I
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:87:.method public read([B)I
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:101:    invoke-virtual {p0, p1, v0, v1}, Lio/github/muntashirakon/adb/AdbInputStream;->read([BII)I
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:108:.method public read([BII)I
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:120:    iget-object v0, p0, Lio/github/muntashirakon/adb/AdbInputStream;->mAdbStream:Lio/github/muntashirakon/adb/AdbStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:134:    iget-object v0, p0, Lio/github/muntashirakon/adb/AdbInputStream;->mAdbStream:Lio/github/muntashirakon/adb/AdbStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbInputStream.smali:136:    invoke-virtual {v0, p1, p2, p3}, Lio/github/muntashirakon/adb/AdbStream;->read([BII)I
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbProtocol$Message.smali:87:.method public static parse(Ljava/io/InputStream;II)Lio/github/muntashirakon/adb/AdbProtocol$Message;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbProtocol$Message.smali:89:    .param p0, "in"    # Ljava/io/InputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbProtocol$Message.smali:124:    invoke-virtual {p0, v3, v2, v4}, Ljava/io/InputStream;->read([BII)I
+decoded/smali_classes5/io/github/muntashirakon/adb/AdbProtocol$Message.smali:269:    invoke-virtual {p0, v3, v2, v5}, Ljava/io/InputStream;->read([BII)I
+decoded/smali_classes5/io/github/muntashirakon/adb/ByteArrayNoThrowOutputStream.smali:1:.class Lio/github/muntashirakon/adb/ByteArrayNoThrowOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/ByteArrayNoThrowOutputStream.smali:2:.super Ljava/io/ByteArrayOutputStream;
+decoded/smali_classes5/io/github/muntashirakon/adb/ByteArrayNoThrowOutputStream.smali:3:.source "ByteArrayNoThrowOutputStream.java"
+decoded/smali_classes5/io/github/muntashirakon/adb/ByteArrayNoThrowOutputStream.smali:11:    invoke-direct {p0}, Ljava/io/ByteArrayOutputStream;-><init>()V
+decoded/smali_classes5/io/github/muntashirakon/adb/ByteArrayNoThrowOutputStream.smali:22:    invoke-direct {p0, p1}, Ljava/io/ByteArrayOutputStream;-><init>(I)V
+decoded/smali_classes5/io/github/muntashirakon/adb/ByteArrayNoThrowOutputStream.smali:37:.method public write([B)V
+decoded/smali_classes5/io/github/muntashirakon/adb/ByteArrayNoThrowOutputStream.smali:46:    invoke-virtual {p0, p1, v0, v1}, Lio/github/muntashirakon/adb/ByteArrayNoThrowOutputStream;->write([BII)V
+decoded/smali/okio/Buffer$inputStream$1.smali:1:.class public final Lokio/Buffer$inputStream$1;
+decoded/smali/okio/Buffer$inputStream$1.smali:2:.super Ljava/io/InputStream;
+decoded/smali/okio/Buffer$inputStream$1.smali:8:    value = Lokio/Buffer;->inputStream()Ljava/io/InputStream;
+decoded/smali/okio/Buffer$inputStream$1.smali:17:    value = "SMAP\nBuffer.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Buffer.kt\nokio/Buffer$inputStream$1\n+ 2 Util.kt\nokio/-SegmentedByteString\n*L\n1#1,641:1\n74#2:642\n86#2:643\n*S KotlinDebug\n*F\n+ 1 Buffer.kt\nokio/Buffer$inputStream$1\n*L\n126#1:642\n136#1:643\n*E\n"
+decoded/smali/okio/Buffer$inputStream$1.smali:25:        "okio/Buffer$inputStream$1",
+decoded/smali/okio/Buffer$inputStream$1.smali:26:        "Ljava/io/InputStream;",
+decoded/smali/okio/Buffer$inputStream$1.smali:59:    iput-object p1, p0, Lokio/Buffer$inputStream$1;->this$0:Lokio/Buffer;
+decoded/smali/okio/Buffer$inputStream$1.smali:62:    invoke-direct {p0}, Ljava/io/InputStream;-><init>()V
+decoded/smali/okio/Buffer$inputStream$1.smali:73:    iget-object v0, p0, Lokio/Buffer$inputStream$1;->this$0:Lokio/Buffer;
+decoded/smali/okio/Buffer$inputStream$1.smali:113:    iget-object v0, p0, Lokio/Buffer$inputStream$1;->this$0:Lokio/Buffer;
+decoded/smali/okio/Buffer$inputStream$1.smali:126:    iget-object v0, p0, Lokio/Buffer$inputStream$1;->this$0:Lokio/Buffer;
+decoded/smali/okio/Buffer$inputStream$1.smali:156:.method public read([BII)I
+decoded/smali/okio/Buffer$inputStream$1.smali:167:    iget-object v0, p0, Lokio/Buffer$inputStream$1;->this$0:Lokio/Buffer;
+decoded/smali/okio/Buffer$inputStream$1.smali:169:    invoke-virtual {v0, p1, p2, p3}, Lokio/Buffer;->read([BII)I
+decoded/smali/okio/Buffer$inputStream$1.smali:184:    iget-object v1, p0, Lokio/Buffer$inputStream$1;->this$0:Lokio/Buffer;
+decoded/smali/okio/Buffer$inputStream$1.smali:190:    const-string v1, ".inputStream()"
+decoded/smali/okio/OutputStreamSink.smali:1:.class final Lokio/OutputStreamSink;
+decoded/smali/okio/OutputStreamSink.smali:11:    value = "SMAP\nJvmOkio.kt\nKotlin\n*S Kotlin\n*F\n+ 1 JvmOkio.kt\nokio/OutputStreamSink\n+ 2 Util.kt\nokio/-SegmentedByteString\n*L\n1#1,239:1\n86#2:240\n*S KotlinDebug\n*F\n+ 1 JvmOkio.kt\nokio/OutputStreamSink\n*L\n55#1:240\n*E\n"
+decoded/smali/okio/OutputStreamSink.smali:19:        "Lokio/OutputStreamSink;",
+decoded/smali/okio/OutputStreamSink.smali:22:        "Ljava/io/OutputStream;",
+decoded/smali/okio/OutputStreamSink.smali:25:        "(Ljava/io/OutputStream;Lokio/Timeout;)V",
+decoded/smali/okio/OutputStreamSink.smali:49:.field private final out:Ljava/io/OutputStream;
+decoded/smali/okio/OutputStreamSink.smali:55:.method public constructor <init>(Ljava/io/OutputStream;Lokio/Timeout;)V
+decoded/smali/okio/OutputStreamSink.smali:57:    .param p1, "out"    # Ljava/io/OutputStream;
+decoded/smali/okio/OutputStreamSink.smali:72:    iput-object p1, p0, Lokio/OutputStreamSink;->out:Ljava/io/OutputStream;
+decoded/smali/okio/OutputStreamSink.smali:75:    iput-object p2, p0, Lokio/OutputStreamSink;->timeout:Lokio/Timeout;
+decoded/smali/okio/OutputStreamSink.smali:87:    iget-object v0, p0, Lokio/OutputStreamSink;->out:Ljava/io/OutputStream;
+decoded/smali/okio/OutputStreamSink.smali:89:    invoke-virtual {v0}, Ljava/io/OutputStream;->close()V
+decoded/smali/okio/OutputStreamSink.smali:98:    iget-object v0, p0, Lokio/OutputStreamSink;->out:Ljava/io/OutputStream;
+decoded/smali/okio/OutputStreamSink.smali:100:    invoke-virtual {v0}, Ljava/io/OutputStream;->flush()V
+decoded/smali/okio/OutputStreamSink.smali:109:    iget-object v0, p0, Lokio/OutputStreamSink;->timeout:Lokio/Timeout;
+decoded/smali/okio/OutputStreamSink.smali:128:    iget-object v1, p0, Lokio/OutputStreamSink;->out:Ljava/io/OutputStream;
+decoded/smali/okio/OutputStreamSink.smali:181:    iget-object v2, p0, Lokio/OutputStreamSink;->timeout:Lokio/Timeout;
+decoded/smali/okio/OutputStreamSink.smali:216:    iget-object v4, p0, Lokio/OutputStreamSink;->out:Ljava/io/OutputStream;
+decoded/smali/okio/OutputStreamSink.smali:222:    invoke-virtual {v4, v5, v6, v3}, Ljava/io/OutputStream;->write([BII)V
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:1:.class public final Lokio/RealBufferedSource$inputStream$1;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:2:.super Ljava/io/InputStream;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:8:    value = Lokio/RealBufferedSource;->inputStream()Ljava/io/InputStream;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:17:    value = "SMAP\nRealBufferedSource.kt\nKotlin\n*S Kotlin\n*F\n+ 1 RealBufferedSource.kt\nokio/RealBufferedSource$inputStream$1\n+ 2 RealBufferedSource.kt\nokio/RealBufferedSource\n+ 3 Util.kt\nokio/-SegmentedByteString\n*L\n1#1,185:1\n62#2:186\n62#2:187\n62#2:188\n62#2:190\n62#2:191\n62#2:192\n62#2:193\n74#3:189\n86#3:194\n*S KotlinDebug\n*F\n+ 1 RealBufferedSource.kt\nokio/RealBufferedSource$inputStream$1\n*L\n149#1:186\n150#1:187\n153#1:188\n160#1:190\n161#1:191\n165#1:192\n170#1:193\n153#1:189\n170#1:194\n*E\n"
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:25:        "okio/RealBufferedSource$inputStream$1",
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:26:        "Ljava/io/InputStream;",
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:59:    iput-object p1, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:62:    invoke-direct {p0}, Ljava/io/InputStream;-><init>()V
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:73:    iget-object v0, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:80:    iget-object v0, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:133:    iget-object v0, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:144:    iget-object v0, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:151:    iget-object v0, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:174:    iget-object v0, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:178:    iget-object v1, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:211:    iget-object v0, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:254:.method public read([BII)I
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:265:    iget-object v0, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:283:    iget-object v0, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:306:    iget-object v0, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:310:    iget-object v1, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:343:    iget-object v0, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:355:    invoke-virtual {v0, p1, p2, p3}, Lokio/Buffer;->read([BII)I
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:380:    iget-object v1, p0, Lokio/RealBufferedSource$inputStream$1;->this$0:Lokio/RealBufferedSource;
+decoded/smali/okio/RealBufferedSource$inputStream$1.smali:386:    const-string v1, ".inputStream()"
+decoded/smali/okio/CipherSink.smali:205:    invoke-interface {v2, v3}, Lokio/BufferedSink;->write([B)Lokio/BufferedSink;
+decoded/smali/okio/CipherSink.smali:390:    invoke-interface {v4, v5}, Lokio/BufferedSink;->write([B)Lokio/BufferedSink;
+decoded/smali/okio/InputStreamSource.smali:1:.class Lokio/InputStreamSource;
+decoded/smali/okio/InputStreamSource.smali:11:    value = "SMAP\nJvmOkio.kt\nKotlin\n*S Kotlin\n*F\n+ 1 JvmOkio.kt\nokio/InputStreamSource\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 Util.kt\nokio/-SegmentedByteString\n*L\n1#1,239:1\n1#2:240\n86#3:241\n*S KotlinDebug\n*F\n+ 1 JvmOkio.kt\nokio/InputStreamSource\n*L\n92#1:241\n*E\n"
+decoded/smali/okio/InputStreamSource.smali:19:        "Lokio/InputStreamSource;",
+decoded/smali/okio/InputStreamSource.smali:22:        "Ljava/io/InputStream;",
+decoded/smali/okio/InputStreamSource.smali:25:        "(Ljava/io/InputStream;Lokio/Timeout;)V",
+decoded/smali/okio/InputStreamSource.smali:48:.field private final input:Ljava/io/InputStream;
+decoded/smali/okio/InputStreamSource.smali:54:.method public constructor <init>(Ljava/io/InputStream;Lokio/Timeout;)V
+decoded/smali/okio/InputStreamSource.smali:56:    .param p1, "input"    # Ljava/io/InputStream;
+decoded/smali/okio/InputStreamSource.smali:71:    iput-object p1, p0, Lokio/InputStreamSource;->input:Ljava/io/InputStream;
+decoded/smali/okio/InputStreamSource.smali:74:    iput-object p2, p0, Lokio/InputStreamSource;->timeout:Lokio/Timeout;
+decoded/smali/okio/InputStreamSource.smali:86:    iget-object v0, p0, Lokio/InputStreamSource;->input:Ljava/io/InputStream;
+decoded/smali/okio/InputStreamSource.smali:88:    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
+decoded/smali/okio/InputStreamSource.smali:134:    iget-object v0, p0, Lokio/InputStreamSource;->timeout:Lokio/Timeout;
+decoded/smali/okio/InputStreamSource.smali:167:    iget-object v2, p0, Lokio/InputStreamSource;->input:Ljava/io/InputStream;
+decoded/smali/okio/InputStreamSource.smali:173:    invoke-virtual {v2, v3, v4, v1}, Ljava/io/InputStream;->read([BII)I
+decoded/smali/okio/InputStreamSource.smali:267:    .local v0, "$i$a$-require-InputStreamSource$read$1":I
+decoded/smali/okio/InputStreamSource.smali:286:    .end local v0    # "$i$a$-require-InputStreamSource$read$1":I
+decoded/smali/okio/InputStreamSource.smali:302:    iget-object v0, p0, Lokio/InputStreamSource;->timeout:Lokio/Timeout;
+decoded/smali/okio/InputStreamSource.smali:321:    iget-object v1, p0, Lokio/InputStreamSource;->input:Ljava/io/InputStream;
+decoded/smali/okio/RealBufferedSink.smali:39:        "outputStream",
+decoded/smali/okio/RealBufferedSink.smali:40:        "Ljava/io/OutputStream;",
+decoded/smali/okio/RealBufferedSink.smali:598:.method public outputStream()Ljava/io/OutputStream;
+decoded/smali/okio/RealBufferedSink.smali:602:    new-instance v0, Lokio/RealBufferedSink$outputStream$1;
+decoded/smali/okio/RealBufferedSink.smali:604:    invoke-direct {v0, p0}, Lokio/RealBufferedSink$outputStream$1;-><init>(Lokio/RealBufferedSink;)V
+decoded/smali/okio/RealBufferedSink.smali:606:    check-cast v0, Ljava/io/OutputStream;
+decoded/smali/okio/RealBufferedSink.smali:958:.method public write([B)Lokio/BufferedSink;
+decoded/smali/okio/RealBufferedSink.smali:991:    invoke-virtual {v2, p1}, Lokio/Buffer;->write([B)Lokio/Buffer;
+decoded/smali/okio/RealBufferedSink.smali:1027:.method public write([BII)Lokio/BufferedSink;
+decoded/smali/okio/RealBufferedSink.smali:1062:    invoke-virtual {v2, p1, p2, p3}, Lokio/Buffer;->write([BII)Lokio/Buffer;
+decoded/smali/okio/BufferedSource.smali:35:        "inputStream",
+decoded/smali/okio/BufferedSource.smali:36:        "Ljava/io/InputStream;",
+decoded/smali/okio/BufferedSource.smali:169:.method public abstract inputStream()Ljava/io/InputStream;
+decoded/smali/okio/BufferedSource.smali:191:.method public abstract read([B)I
+decoded/smali/okio/BufferedSource.smali:199:.method public abstract read([BII)I
+decoded/smali/okio/Buffer$outputStream$1.smali:1:.class public final Lokio/Buffer$outputStream$1;
+decoded/smali/okio/Buffer$outputStream$1.smali:2:.super Ljava/io/OutputStream;
+decoded/smali/okio/Buffer$outputStream$1.smali:8:    value = Lokio/Buffer;->outputStream()Ljava/io/OutputStream;
+decoded/smali/okio/Buffer$outputStream$1.smali:21:        "okio/Buffer$outputStream$1",
+decoded/smali/okio/Buffer$outputStream$1.smali:22:        "Ljava/io/OutputStream;",
+decoded/smali/okio/Buffer$outputStream$1.smali:56:    iput-object p1, p0, Lokio/Buffer$outputStream$1;->this$0:Lokio/Buffer;
+decoded/smali/okio/Buffer$outputStream$1.smali:59:    invoke-direct {p0}, Ljava/io/OutputStream;-><init>()V
+decoded/smali/okio/Buffer$outputStream$1.smali:88:    iget-object v1, p0, Lokio/Buffer$outputStream$1;->this$0:Lokio/Buffer;
+decoded/smali/okio/Buffer$outputStream$1.smali:94:    const-string v1, ".outputStream()"
+decoded/smali/okio/Buffer$outputStream$1.smali:112:    iget-object v0, p0, Lokio/Buffer$outputStream$1;->this$0:Lokio/Buffer;
+decoded/smali/okio/Buffer$outputStream$1.smali:120:.method public write([BII)V
+decoded/smali/okio/Buffer$outputStream$1.smali:131:    iget-object v0, p0, Lokio/Buffer$outputStream$1;->this$0:Lokio/Buffer;
+decoded/smali/okio/Buffer$outputStream$1.smali:133:    invoke-virtual {v0, p1, p2, p3}, Lokio/Buffer;->write([BII)Lokio/Buffer;
+decoded/smali/okio/BufferedSink.smali:27:        "outputStream",
+decoded/smali/okio/BufferedSink.smali:28:        "Ljava/io/OutputStream;",
+decoded/smali/okio/BufferedSink.smali:115:.method public abstract outputStream()Ljava/io/OutputStream;
+decoded/smali/okio/BufferedSink.smali:142:.method public abstract write([B)Lokio/BufferedSink;
+decoded/smali/okio/BufferedSink.smali:150:.method public abstract write([BII)Lokio/BufferedSink;
+decoded/smali/okio/ByteString.smali:104:        "Ljava/io/ObjectInputStream;",
+decoded/smali/okio/ByteString.smali:123:        "Ljava/io/OutputStream;",
+decoded/smali/okio/ByteString.smali:128:        "Ljava/io/ObjectOutputStream;",
+decoded/smali/okio/ByteString.smali:466:.method public static final read(Ljava/io/InputStream;I)Lokio/ByteString;
+decoded/smali/okio/ByteString.smali:479:    invoke-virtual {v0, p0, p1}, Lokio/ByteString$Companion;->read(Ljava/io/InputStream;I)Lokio/ByteString;
+decoded/smali/okio/ByteString.smali:486:.method private final readObject(Ljava/io/ObjectInputStream;)V
+decoded/smali/okio/ByteString.smali:488:    .param p1, "in"    # Ljava/io/ObjectInputStream;
+decoded/smali/okio/ByteString.smali:496:    invoke-virtual {p1}, Ljava/io/ObjectInputStream;->readInt()I
+decoded/smali/okio/ByteString.smali:506:    check-cast v2, Ljava/io/InputStream;
+decoded/smali/okio/ByteString.smali:508:    invoke-virtual {v1, v2, v0}, Lokio/ByteString$Companion;->read(Ljava/io/InputStream;I)Lokio/ByteString;
+decoded/smali/okio/ByteString.smali:579:.method private final writeObject(Ljava/io/ObjectOutputStream;)V
+decoded/smali/okio/ByteString.smali:581:    .param p1, "out"    # Ljava/io/ObjectOutputStream;
+decoded/smali/okio/ByteString.smali:593:    invoke-virtual {p1, v0}, Ljava/io/ObjectOutputStream;->writeInt(I)V
+decoded/smali/okio/ByteString.smali:598:    invoke-virtual {p1, v0}, Ljava/io/ObjectOutputStream;->write([B)V
+decoded/smali/okio/ByteString.smali:3147:.method public write(Ljava/io/OutputStream;)V
+decoded/smali/okio/ByteString.smali:3149:    .param p1, "out"    # Ljava/io/OutputStream;
+decoded/smali/okio/ByteString.smali:3163:    invoke-virtual {p1, v0}, Ljava/io/OutputStream;->write([B)V
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:1:.class public final Lokio/RealBufferedSink$outputStream$1;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:2:.super Ljava/io/OutputStream;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:8:    value = Lokio/RealBufferedSink;->outputStream()Ljava/io/OutputStream;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:17:    value = "SMAP\nRealBufferedSink.kt\nKotlin\n*S Kotlin\n*F\n+ 1 RealBufferedSink.kt\nokio/RealBufferedSink$outputStream$1\n+ 2 RealBufferedSink.kt\nokio/RealBufferedSink\n*L\n1#1,142:1\n51#2:143\n51#2:144\n*S KotlinDebug\n*F\n+ 1 RealBufferedSink.kt\nokio/RealBufferedSink$outputStream$1\n*L\n111#1:143\n117#1:144\n*E\n"
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:25:        "okio/RealBufferedSink$outputStream$1",
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:26:        "Ljava/io/OutputStream;",
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:60:    iput-object p1, p0, Lokio/RealBufferedSink$outputStream$1;->this$0:Lokio/RealBufferedSink;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:63:    invoke-direct {p0}, Ljava/io/OutputStream;-><init>()V
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:74:    iget-object v0, p0, Lokio/RealBufferedSink$outputStream$1;->this$0:Lokio/RealBufferedSink;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:85:    iget-object v0, p0, Lokio/RealBufferedSink$outputStream$1;->this$0:Lokio/RealBufferedSink;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:92:    iget-object v0, p0, Lokio/RealBufferedSink$outputStream$1;->this$0:Lokio/RealBufferedSink;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:109:    iget-object v1, p0, Lokio/RealBufferedSink$outputStream$1;->this$0:Lokio/RealBufferedSink;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:115:    const-string v1, ".outputStream()"
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:133:    iget-object v0, p0, Lokio/RealBufferedSink$outputStream$1;->this$0:Lokio/RealBufferedSink;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:140:    iget-object v0, p0, Lokio/RealBufferedSink$outputStream$1;->this$0:Lokio/RealBufferedSink;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:157:    iget-object v0, p0, Lokio/RealBufferedSink$outputStream$1;->this$0:Lokio/RealBufferedSink;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:175:.method public write([BII)V
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:186:    iget-object v0, p0, Lokio/RealBufferedSink$outputStream$1;->this$0:Lokio/RealBufferedSink;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:193:    iget-object v0, p0, Lokio/RealBufferedSink$outputStream$1;->this$0:Lokio/RealBufferedSink;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:205:    invoke-virtual {v0, p1, p2, p3}, Lokio/Buffer;->write([BII)Lokio/Buffer;
+decoded/smali/okio/RealBufferedSink$outputStream$1.smali:208:    iget-object v0, p0, Lokio/RealBufferedSink$outputStream$1;->this$0:Lokio/RealBufferedSink;
+decoded/smali/okio/SegmentedByteString.smali:79:        "Ljava/io/OutputStream;",
+decoded/smali/okio/SegmentedByteString.smali:2351:.method public write(Ljava/io/OutputStream;)V
+decoded/smali/okio/SegmentedByteString.smali:2353:    .param p1, "out"    # Ljava/io/OutputStream;
+decoded/smali/okio/SegmentedByteString.smali:2429:    invoke-virtual {p1, v7, v9, v8}, Ljava/io/OutputStream;->write([BII)V
+decoded/smali/okio/Buffer.smali:53:        "Ljava/io/OutputStream;",
+decoded/smali/okio/Buffer.smali:88:        "inputStream",
+decoded/smali/okio/Buffer.smali:89:        "Ljava/io/InputStream;",
+decoded/smali/okio/Buffer.smali:92:        "outputStream",
+decoded/smali/okio/Buffer.smali:201:.method public static synthetic copyTo$default(Lokio/Buffer;Ljava/io/OutputStream;JJILjava/lang/Object;)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:248:    invoke-virtual/range {v0 .. v5}, Lokio/Buffer;->copyTo(Ljava/io/OutputStream;JJ)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:549:.method private final readFrom(Ljava/io/InputStream;JZ)V
+decoded/smali/okio/Buffer.smali:551:    .param p1, "input"    # Ljava/io/InputStream;
+decoded/smali/okio/Buffer.smali:617:    invoke-virtual {p1, v4, v5, v3}, Ljava/io/InputStream;->read([BII)I
+decoded/smali/okio/Buffer.smali:708:.method public static synthetic writeTo$default(Lokio/Buffer;Ljava/io/OutputStream;JILjava/lang/Object;)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:724:    invoke-virtual {p0, p1, p2, p3}, Lokio/Buffer;->writeTo(Ljava/io/OutputStream;J)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:1003:.method public final copyTo(Ljava/io/OutputStream;)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:1027:    invoke-static/range {v1 .. v8}, Lokio/Buffer;->copyTo$default(Lokio/Buffer;Ljava/io/OutputStream;JJILjava/lang/Object;)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:1034:.method public final copyTo(Ljava/io/OutputStream;J)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:1058:    invoke-static/range {v1 .. v8}, Lokio/Buffer;->copyTo$default(Lokio/Buffer;Ljava/io/OutputStream;JJILjava/lang/Object;)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:1065:.method public final copyTo(Ljava/io/OutputStream;JJ)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:1067:    .param p1, "out"    # Ljava/io/OutputStream;
+decoded/smali/okio/Buffer.smali:1189:    invoke-virtual {p1, v11, v7, v10}, Ljava/io/OutputStream;->write([BII)V
+decoded/smali/okio/Buffer.smali:4788:.method public inputStream()Ljava/io/InputStream;
+decoded/smali/okio/Buffer.smali:4792:    new-instance v0, Lokio/Buffer$inputStream$1;
+decoded/smali/okio/Buffer.smali:4794:    invoke-direct {v0, p0}, Lokio/Buffer$inputStream$1;-><init>(Lokio/Buffer;)V
+decoded/smali/okio/Buffer.smali:4796:    check-cast v0, Ljava/io/InputStream;
+decoded/smali/okio/Buffer.smali:4823:.method public outputStream()Ljava/io/OutputStream;
+decoded/smali/okio/Buffer.smali:4827:    new-instance v0, Lokio/Buffer$outputStream$1;
+decoded/smali/okio/Buffer.smali:4829:    invoke-direct {v0, p0}, Lokio/Buffer$outputStream$1;-><init>(Lokio/Buffer;)V
+decoded/smali/okio/Buffer.smali:4831:    check-cast v0, Ljava/io/OutputStream;
+decoded/smali/okio/Buffer.smali:5081:.method public read([B)I
+decoded/smali/okio/Buffer.smali:5101:    invoke-virtual {v0, p1, v2, v3}, Lokio/Buffer;->read([BII)I
+decoded/smali/okio/Buffer.smali:5111:.method public read([BII)I
+decoded/smali/okio/Buffer.smali:6314:.method public final readFrom(Ljava/io/InputStream;)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:6316:    .param p1, "input"    # Ljava/io/InputStream;
+decoded/smali/okio/Buffer.smali:6332:    invoke-direct {p0, p1, v0, v1, v2}, Lokio/Buffer;->readFrom(Ljava/io/InputStream;JZ)V
+decoded/smali/okio/Buffer.smali:6338:.method public final readFrom(Ljava/io/InputStream;J)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:6340:    .param p1, "input"    # Ljava/io/InputStream;
+decoded/smali/okio/Buffer.smali:6372:    invoke-direct {p0, p1, p2, p3, v1}, Lokio/Buffer;->readFrom(Ljava/io/InputStream;JZ)V
+decoded/smali/okio/Buffer.smali:6507:    invoke-virtual {v0, p1, v2, v3}, Lokio/Buffer;->read([BII)I
+decoded/smali/okio/Buffer.smali:9845:.method public write([B)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:9865:    invoke-virtual {v0, p1, v2, v3}, Lokio/Buffer;->write([BII)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:9875:.method public write([BII)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:10035:.method public bridge synthetic write([B)Lokio/BufferedSink;
+decoded/smali/okio/Buffer.smali:10040:    invoke-virtual {p0, p1}, Lokio/Buffer;->write([B)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:10049:.method public bridge synthetic write([BII)Lokio/BufferedSink;
+decoded/smali/okio/Buffer.smali:10056:    invoke-virtual {p0, p1, p2, p3}, Lokio/Buffer;->write([BII)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:11763:    invoke-virtual {p0, v0, v1, v2}, Lokio/Buffer;->write([BII)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:11973:.method public final writeTo(Ljava/io/OutputStream;)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:11995:    invoke-static/range {v1 .. v6}, Lokio/Buffer;->writeTo$default(Lokio/Buffer;Ljava/io/OutputStream;JILjava/lang/Object;)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:12002:.method public final writeTo(Ljava/io/OutputStream;J)Lokio/Buffer;
+decoded/smali/okio/Buffer.smali:12004:    .param p1, "out"    # Ljava/io/OutputStream;
+decoded/smali/okio/Buffer.smali:12071:    invoke-virtual {p1, v2, v3, v1}, Ljava/io/OutputStream;->write([BII)V
+decoded/smali/okio/JvmFileHandle.smali:170:    invoke-virtual {v1, p3, p4, v2}, Ljava/io/RandomAccessFile;->read([BII)I
+decoded/smali/okio/JvmFileHandle.smali:350:    invoke-virtual {v0, p3, p4, p5}, Ljava/io/RandomAccessFile;->write([BII)V
+decoded/smali/okio/-DeprecatedOkio.smali:30:        "outputStream",
+decoded/smali/okio/-DeprecatedOkio.smali:31:        "Ljava/io/OutputStream;",
+decoded/smali/okio/-DeprecatedOkio.smali:40:        "inputStream",
+decoded/smali/okio/-DeprecatedOkio.smali:41:        "Ljava/io/InputStream;",
+decoded/smali/okio/-DeprecatedOkio.smali:214:.method public final sink(Ljava/io/OutputStream;)Lokio/Sink;
+decoded/smali/okio/-DeprecatedOkio.smali:216:    .param p1, "outputStream"    # Ljava/io/OutputStream;
+decoded/smali/okio/-DeprecatedOkio.smali:221:            expression = "outputStream.sink()"
+decoded/smali/okio/-DeprecatedOkio.smali:228:    const-string v0, "outputStream"
+decoded/smali/okio/-DeprecatedOkio.smali:233:    invoke-static {p1}, Lokio/Okio;->sink(Ljava/io/OutputStream;)Lokio/Sink;
+decoded/smali/okio/-DeprecatedOkio.smali:331:.method public final source(Ljava/io/InputStream;)Lokio/Source;
+decoded/smali/okio/-DeprecatedOkio.smali:333:    .param p1, "inputStream"    # Ljava/io/InputStream;
+decoded/smali/okio/-DeprecatedOkio.smali:338:            expression = "inputStream.source()"
+decoded/smali/okio/-DeprecatedOkio.smali:345:    const-string v0, "inputStream"
+decoded/smali/okio/-DeprecatedOkio.smali:350:    invoke-static {p1}, Lokio/Okio;->source(Ljava/io/InputStream;)Lokio/Source;
+decoded/smali/okio/RealBufferedSource.smali:46:        "inputStream",
+decoded/smali/okio/RealBufferedSource.smali:47:        "Ljava/io/InputStream;",
+decoded/smali/okio/RealBufferedSource.smali:934:.method public inputStream()Ljava/io/InputStream;
+decoded/smali/okio/RealBufferedSource.smali:938:    new-instance v0, Lokio/RealBufferedSource$inputStream$1;
+decoded/smali/okio/RealBufferedSource.smali:940:    invoke-direct {v0, p0}, Lokio/RealBufferedSource$inputStream$1;-><init>(Lokio/RealBufferedSource;)V
+decoded/smali/okio/RealBufferedSource.smali:942:    check-cast v0, Ljava/io/InputStream;
+decoded/smali/okio/RealBufferedSource.smali:1271:.method public read([B)I
+decoded/smali/okio/RealBufferedSource.smali:1284:    invoke-virtual {p0, p1, v0, v1}, Lokio/RealBufferedSource;->read([BII)I
+decoded/smali/okio/RealBufferedSource.smali:1291:.method public read([BII)I
+decoded/smali/okio/RealBufferedSource.smali:1424:    invoke-virtual {v3, p1, p2, v2}, Lokio/Buffer;->read([BII)I
+decoded/smali/okio/RealBufferedSource.smali:2373:    invoke-virtual {v4, p1, v3, v5}, Lokio/Buffer;->read([BII)I
+decoded/smali/okio/NioFileSystemWrappingFileSystem.smali:409:    invoke-static {v1, v2}, Ljava/nio/file/Files;->newOutputStream(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/OutputStream;
+decoded/smali/okio/NioFileSystemWrappingFileSystem.smali:413:    const-string v2, "newOutputStream(this, *options)"
+decoded/smali/okio/NioFileSystemWrappingFileSystem.smali:418:    invoke-static {v1}, Lokio/Okio;->sink(Ljava/io/OutputStream;)Lokio/Sink;
+decoded/smali/okio/NioFileSystemWrappingFileSystem.smali:1387:    invoke-static {v1, v2}, Ljava/nio/file/Files;->newOutputStream(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/OutputStream;
+decoded/smali/okio/NioFileSystemWrappingFileSystem.smali:1391:    const-string v2, "newOutputStream(this, *options)"
+decoded/smali/okio/NioFileSystemWrappingFileSystem.smali:1396:    invoke-static {v1}, Lokio/Okio;->sink(Ljava/io/OutputStream;)Lokio/Sink;
+decoded/smali/okio/NioFileSystemWrappingFileSystem.smali:1463:    invoke-static {v0, v1}, Ljava/nio/file/Files;->newInputStream(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/InputStream;
+decoded/smali/okio/NioFileSystemWrappingFileSystem.smali:1467:    const-string v1, "newInputStream(this, *options)"
+decoded/smali/okio/NioFileSystemWrappingFileSystem.smali:1471:    invoke-static {v0}, Lokio/Okio;->source(Ljava/io/InputStream;)Lokio/Source;
+decoded/smali/okio/CipherSource.smali:377:    invoke-virtual {v3, v4}, Lokio/Buffer;->write([B)Lokio/Buffer;
+decoded/smali/okio/internal/-RealBufferedSink.smali:798:    invoke-virtual {v1, p1}, Lokio/Buffer;->write([B)Lokio/Buffer;
+decoded/smali/okio/internal/-RealBufferedSink.smali:865:    invoke-virtual {v1, p1, p2, p3}, Lokio/Buffer;->write([BII)Lokio/Buffer;
+decoded/smali/okio/internal/-RealBufferedSource.smali:1062:    invoke-virtual {v2, p1, p2, v1}, Lokio/Buffer;->read([BII)I
+decoded/smali/okio/internal/-RealBufferedSource.smali:1971:    invoke-virtual {v3, p1, v2, v4}, Lokio/Buffer;->read([BII)I
+decoded/smali/okio/internal/-ByteString.smali:6036:    invoke-virtual {p1, v0, p2, p3}, Lokio/Buffer;->write([BII)Lokio/Buffer;
+decoded/smali/okio/internal/-Buffer.smali:3987:    invoke-virtual {p0, p1, v1, v2}, Lokio/Buffer;->read([BII)I
+decoded/smali/okio/internal/-Buffer.smali:5224:    invoke-virtual {p0, p1, v1, v2}, Lokio/Buffer;->read([BII)I
+decoded/smali/okio/internal/-Buffer.smali:8830:    invoke-virtual {p0, p1, v1, v2}, Lokio/Buffer;->write([BII)Lokio/Buffer;
+decoded/smali/okio/Okio.smali:229:.method public static final sink(Ljava/io/OutputStream;)Lokio/Sink;
+decoded/smali/okio/Okio.smali:231:    .param p0, "$this$sink"    # Ljava/io/OutputStream;
+decoded/smali/okio/Okio.smali:234:    invoke-static {p0}, Lokio/Okio__JvmOkioKt;->sink(Ljava/io/OutputStream;)Lokio/Sink;
+decoded/smali/okio/Okio.smali:309:.method public static final source(Ljava/io/InputStream;)Lokio/Source;
+decoded/smali/okio/Okio.smali:311:    .param p0, "$this$source"    # Ljava/io/InputStream;
+decoded/smali/okio/Okio.smali:314:    invoke-static {p0}, Lokio/Okio__JvmOkioKt;->source(Ljava/io/InputStream;)Lokio/Source;
+decoded/smali/okio/ByteString$Companion.smali:56:        "inputstream",
+decoded/smali/okio/ByteString$Companion.smali:57:        "Ljava/io/InputStream;",
+decoded/smali/okio/ByteString$Companion.smali:306:.method public final -deprecated_read(Ljava/io/InputStream;I)Lokio/ByteString;
+decoded/smali/okio/ByteString$Companion.smali:308:    .param p1, "inputstream"    # Ljava/io/InputStream;
+decoded/smali/okio/ByteString$Companion.smali:314:            expression = "inputstream.readByteString(byteCount)"
+decoded/smali/okio/ByteString$Companion.smali:321:    const-string v0, "inputstream"
+decoded/smali/okio/ByteString$Companion.smali:326:    invoke-virtual {p0, p1, p2}, Lokio/ByteString$Companion;->read(Ljava/io/InputStream;I)Lokio/ByteString;
+decoded/smali/okio/ByteString$Companion.smali:714:.method public final read(Ljava/io/InputStream;I)Lokio/ByteString;
+decoded/smali/okio/ByteString$Companion.smali:716:    .param p1, "$this$readByteString"    # Ljava/io/InputStream;
+decoded/smali/okio/ByteString$Companion.smali:762:    invoke-virtual {p1, v0, v1, v3}, Ljava/io/InputStream;->read([BII)I
+decoded/smali/okio/Okio__JvmOkioKt.smali:46:        "Ljava/io/OutputStream;",
+decoded/smali/okio/Okio__JvmOkioKt.smali:54:        "Ljava/io/InputStream;",
+decoded/smali/okio/Okio__JvmOkioKt.smali:112:    new-instance v0, Ljava/io/FileOutputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:116:    invoke-direct {v0, p0, v1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V
+decoded/smali/okio/Okio__JvmOkioKt.smali:118:    check-cast v0, Ljava/io/OutputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:120:    invoke-static {v0}, Lokio/Okio;->sink(Ljava/io/OutputStream;)Lokio/Sink;
+decoded/smali/okio/Okio__JvmOkioKt.smali:404:    new-instance v0, Ljava/io/FileOutputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:406:    invoke-direct {v0, p0, p1}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;Z)V
+decoded/smali/okio/Okio__JvmOkioKt.smali:408:    check-cast v0, Ljava/io/OutputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:410:    invoke-static {v0}, Lokio/Okio;->sink(Ljava/io/OutputStream;)Lokio/Sink;
+decoded/smali/okio/Okio__JvmOkioKt.smali:417:.method public static final sink(Ljava/io/OutputStream;)Lokio/Sink;
+decoded/smali/okio/Okio__JvmOkioKt.smali:419:    .param p0, "$this$sink"    # Ljava/io/OutputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:426:    new-instance v0, Lokio/OutputStreamSink;
+decoded/smali/okio/Okio__JvmOkioKt.smali:432:    invoke-direct {v0, p0, v1}, Lokio/OutputStreamSink;-><init>(Ljava/io/OutputStream;Lokio/Timeout;)V
+decoded/smali/okio/Okio__JvmOkioKt.smali:459:    new-instance v1, Lokio/OutputStreamSink;
+decoded/smali/okio/Okio__JvmOkioKt.smali:461:    invoke-virtual {p0}, Ljava/net/Socket;->getOutputStream()Ljava/io/OutputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:465:    const-string v3, "getOutputStream()"
+decoded/smali/okio/Okio__JvmOkioKt.smali:473:    invoke-direct {v1, v2, v3}, Lokio/OutputStreamSink;-><init>(Ljava/io/OutputStream;Lokio/Timeout;)V
+decoded/smali/okio/Okio__JvmOkioKt.smali:476:    .local v1, "sink":Lokio/OutputStreamSink;
+decoded/smali/okio/Okio__JvmOkioKt.smali:515:    invoke-static {p0, v0}, Ljava/nio/file/Files;->newOutputStream(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/OutputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:519:    const-string v1, "newOutputStream(this, *options)"
+decoded/smali/okio/Okio__JvmOkioKt.smali:523:    invoke-static {v0}, Lokio/Okio;->sink(Ljava/io/OutputStream;)Lokio/Sink;
+decoded/smali/okio/Okio__JvmOkioKt.smali:567:    new-instance v0, Lokio/InputStreamSource;
+decoded/smali/okio/Okio__JvmOkioKt.smali:569:    new-instance v1, Ljava/io/FileInputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:571:    invoke-direct {v1, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+decoded/smali/okio/Okio__JvmOkioKt.smali:573:    check-cast v1, Ljava/io/InputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:577:    invoke-direct {v0, v1, v2}, Lokio/InputStreamSource;-><init>(Ljava/io/InputStream;Lokio/Timeout;)V
+decoded/smali/okio/Okio__JvmOkioKt.smali:584:.method public static final source(Ljava/io/InputStream;)Lokio/Source;
+decoded/smali/okio/Okio__JvmOkioKt.smali:586:    .param p0, "$this$source"    # Ljava/io/InputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:593:    new-instance v0, Lokio/InputStreamSource;
+decoded/smali/okio/Okio__JvmOkioKt.smali:599:    invoke-direct {v0, p0, v1}, Lokio/InputStreamSource;-><init>(Ljava/io/InputStream;Lokio/Timeout;)V
+decoded/smali/okio/Okio__JvmOkioKt.smali:626:    new-instance v1, Lokio/InputStreamSource;
+decoded/smali/okio/Okio__JvmOkioKt.smali:628:    invoke-virtual {p0}, Ljava/net/Socket;->getInputStream()Ljava/io/InputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:632:    const-string v3, "getInputStream()"
+decoded/smali/okio/Okio__JvmOkioKt.smali:640:    invoke-direct {v1, v2, v3}, Lokio/InputStreamSource;-><init>(Ljava/io/InputStream;Lokio/Timeout;)V
+decoded/smali/okio/Okio__JvmOkioKt.smali:643:    .local v1, "source":Lokio/InputStreamSource;
+decoded/smali/okio/Okio__JvmOkioKt.smali:682:    invoke-static {p0, v0}, Ljava/nio/file/Files;->newInputStream(Ljava/nio/file/Path;[Ljava/nio/file/OpenOption;)Ljava/io/InputStream;
+decoded/smali/okio/Okio__JvmOkioKt.smali:686:    const-string v1, "newInputStream(this, *options)"
+decoded/smali/okio/Okio__JvmOkioKt.smali:690:    invoke-static {v0}, Lokio/Okio;->source(Ljava/io/InputStream;)Lokio/Source;
+decoded/smali/com/google/firebase/FirebaseCommonKtxRegistrar$getComponents$$inlined$coroutineDispatcher$2.smali:93:    const-class v1, Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/FirebaseCommonKtxRegistrar$getComponents$$inlined$coroutineDispatcher$2.smali:107:    check-cast v0, Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/FirebaseCommonKtxRegistrar$getComponents$$inlined$coroutineDispatcher$2.smali:109:    invoke-static {v0}, Lkotlinx/coroutines/ExecutorsKt;->from(Ljava/util/concurrent/Executor;)Lkotlinx/coroutines/CoroutineDispatcher;
+decoded/smali/com/google/firebase/FirebaseCommonKtxRegistrar$getComponents$$inlined$coroutineDispatcher$4.smali:93:    const-class v1, Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/FirebaseCommonKtxRegistrar$getComponents$$inlined$coroutineDispatcher$4.smali:107:    check-cast v0, Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/FirebaseCommonKtxRegistrar$getComponents$$inlined$coroutineDispatcher$4.smali:109:    invoke-static {v0}, Lkotlinx/coroutines/ExecutorsKt;->from(Ljava/util/concurrent/Executor;)Lkotlinx/coroutines/CoroutineDispatcher;
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:128:.method private constructor <init>(Ljava/util/concurrent/Executor;Ljava/lang/Iterable;Ljava/util/Collection;Lcom/google/firebase/components/ComponentRegistrarProcessor;)V
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:130:    .param p1, "defaultEventExecutor"    # Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:135:            "Ljava/util/concurrent/Executor;",
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:191:    invoke-direct {v0, p1}, Lcom/google/firebase/components/EventBus;-><init>(Ljava/util/concurrent/Executor;)V
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:287:.method synthetic constructor <init>(Ljava/util/concurrent/Executor;Ljava/lang/Iterable;Ljava/util/Collection;Lcom/google/firebase/components/ComponentRegistrarProcessor;Lcom/google/firebase/components/ComponentRuntime$1;)V
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:289:    .param p1, "x0"    # Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:296:    invoke-direct {p0, p1, p2, p3, p4}, Lcom/google/firebase/components/ComponentRuntime;-><init>(Ljava/util/concurrent/Executor;Ljava/lang/Iterable;Ljava/util/Collection;Lcom/google/firebase/components/ComponentRegistrarProcessor;)V
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:301:.method public varargs constructor <init>(Ljava/util/concurrent/Executor;Ljava/lang/Iterable;[Lcom/google/firebase/components/Component;)V
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:303:    .param p1, "defaultEventExecutor"    # Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:307:            "Ljava/util/concurrent/Executor;",
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:337:    invoke-direct {p0, p1, v0, v1, v2}, Lcom/google/firebase/components/ComponentRuntime;-><init>(Ljava/util/concurrent/Executor;Ljava/lang/Iterable;Ljava/util/Collection;Lcom/google/firebase/components/ComponentRegistrarProcessor;)V
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:343:.method public static builder(Ljava/util/concurrent/Executor;)Lcom/google/firebase/components/ComponentRuntime$Builder;
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:345:    .param p0, "defaultEventExecutor"    # Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/ComponentRuntime.smali:350:    invoke-direct {v0, p0}, Lcom/google/firebase/components/ComponentRuntime$Builder;-><init>(Ljava/util/concurrent/Executor;)V
+decoded/smali/com/google/firebase/components/EventBus.smali:11:.field private final defaultExecutor:Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/EventBus.smali:23:            "Ljava/util/concurrent/Executor;",
+decoded/smali/com/google/firebase/components/EventBus.smali:41:.method constructor <init>(Ljava/util/concurrent/Executor;)V
+decoded/smali/com/google/firebase/components/EventBus.smali:43:    .param p1, "defaultExecutor"    # Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/EventBus.smali:63:    iput-object p1, p0, Lcom/google/firebase/components/EventBus;->defaultExecutor:Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/EventBus.smali:81:            "Ljava/util/concurrent/Executor;",
+decoded/smali/com/google/firebase/components/EventBus.smali:104:    .local v0, "handlers":Ljava/util/Map;, "Ljava/util/Map<Lcom/google/firebase/events/EventHandler<Ljava/lang/Object;>;Ljava/util/concurrent/Executor;>;"
+decoded/smali/com/google/firebase/components/EventBus.smali:127:    .end local v0    # "handlers":Ljava/util/Map;, "Ljava/util/Map<Lcom/google/firebase/events/EventHandler<Ljava/lang/Object;>;Ljava/util/concurrent/Executor;>;"
+decoded/smali/com/google/firebase/components/EventBus.smali:298:    .local v1, "handlerData":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Lcom/google/firebase/events/EventHandler<Ljava/lang/Object;>;Ljava/util/concurrent/Executor;>;"
+decoded/smali/com/google/firebase/components/EventBus.smali:307:    check-cast v3, Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/EventBus.smali:313:    invoke-interface {v3, v4}, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V
+decoded/smali/com/google/firebase/components/EventBus.smali:316:    .end local v1    # "handlerData":Ljava/util/Map$Entry;, "Ljava/util/Map$Entry<Lcom/google/firebase/events/EventHandler<Ljava/lang/Object;>;Ljava/util/concurrent/Executor;>;"
+decoded/smali/com/google/firebase/components/EventBus.smali:353:    iget-object v0, p0, Lcom/google/firebase/components/EventBus;->defaultExecutor:Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/EventBus.smali:355:    invoke-virtual {p0, p1, v0, p2}, Lcom/google/firebase/components/EventBus;->subscribe(Ljava/lang/Class;Ljava/util/concurrent/Executor;Lcom/google/firebase/events/EventHandler;)V
+decoded/smali/com/google/firebase/components/EventBus.smali:361:.method public declared-synchronized subscribe(Ljava/lang/Class;Ljava/util/concurrent/Executor;Lcom/google/firebase/events/EventHandler;)V
+decoded/smali/com/google/firebase/components/EventBus.smali:363:    .param p2, "executor"    # Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/EventBus.smali:371:            "Ljava/util/concurrent/Executor;",
+decoded/smali/com/google/firebase/components/EventBus.smali:436:    .end local p2    # "executor":Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/EventBus.smali:502:    .local v0, "handlers":Ljava/util/concurrent/ConcurrentHashMap;, "Ljava/util/concurrent/ConcurrentHashMap<Lcom/google/firebase/events/EventHandler<Ljava/lang/Object;>;Ljava/util/concurrent/Executor;>;"
+decoded/smali/com/google/firebase/components/EventBus.smali:531:    .end local v0    # "handlers":Ljava/util/concurrent/ConcurrentHashMap;, "Ljava/util/concurrent/ConcurrentHashMap<Lcom/google/firebase/events/EventHandler<Ljava/lang/Object;>;Ljava/util/concurrent/Executor;>;"
+decoded/smali/com/google/firebase/components/ComponentRuntime$Builder.smali:30:.field private final defaultExecutor:Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/ComponentRuntime$Builder.smali:45:.method constructor <init>(Ljava/util/concurrent/Executor;)V
+decoded/smali/com/google/firebase/components/ComponentRuntime$Builder.smali:47:    .param p1, "defaultExecutor"    # Ljava/util/concurrent/Executor;
+decoded/smali/com/google/firebase/components/ComponentRuntime$Builder.smali:72:    iput-object p1, p0, Lcom/google/firebase/components/ComponentRuntime$Builder;->defaultExecutor:Ljava/util/concurrent/Executor;
+
+=== App package / manifest / entry points ===
+2:<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="dev.moonlit.quest" platformBuildVersionCode="35" platformBuildVersionName="15">
+3:    <uses-permission android:name="android.permission.INTERNET"/>
+4:    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+5:    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+6:    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+8:    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+9:    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+10:    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+11:    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+12:    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"/>
+14:        <activity android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|uiMode" android:exported="true" android:name="dev.delta.quest.MainActivity" android:screenOrientation="portrait">
+21:        </activity>
+22:        <service android:exported="false" android:foregroundServiceType="specialUse" android:name="dev.delta.quest.DeltaService" android:stopWithTask="false">
+24:        </service>
+25:        <activity android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTask" android:name="com.google.firebase.auth.internal.GenericIdpActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+32:        </activity>
+33:        <activity android:excludeFromRecents="true" android:exported="true" android:launchMode="singleTask" android:name="com.google.firebase.auth.internal.RecaptchaActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+40:        </activity>
+41:        <service android:directBootAware="true" android:exported="false" android:name="com.google.firebase.components.ComponentDiscoveryService">
+46:        </service>
+47:        <service android:enabled="true" android:exported="false" android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder">
+48:            <meta-data android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY" android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl"/>
+49:        </service>
+50:        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize" android:enabled="true" android:exported="false" android:fitsSystemWindows="true" android:name="androidx.credentials.playservices.HiddenActivity" android:theme="@style/Theme.Hidden"/>
+51:        <activity android:excludeFromRecents="true" android:exported="false" android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+52:        <service android:exported="true" android:name="com.google.android.gms.auth.api.signin.RevocationBoundService" android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION" android:visibleToInstantApps="true"/>
+54:        <activity android:exported="false" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+55:        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+56:        <activity android:exported="false" android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity" android:stateNotNeeded="true" android:theme="@style/Theme.PlayCore.Transparent"/>
