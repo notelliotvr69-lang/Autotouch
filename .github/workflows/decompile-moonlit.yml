@@ -1,4 +1,4 @@
-name: Build patched MoonlitV2 # cross-device ADB patch validation 5
+name: Build Moonlit Mobile
 
 on:
   workflow_dispatch:
@@ -37,7 +37,7 @@ jobs:
           python3 scripts/patch_moonlit_cross_device.py
           grep -n -A3 -B2 'mAdbDaemonDiscoveredListener' apktool-decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali | tail -n 12
 
-      - name: Patch Pull Mod sequence
+      - name: Patch existing Pull Mod feature
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -70,25 +70,25 @@ jobs:
           BT="$ANDROID_HOME/build-tools/35.0.0"
           "$BT/zipalign" -p -f 4 MoonlitV2-patched-unsigned.apk MoonlitV2-patched-aligned.apk
           keytool -genkeypair -v -keystore /tmp/moonlit-test.keystore -storepass changeit -keypass changeit -alias moonlit-test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Moonlit Test,O=Local Build,C=US"
-          "$BT/apksigner" sign --ks /tmp/moonlit-test.keystore --ks-key-alias moonlit-test --ks-pass pass:changeit --key-pass pass:changeit --out MoonlitV2-PullMod-test.apk MoonlitV2-patched-aligned.apk
-          "$BT/apksigner" verify --verbose MoonlitV2-PullMod-test.apk
-          sha256sum MoonlitV2-PullMod-test.apk
+          "$BT/apksigner" sign --ks /tmp/moonlit-test.keystore --ks-key-alias moonlit-test --ks-pass pass:changeit --key-pass pass:changeit --out Moonlit-Mobile.apk MoonlitV2-patched-aligned.apk
+          "$BT/apksigner" verify --verbose Moonlit-Mobile.apk
+          sha256sum Moonlit-Mobile.apk
 
       - name: Upload test APK
         uses: actions/upload-artifact@v4
         with:
-          name: MoonlitV2-PullMod-test
-          path: MoonlitV2-PullMod-test.apk
+          name: Moonlit-Mobile
+          path: Moonlit-Mobile.apk
           if-no-files-found: error
           retention-days: 14
 
       - name: Publish stable APK download
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: moonlit-pullmod-latest
-          name: Moonlit Pull Mod latest test build
-          body: "Latest automated MoonlitV2 Pull Mod test build. The APK is signed with a generated test key."
-          files: MoonlitV2-PullMod-test.apk
+          tag_name: moonlit-mobile-latest
+          name: Moonlit Mobile latest test build
+          body: "Latest automated Moonlit Mobile test build. The APK is signed with a generated test key."
+          files: Moonlit-Mobile.apk
           overwrite_files: true
           make_latest: true
         env:
