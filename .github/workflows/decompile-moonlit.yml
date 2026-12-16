@@ -7,6 +7,7 @@ on:
     paths:
       - "MoonlitV2.apk"
       - ".github/workflows/decompile-moonlit.yml"
+      - "scripts/patch_moonlit_cross_device.py"
 
 permissions:
   contents: write
