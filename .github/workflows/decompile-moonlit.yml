@@ -1,4 +1,4 @@
-name: Build patched MoonlitV2 # cross-device ADB patch validation
+name: Build patched MoonlitV2 # cross-device ADB patch validation 2
 
 on:
   workflow_dispatch:
