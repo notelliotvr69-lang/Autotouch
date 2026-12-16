@@ -1,0 +1,53 @@
+name: Inspect Moonlit APK networking and performance
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "MoonlitV2.apk"
+      - ".github/workflows/inspect-moonlit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Decode Moonlit APK
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o /tmp/apktool.jar
+          java -jar /tmp/apktool.jar d -f MoonlitV2.apk -o decoded
+
+      - name: Locate network binding and likely performance hot paths
+        run: |
+          set -euo pipefail
+          {
+            echo "=== Exact loopback / wildcard / socket references ==="
+            grep -RniE '127\\.0\\.0\\.1|localhost|0\\.0\\.0\\.0|ServerSocket|DatagramSocket|Socket;|InetAddress|bind\(' decoded --include='*.smali' || true
+            echo
+            echo "=== Network, thread, timing and repeated-work references ==="
+            grep -RniE 'Thread;->sleep|Handler;->post|postDelayed|Executor|while|for-each|MediaCodec|BitmapFactory|InputStream|OutputStream|read\(\[B|write\(\[B' decoded --include='*.smali' | head -n 500 || true
+            echo
+            echo "=== App package / manifest / entry points ==="
+            grep -nE 'package=|activity|service|uses-permission' decoded/AndroidManifest.xml || true
+          } | tee moonlit-inspection.txt
+
+      - name: Upload inspection report
+        uses: actions/upload-artifact@v4
+        with:
+          name: moonlit-inspection-report
+          path: moonlit-inspection.txt
+          if-no-files-found: error
+          retention-days: 7
