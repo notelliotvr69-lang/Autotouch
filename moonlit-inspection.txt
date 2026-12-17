@@ -1286,6 +1286,114 @@ jadx-src/sources/dev/delta/quest/PresenceManager.java
 jadx-src/sources/dev/delta/quest/R.java
 jadx-src/sources/dev/delta/quest/StarfieldView.java
 
+=== Long Arms implementation and controller pose pipeline ===
+jadx-src/sources/dev/delta/quest/MainActivity.java:84:    private Button longArmsButton;
+jadx-src/sources/dev/delta/quest/MainActivity.java:85:    private boolean longArmsEnabled;
+jadx-src/sources/dev/delta/quest/MainActivity.java:86:    private TextView longArmsLabel;
+jadx-src/sources/dev/delta/quest/MainActivity.java:87:    private float longArmsOffset;
+jadx-src/sources/dev/delta/quest/MainActivity.java:88:    private SeekBar longArmsSlider;
+jadx-src/sources/dev/delta/quest/MainActivity.java:195:    public void lambda$longArmsSliderChange(SeekBar seekBar, int i, boolean z) {
+jadx-src/sources/dev/delta/quest/MainActivity.java:197:            this.longArmsOffset = (i - 200.0f) / 100.0f;
+jadx-src/sources/dev/delta/quest/MainActivity.java:199:                DeltaService.instance.setLongArmsOffset(this.longArmsOffset);
+jadx-src/sources/dev/delta/quest/MainActivity.java:240:        this.longArmsButton = (Button) findViewById(R.id.long_arms_button);
+jadx-src/sources/dev/delta/quest/MainActivity.java:438:        this.longArmsButton.setOnClickListener(new View.OnClickListener() { // from class: dev.delta.quest.MainActivity.21
+jadx-src/sources/dev/delta/quest/MainActivity.java:441:                MainActivity.this.lambda$longArmsToggle(view);
+jadx-src/sources/dev/delta/quest/MainActivity.java:672:    public void lambda$longArmsToggle(View view) {
+jadx-src/sources/dev/delta/quest/MainActivity.java:673:        this.longArmsEnabled = !this.longArmsEnabled;
+jadx-src/sources/dev/delta/quest/MainActivity.java:676:            deltaService.setLongArmsEnabled(this.longArmsEnabled);
+jadx-src/sources/dev/delta/quest/MainActivity.java:887:        Button button = this.longArmsButton;
+jadx-src/sources/dev/delta/quest/MainActivity.java:889:            renderToggle(button, this.longArmsEnabled, R.string.long_arms_on, R.string.long_arms_off);
+jadx-src/sources/dev/delta/quest/MainActivity.java:1363:        this.longArmsEnabled = deltaService.isLongArmsEnabled();
+jadx-src/sources/dev/delta/quest/MainActivity.java:1369:        this.longArmsOffset = deltaService.getLongArmsOffset();
+jadx-src/sources/dev/delta/quest/MainActivity$$ExternalSyntheticLambda37.java:15:        this.f$0.lambda$longArmsSliderChange(seekBar, i, z);
+jadx-src/sources/dev/delta/quest/R.java:77:        public static int long_arms_button = 0x7f050060;
+jadx-src/sources/dev/delta/quest/R.java:78:        public static int long_arms_label = 0x7f050061;
+jadx-src/sources/dev/delta/quest/R.java:79:        public static int long_arms_slider = 0x7f050062;
+jadx-src/sources/dev/delta/quest/R.java:183:        public static int long_arms_off = 0x7f090045;
+jadx-src/sources/dev/delta/quest/R.java:184:        public static int long_arms_offset_label = 0x7f090046;
+jadx-src/sources/dev/delta/quest/R.java:185:        public static int long_arms_on = 0x7f090047;
+jadx-src/sources/dev/delta/quest/DeltaService.java:63:    public static final String PREF_LONG_ARMS = "long_arms_enabled";
+jadx-src/sources/dev/delta/quest/DeltaService.java:64:    public static final String PREF_LONG_ARMS_OFFSET = "long_arms_offset";
+jadx-src/sources/dev/delta/quest/DeltaService.java:96:    private volatile boolean longArmsEnabled;
+jadx-src/sources/dev/delta/quest/DeltaService.java:97:    private volatile float longArmsOffset;
+jadx-src/sources/dev/delta/quest/DeltaService.java:156:        this.longArmsEnabled = this.preferences.getBoolean(PREF_LONG_ARMS, false);
+jadx-src/sources/dev/delta/quest/DeltaService.java:160:        this.longArmsOffset = this.preferences.getFloat(PREF_LONG_ARMS_OFFSET, 0.5f);
+jadx-src/sources/dev/delta/quest/DeltaService.java:687:        applyLongArms();
+jadx-src/sources/dev/delta/quest/DeltaService.java:754:    private void applyLongArms() {
+jadx-src/sources/dev/delta/quest/DeltaService.java:757:            if (this.longArmsEnabled) {
+jadx-src/sources/dev/delta/quest/DeltaService.java:839:    public boolean isLongArmsEnabled() {
+jadx-src/sources/dev/delta/quest/DeltaService.java:840:        return this.longArmsEnabled;
+jadx-src/sources/dev/delta/quest/DeltaService.java:883:    public void setLongArmsEnabled(boolean z) {
+jadx-src/sources/dev/delta/quest/DeltaService.java:884:        this.longArmsEnabled = z;
+jadx-src/sources/dev/delta/quest/DeltaService.java:890:        applyLongArms();
+jadx-src/sources/dev/delta/quest/DeltaService.java:891:        this.preferences.edit().putBoolean(PREF_LONG_ARMS, this.longArmsEnabled).putBoolean(PREF_FLY_RT, this.flyRtEnabled).putBoolean(PREF_VERTICAL, this.verticalEnabled).putBoolean(PREF_CAR, this.carEnabled).apply();
+jadx-src/sources/dev/delta/quest/DeltaService.java:951:    public void setLongArmsOffset(float f) {
+jadx-src/sources/dev/delta/quest/DeltaService.java:952:        this.longArmsOffset = f;
+jadx-src/sources/dev/delta/quest/DeltaService.java:953:        applyLongArms();
+jadx-src/sources/dev/delta/quest/DeltaService.java:954:        this.preferences.edit().putFloat(PREF_LONG_ARMS_OFFSET, this.longArmsOffset).apply();
+jadx-src/sources/dev/delta/quest/DeltaService.java:982:    public float getLongArmsOffset() {
+jadx-src/sources/dev/delta/quest/DeltaService.java:983:        return this.longArmsOffset;
+
+=== Long Arms references in decoded bytecode ===
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:85:.field public static final PREF_LONG_ARMS:Ljava/lang/String; = "long_arms_enabled"
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:87:.field public static final PREF_LONG_ARMS_OFFSET:Ljava/lang/String; = "long_arms_offset"
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:178:.field private volatile longArmsEnabled:Z
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:180:.field private volatile longArmsOffset:F
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:534:.method private applyLongArms()V
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:548:    iget-boolean v0, p0, Ldev/delta/quest/DeltaService;->longArmsEnabled:Z
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:1430:    const-string v1, "long_arms_enabled"
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:1436:    iput-boolean v0, p0, Ldev/delta/quest/DeltaService;->longArmsEnabled:Z
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:1476:    const-string v1, "long_arms_offset"
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:1484:    iput v0, p0, Ldev/delta/quest/DeltaService;->longArmsOffset:F
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:2965:    invoke-direct {p0}, Ldev/delta/quest/DeltaService;->applyLongArms()V
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:3571:.method public getLongArmsOffset()F
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:3575:    iget v0, p0, Ldev/delta/quest/DeltaService;->longArmsOffset:F
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:3707:.method public isLongArmsEnabled()Z
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:3711:    iget-boolean v0, p0, Ldev/delta/quest/DeltaService;->longArmsEnabled:Z
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:5639:.method public setLongArmsEnabled(Z)V
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:5644:    iput-boolean p1, p0, Ldev/delta/quest/DeltaService;->longArmsEnabled:Z
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:5662:    invoke-direct {p0}, Ldev/delta/quest/DeltaService;->applyLongArms()V
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:5671:    const-string v1, "long_arms_enabled"
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:5673:    iget-boolean v2, p0, Ldev/delta/quest/DeltaService;->longArmsEnabled:Z
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:5718:.method public setLongArmsOffset(F)V
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:5723:    iput p1, p0, Ldev/delta/quest/DeltaService;->longArmsOffset:F
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:5726:    invoke-direct {p0}, Ldev/delta/quest/DeltaService;->applyLongArms()V
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:5735:    const-string v1, "long_arms_offset"
+decoded/smali_classes4/dev/delta/quest/DeltaService.smali:5737:    iget v2, p0, Ldev/delta/quest/DeltaService;->longArmsOffset:F
+decoded/smali_classes4/dev/delta/quest/MainActivity$21.smali:54:    invoke-virtual {v0, p1}, Ldev/delta/quest/MainActivity;->lambda$longArmsToggle(Landroid/view/View;)V
+decoded/smali_classes4/dev/delta/quest/MainActivity$$ExternalSyntheticLambda37.smali:39:    invoke-virtual {v0, p1, p2, p3}, Ldev/delta/quest/MainActivity;->lambda$longArmsSliderChange(Landroid/widget/SeekBar;IZ)V
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:110:.field private longArmsButton:Landroid/widget/Button;
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:112:.field private longArmsEnabled:Z
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:114:.field private longArmsLabel:Landroid/widget/TextView;
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:116:.field private longArmsOffset:F
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:118:.field private longArmsSlider:Landroid/widget/SeekBar;
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:2218:    iget-object v1, v0, Ldev/delta/quest/MainActivity;->longArmsButton:Landroid/widget/Button;
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:2225:    iget-boolean v2, v0, Ldev/delta/quest/MainActivity;->longArmsEnabled:Z
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:2227:    sget v3, Ldev/delta/quest/R$string;->long_arms_on:I
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:2229:    sget v4, Ldev/delta/quest/R$string;->long_arms_off:I
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:3843:    iget-object v0, p0, Ldev/delta/quest/MainActivity;->longArmsButton:Landroid/widget/Button;
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:4384:.method public lambda$longArmsSliderChange(Landroid/widget/SeekBar;IZ)V
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:4404:    iput v0, p0, Ldev/delta/quest/MainActivity;->longArmsOffset:F
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:4414:    iget v1, p0, Ldev/delta/quest/MainActivity;->longArmsOffset:F
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:4416:    invoke-virtual {v0, v1}, Ldev/delta/quest/DeltaService;->setLongArmsOffset(F)V
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:4426:.method public lambda$longArmsToggle(Landroid/view/View;)V
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:4431:    iget-boolean v0, p0, Ldev/delta/quest/MainActivity;->longArmsEnabled:Z
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:4435:    iput-boolean v0, p0, Ldev/delta/quest/MainActivity;->longArmsEnabled:Z
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:4445:    iget-boolean v1, p0, Ldev/delta/quest/MainActivity;->longArmsEnabled:Z
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:4447:    invoke-virtual {v0, v1}, Ldev/delta/quest/DeltaService;->setLongArmsEnabled(Z)V
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:6593:    sget v0, Ldev/delta/quest/R$id;->long_arms_button:I
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:6601:    iput-object v0, p0, Ldev/delta/quest/MainActivity;->longArmsButton:Landroid/widget/Button;
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:7099:    invoke-virtual {p1}, Ldev/delta/quest/DeltaService;->isLongArmsEnabled()Z
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:7103:    iput-boolean v0, p0, Ldev/delta/quest/MainActivity;->longArmsEnabled:Z
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:7134:    invoke-virtual {p1}, Ldev/delta/quest/DeltaService;->getLongArmsOffset()F
+decoded/smali_classes4/dev/delta/quest/MainActivity.smali:7138:    iput v0, p0, Ldev/delta/quest/MainActivity;->longArmsOffset:F
+decoded/smali_classes2/dev/delta/quest/R$id.smali:89:.field public static long_arms_button:I = 0x7f050060
+decoded/smali_classes2/dev/delta/quest/R$id.smali:91:.field public static long_arms_label:I = 0x7f050061
+decoded/smali_classes2/dev/delta/quest/R$id.smali:93:.field public static long_arms_slider:I = 0x7f050062
+decoded/smali_classes2/dev/delta/quest/R$string.smali:107:.field public static long_arms_off:I = 0x7f090045
+decoded/smali_classes2/dev/delta/quest/R$string.smali:109:.field public static long_arms_offset_label:I = 0x7f090046
+decoded/smali_classes2/dev/delta/quest/R$string.smali:111:.field public static long_arms_on:I = 0x7f090047
+
 === UI timers, handlers, polling, rendering and collection hot spots ===
 
 === Main activities and menu/controller classes ===
