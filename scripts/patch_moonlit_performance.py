@@ -112,7 +112,7 @@ s = main.read_text()
 rgb_assignment = "    iput-boolean v2, p0, Ldev/delta/quest/MainActivity;->rgbCyclerEnabled:Z"
 if s.count(rgb_assignment) != 1:
     raise SystemExit("Expected one RGB preference assignment")
-s = s.replace(rgb_assignment, "    const/4 v2, 0x0\\n" + rgb_assignment)
+s = s.replace(rgb_assignment, "    const/4 v2, 0x0\n" + rgb_assignment)
 
 cycler = re.compile(r"(?ms)^\.method synthetic lambda\$wireCustomisation\$12\$dev-delta-quest-MainActivity\(Landroid/view/View;\)V.*?^\.end method")
 cycler_replacement = """.method synthetic lambda$wireCustomisation$12$dev-delta-quest-MainActivity(Landroid/view/View;)V
