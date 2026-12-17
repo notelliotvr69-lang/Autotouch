@@ -104,6 +104,55 @@ s, n = pat.subn(lambda _: restart, s)
 if n != 1:
     raise SystemExit(f"Expected one restartTitleAnimation method, found {n}")
 
+
+# Disable the old 80ms RGB hue loop. The custom colour picker is the supported
+# colour control, so the continuous animation and its button are unnecessary.
+main = ROOT / "MainActivity.smali"
+s = main.read_text()
+create = re.compile(r"(?ms)(^\\.method protected onCreate\\(Landroid/os/Bundle;\\)V.*?)(^\\.end method)")
+m = create.search(s)
+if not m:
+    raise SystemExit("MainActivity.onCreate() not found")
+body = m.group(1)
+rgb_load = """    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v2
+
+    iput-boolean v2, p0, Ldev/delta/quest/MainActivity;->rgbCyclerEnabled:Z"""
+if body.count(rgb_load) != 1:
+    raise SystemExit("Expected one RGB preference load")
+body = body.replace(rgb_load, """    const/4 v2, 0x0
+    iput-boolean v2, p0, Ldev/delta/quest/MainActivity;->rgbCyclerEnabled:Z""")
+s = s[:m.start(1)] + body + s[m.end(1):]
+
+cycler = re.compile(r"(?ms)^\\.method synthetic lambda\\$wireCustomisation\\$12\\$dev-delta-quest-MainActivity\\(Landroid/view/View;\\)V.*?^\\.end method")
+cycler_replacement = """.method synthetic lambda$wireCustomisation$12$dev-delta-quest-MainActivity(Landroid/view/View;)V
+    .locals 1
+    const/4 v0, 0x0
+    iput-boolean v0, p0, Ldev/delta/quest/MainActivity;->rgbCyclerEnabled:Z
+    invoke-direct {p0}, Ldev/delta/quest/MainActivity;->renderCustomisationLabels()V
+    return-void
+.end method"""
+s, n = cycler.subn(lambda _: cycler_replacement, s)
+if n != 1:
+    raise SystemExit(f"Expected one RGB cycle click handler, found {n}")
+
+labels = re.compile(r"(?ms)^\\.method private renderCustomisationLabels\\(\\)V.*?^\\.end method")
+m = labels.search(s)
+if not m:
+    raise SystemExit("renderCustomisationLabels() not found")
+body = m.group(0)
+if "setVisibility(I)V" not in body:
+    body = body.replace("    .line 1308\n    return-void", """    iget-object v0, p0, Ldev/delta/quest/MainActivity;->rgbCyclerButton:Landroid/widget/Button;
+    if-eqz v0, :rgb_hidden
+    const/16 v1, 0x8
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+    :rgb_hidden
+    return-void""")
+    s = s[:m.start()] + body + s[m.end():]
+main.write_text(s)
+print("Disabled and hid the old RGB cycle; the custom picker remains active.")
+
 # The FPS label was driven by a Choreographer callback on every rendered frame.
 # It is diagnostic-only, so stop scheduling it while keeping the menu functional.
 frame = re.compile(r"(?ms)^\.method public doFrame\(J\)V.*?^\.end method")
