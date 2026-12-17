@@ -35,6 +35,28 @@ jobs:
           curl -L --fail --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o /tmp/apktool.jar
           java -jar /tmp/apktool.jar d -f MoonlitV2.apk -o apktool-decoded
 
+      - name: Export original ADB backend and Long Arms source
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/moonlit-original/quest /tmp/moonlit-original/adb
+          cp apktool-decoded/smali_classes4/dev/delta/quest/AdbManager.smali /tmp/moonlit-original/quest/
+          cp apktool-decoded/smali_classes4/dev/delta/quest/AdbManager\$OcularManager.smali /tmp/moonlit-original/quest/
+          cp apktool-decoded/smali_classes4/dev/delta/quest/DeltaService.smali /tmp/moonlit-original/quest/
+          cp apktool-decoded/smali_classes4/dev/delta/quest/MainActivity.smali /tmp/moonlit-original/quest/
+          for d in apktool-decoded/smali*/io/github/muntashirakon/adb; do
+            if [ -d "$d" ]; then
+              find "$d" -maxdepth 1 -type f -name '*.smali' -exec cp {} /tmp/moonlit-original/adb/ \;
+            fi
+          done
+          cd /tmp
+          zip -qr moonlit-original-source.zip moonlit-original
+      - name: Upload original source diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: Moonlit-Original-Source
+          path: /tmp/moonlit-original-source.zip
+          retention-days: 3
+
       - name: Patch Moonlit cross-device ADB
         run: |
           set -euo pipefail
