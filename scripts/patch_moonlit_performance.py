@@ -74,7 +74,7 @@ pulse = re.compile(r"(?ms)^[ \t]*iget-object v0, p0, Ldev/delta/quest/MainActivi
 
 s, pulse_count = pulse.subn("", s, count=1)
 if pulse_count != 1:
-    print("Logo pulse scheduling was already absent.")
+    raise SystemExit(f"Expected one logo pulse scheduler, found {pulse_count}")
 
 restart = """.method private restartTitleAnimation()V
     .locals 2
