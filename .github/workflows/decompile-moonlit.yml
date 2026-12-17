@@ -65,6 +65,23 @@ jobs:
           python3 scripts/patch_moonlit_performance.py
           python3 scripts/patch_moonlit_long_arms.py
 
+      - name: Export patched source for connection and UI diagnostics
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/moonlit-diagnostics
+          cp -a apktool-decoded/smali_classes4/dev/delta/quest /tmp/moonlit-diagnostics/
+          cp -a apktool-decoded/smali_classes4/io/github/muntashirakon/adb /tmp/moonlit-diagnostics/adb-library
+          cp -a apktool-decoded/res/layout /tmp/moonlit-diagnostics/layouts
+          cp -a apktool-decoded/res/xml /tmp/moonlit-diagnostics/xml 2>/dev/null || true
+          cd /tmp
+          zip -qr moonlit-source-diagnostics.zip moonlit-diagnostics
+      - name: Upload source diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: Moonlit-Source-Diagnostics
+          path: /tmp/moonlit-source-diagnostics.zip
+          retention-days: 3
+
       - name: Set up Android build tools
         uses: android-actions/setup-android@v3
         with:
