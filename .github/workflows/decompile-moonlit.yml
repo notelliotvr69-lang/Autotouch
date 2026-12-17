@@ -43,6 +43,8 @@ jobs:
           cp apktool-decoded/smali_classes4/dev/delta/quest/AdbManager\$OcularManager.smali /tmp/moonlit-original/quest/
           cp apktool-decoded/smali_classes4/dev/delta/quest/DeltaService.smali /tmp/moonlit-original/quest/
           cp apktool-decoded/smali_classes4/dev/delta/quest/MainActivity.smali /tmp/moonlit-original/quest/
+          mkdir -p /tmp/moonlit-original/adb/android
+          cp apktool-decoded/smali_classes4/io/github/muntashirakon/adb/android/*.smali /tmp/moonlit-original/adb/android/
           for d in apktool-decoded/smali*/io/github/muntashirakon/adb; do
             if [ -d "$d" ]; then
               find "$d" -maxdepth 1 -type f -name '*.smali' -exec cp {} /tmp/moonlit-original/adb/ \;
