@@ -49,9 +49,6 @@ replacement = r""".method private applyLongArms()V
     iget-object v0, p0, Ldev/delta/quest/DeltaService;->adb:Ldev/delta/quest/AdbManager;
     invoke-virtual {v0, v1}, Ldev/delta/quest/AdbManager;->executeLatestState(Ljava/lang/String;)V
 
-    const/4 v0, 0x0
-    invoke-virtual {p0, v0}, Ldev/delta/quest/DeltaService;->broadcastStatus(Ljava/lang/String;)V
-
     :done
     return-void
 .end method"""
