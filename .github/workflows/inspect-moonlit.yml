@@ -7,6 +7,8 @@ on:
     paths:
       - "MoonlitV2.apk"
       - ".github/workflows/inspect-moonlit.yml"
+      - "scripts/patch_moonlit_performance.py"
+      - "scripts/MoonlitColorPicker.java"
 
 permissions:
   contents: write
