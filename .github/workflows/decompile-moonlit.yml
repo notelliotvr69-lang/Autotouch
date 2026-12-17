@@ -38,22 +38,24 @@ jobs:
           python3 scripts/patch_moonlit_cross_device.py
           grep -n -A3 -B2 'mAdbDaemonDiscoveredListener' apktool-decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali | tail -n 12
 
-      - name: Patch existing Pull Mod feature
+      - name: Disable Pull Mod command
         run: |
           set -euo pipefail
           python3 - <<'PY'
           from pathlib import Path
           p = Path("apktool-decoded/smali_classes4/dev/delta/quest/DeltaService.smali")
           s = p.read_text()
-          old = r'''    const-string v4, "setprop debug.oculus.headlock 1; i=1; while [ $i -lt 5 ]; do setprop debug.oculus.headlock.translation.z -$(awk -v i=$i \'BEGIN {print i * 0.5}\'); i=$((i + 1)); done; setprop debug.oculus.headlock.translation.z 999999; setprop debug.oculus.headlock 0"'''
-          new = r'''    const-string v4, "setprop debug.oculus.headlock 1; setprop debug.oculus.headlock.translation.z -0.5; setprop debug.oculus.headlock.translation.z -1.0; setprop debug.oculus.headlock.translation.z -1.5; setprop debug.oculus.headlock.translation.z -2.0; setprop debug.oculus.headlock.translation.z 999999; setprop debug.oculus.headlock 0"'''
-          count = s.count(old)
-          if count != 1:
-              raise SystemExit(f"Expected exactly one Pull Mod command, found {count}; refusing to build.")
-          p.write_text(s.replace(old, new))
-          print("Patched Pull Mod: four explicit movement stages; both grip codes remain enabled.")
+          commands = [
+              r'''    const-string v4, "setprop debug.oculus.headlock 1; i=1; while [ $i -lt 5 ]; do setprop debug.oculus.headlock.translation.z -$(awk -v i=$i \'BEGIN {print i * 0.5}\'); i=$((i + 1)); done; setprop debug.oculus.headlock.translation.z 999999; setprop debug.oculus.headlock 0"''',
+              r'''    const-string v4, "setprop debug.oculus.headlock 1; setprop debug.oculus.headlock.translation.z -0.5; setprop debug.oculus.headlock.translation.z -1.0; setprop debug.oculus.headlock.translation.z -1.5; setprop debug.oculus.headlock.translation.z -2.0; setprop debug.oculus.headlock.translation.z 999999; setprop debug.oculus.headlock 0"'''
+          ]
+          found = [cmd for cmd in commands if s.count(cmd) == 1]
+          if len(found) != 1:
+              raise SystemExit(f"Expected exactly one known Pull Mod command, found {len(found)}; refusing to build.")
+          p.write_text(s.replace(found[0], '    const-string v4, "true"'))
+          print("Disabled Pull Mod command execution.")
           PY
-          grep -n -A2 -B2 'translation.z -0.5' apktool-decoded/smali_classes4/dev/delta/quest/DeltaService.smali
+          grep -n 'const-string v4, "true"' apktool-decoded/smali_classes4/dev/delta/quest/DeltaService.smali
 
       - name: Remove animated starfield and RGB cycling
         run: |
