@@ -114,15 +114,10 @@ m = create.search(s)
 if not m:
     raise SystemExit("MainActivity.onCreate() not found")
 body = m.group(1)
-rgb_load = """    invoke-interface {v0, v2, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
-
-    move-result v2
-
-    iput-boolean v2, p0, Ldev/delta/quest/MainActivity;->rgbCyclerEnabled:Z"""
-if body.count(rgb_load) != 1:
-    raise SystemExit("Expected one RGB preference load")
-body = body.replace(rgb_load, """    const/4 v2, 0x0
-    iput-boolean v2, p0, Ldev/delta/quest/MainActivity;->rgbCyclerEnabled:Z""")
+rgb_assignment = "    iput-boolean v2, p0, Ldev/delta/quest/MainActivity;->rgbCyclerEnabled:Z"
+if body.count(rgb_assignment) != 1:
+    raise SystemExit("Expected one RGB preference assignment")
+body = body.replace(rgb_assignment, "    const/4 v2, 0x0\\n" + rgb_assignment)
 s = s[:m.start(1)] + body + s[m.end(1):]
 
 cycler = re.compile(r"(?ms)^\.method synthetic lambda\$wireCustomisation\$12\$dev-delta-quest-MainActivity\(Landroid/view/View;\)V.*?^\.end method")
