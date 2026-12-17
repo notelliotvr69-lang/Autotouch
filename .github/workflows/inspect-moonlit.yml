@@ -64,6 +64,12 @@ jobs:
             echo "=== App-owned source inventory ==="
             find jadx-src/sources/dev/delta/quest -type f -name '*.java' | sort
             echo
+            echo "=== Long Arms implementation and controller pose pipeline ==="
+            grep -RniE 'applyLongArms|setLongArmsEnabled|setLongArmsOffset|Long Arms|long.?arms|controller.*(position|pose)|(position|pose).*controller|TrackedPose|Pose;|Vector3|Quaternion' jadx-src/sources/dev/delta/quest --include='*.java' | head -n 700 || true
+            echo
+            echo "=== Long Arms references in decoded bytecode ==="
+            grep -RniE 'applyLongArms|setLongArmsEnabled|setLongArmsOffset|headlock3|Long Arms|long.?arms' decoded --include='*.smali' | head -n 500 || true
+            echo
             echo "=== UI timers, handlers, polling, rendering and collection hot spots ==="
             grep -RniE 'Handler|postDelayed|scheduleAtFixedRate|scheduleWithFixedDelay|while *\\(|for *\\(|TimerTask|runOnUiThread|invalidate\\(|requestLayout\\(|notifyDataSetChanged|RecyclerView|ValueAnimator|ObjectAnimator|Thread\\.sleep|new Thread|Executors\\.' jadx-src/sources/dev/delta/quest --include='*.java' | head -n 1000 || true
             echo
