@@ -37,7 +37,7 @@ public final class MoonlitColorPicker {
 
     private static void show(final Activity activity) {
         final SharedPreferences prefs = activity.getSharedPreferences("delta", 0);
-        int initial = prefs.getInt("custom_accent", Color.rgb(139, 124, 255));
+        int initial = prefs.getInt("custom_accent", Color.rgb(255, 106, 0));
         float[] hsv = new float[3];
         Color.colorToHSV(initial, hsv);
         final float[] selected = hsv;
