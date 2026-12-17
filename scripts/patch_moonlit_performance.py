@@ -36,7 +36,7 @@ if "MoonlitColorPicker;->attach" not in method:
     if not re.search(r"(?m)^\s*return-void\s*$", method):
         raise SystemExit("wireCustomisation has no return-void")
     method = re.sub(r"(?m)^\s*return-void\s*$",
-        "    invoke-static {p0}, Ldev/delta/quest/MoonlitColorPicker;->attach(Landroid/app/Activity;)V\n    return-void",
+        "    invoke-static {p0}, Ldev/delta/quest/MoonlitColorPicker;->attach(Landroid/app/Activity;)V\n    return-void\n",
         method, count=1)
     s = s[:m.start(1)] + method + s[m.end(1):]
 
