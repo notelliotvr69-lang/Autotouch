@@ -109,7 +109,7 @@ if n != 1:
 # colour control, so the continuous animation and its button are unnecessary.
 main = ROOT / "MainActivity.smali"
 s = main.read_text()
-create = re.compile(r"(?ms)(^\\.method protected onCreate\\(Landroid/os/Bundle;\\)V.*?)(^\\.end method)")
+create = re.compile(r"(?ms)(^\.method protected onCreate\(Landroid/os/Bundle;\)V.*?)(^\.end method)")
 m = create.search(s)
 if not m:
     raise SystemExit("MainActivity.onCreate() not found")
@@ -125,7 +125,7 @@ body = body.replace(rgb_load, """    const/4 v2, 0x0
     iput-boolean v2, p0, Ldev/delta/quest/MainActivity;->rgbCyclerEnabled:Z""")
 s = s[:m.start(1)] + body + s[m.end(1):]
 
-cycler = re.compile(r"(?ms)^\\.method synthetic lambda\\$wireCustomisation\\$12\\$dev-delta-quest-MainActivity\\(Landroid/view/View;\\)V.*?^\\.end method")
+cycler = re.compile(r"(?ms)^\.method synthetic lambda\$wireCustomisation\$12\$dev-delta-quest-MainActivity\(Landroid/view/View;\)V.*?^\.end method")
 cycler_replacement = """.method synthetic lambda$wireCustomisation$12$dev-delta-quest-MainActivity(Landroid/view/View;)V
     .locals 1
     const/4 v0, 0x0
@@ -137,7 +137,7 @@ s, n = cycler.subn(lambda _: cycler_replacement, s)
 if n != 1:
     raise SystemExit(f"Expected one RGB cycle click handler, found {n}")
 
-labels = re.compile(r"(?ms)^\\.method private renderCustomisationLabels\\(\\)V.*?^\\.end method")
+labels = re.compile(r"(?ms)^\.method private renderCustomisationLabels\(\)V.*?^\.end method")
 m = labels.search(s)
 if not m:
     raise SystemExit("renderCustomisationLabels() not found")
