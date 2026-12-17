@@ -1,6 +1,8 @@
 from pathlib import Path
 import re
 
+# Build fix: disable decorative animation while preserving app functionality.
+
 ROOT = Path("apktool-decoded/smali_classes4/dev/delta/quest")
 
 def replace_void_method(path: Path, method_pattern: str, label: str) -> None:
