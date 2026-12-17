@@ -109,6 +109,7 @@ m = sync.search(s)
 if not m:
     raise SystemExit("syncSettingsFromService() not found")
 body = m.group(1)
+body = body.replace("    .locals 2", "    .locals 3", 1)
 needle = "    iput v0, p0, Ldev/delta/quest/MainActivity;->longArmsOffset:F"
 if body.count(needle) != 1:
     raise SystemExit("Expected one longArmsOffset assignment in service sync")
