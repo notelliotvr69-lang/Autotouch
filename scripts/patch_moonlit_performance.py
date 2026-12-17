@@ -70,7 +70,7 @@ main.write_text(s)
 # decorative and continuously schedule UI work while the menu is open.
 main = ROOT / "MainActivity.smali"
 s = main.read_text()
-pulse = re.compile(r"(?ms)^[ \\t]*iget-object v0, p0, Ldev/delta/quest/MainActivity;->titleHandler:Landroid/os/Handler;\\n[ \\t]*iget-object v1, p0, Ldev/delta/quest/MainActivity;->logoPulse:Ljava/lang/Runnable;\\n[ \\t]*const-wide/16 v3, 0x226\\n[ \\t]*invoke-virtual \\{v0, v1, v3, v4\\}, Landroid/os/Handler;->postDelayed\\(Ljava/lang/Runnable;J\\)Z\\n")
+pulse = re.compile(r"(?ms)^[ \t]*iget-object v0, p0, Ldev/delta/quest/MainActivity;->titleHandler:Landroid/os/Handler;\n[ \t]*iget-object v1, p0, Ldev/delta/quest/MainActivity;->logoPulse:Ljava/lang/Runnable;\n[ \t]*const-wide/16 v3, 0x226\n[ \t]*invoke-virtual \{v0, v1, v3, v4\}, Landroid/os/Handler;->postDelayed\(Ljava/lang/Runnable;J\)Z\n")
 s, pulse_count = pulse.subn("", s, count=1)
 if pulse_count != 1:
     print("Logo pulse scheduling was already absent.")
