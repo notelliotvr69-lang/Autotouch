@@ -9,6 +9,7 @@ on:
       - ".github/workflows/decompile-moonlit.yml"
       - "scripts/patch_moonlit_cross_device.py"
       - "scripts/patch_moonlit_performance.py"
+      - "scripts/patch_moonlit_long_arms.py"
       - "scripts/MoonlitColorPicker.java"
 
 permissions:
@@ -62,6 +63,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/patch_moonlit_performance.py
+          python3 scripts/patch_moonlit_long_arms.py
 
       - name: Set up Android build tools
         uses: android-actions/setup-android@v3
