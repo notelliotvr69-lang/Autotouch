@@ -54,7 +54,7 @@ current = """.method private currentAccent()I
     const/high16 v1, -0x80000000
     if-ne v0, v1, :custom
 
-    const v0, -0x748301
+    const v0, -0x9600
     return v0
 
     :custom
