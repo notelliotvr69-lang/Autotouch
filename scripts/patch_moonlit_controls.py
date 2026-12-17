@@ -34,6 +34,15 @@ s, n = click.subn(lambda _: replacement, s)
 if n != 1:
     raise SystemExit(f"Expected one Connect button click handler, found {n}")
 
+# Keep the failure hint consistent with the new single-tap Connect behavior.
+receiver = ROOT / "MainActivity$3.smali"
+rs = receiver.read_text()
+old_hint = r'\nDouble-click Connect for custom settings'
+new_hint = r'\nTap Connect to open pairing settings'
+if rs.count(old_hint) != 1:
+    raise SystemExit("Expected one stale double-click hint")
+receiver.write_text(rs.replace(old_hint, new_hint))
+
 # The slider callback existed but was never attached to a SeekBar. Add the
 # missing control in the Locomotion page and connect its existing listener.
 if "installLongArmsSlider()V" not in s:
