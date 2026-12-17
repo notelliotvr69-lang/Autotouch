@@ -131,5 +131,32 @@ if "longArmsSlider;->setProgress" not in body:
 
 s = s.replace('const-string v4, ". Connecting to 127.0.0.1:"',
               'const-string v4, ". ADB connection port: "')
+
+# Avoid rebuilding every menu control while the user drags the slider.
+slider_callback = re.compile(r"(?ms)^\.method public lambda\$longArmsSliderChange\(Landroid/widget/SeekBar;IZ\)V.*?^\.end method")
+slider_replacement = """.method public lambda$longArmsSliderChange(Landroid/widget/SeekBar;IZ)V
+    .locals 2
+    if-eqz p3, :done
+    int-to-float v0, p2
+    const/high16 v1, 0x43480000
+    sub-float/2addr v0, v1
+    const/high16 v1, 0x42c80000
+    div-float/2addr v0, v1
+    iput v0, p0, Ldev/delta/quest/MainActivity;->longArmsOffset:F
+    sget-object v0, Ldev/delta/quest/DeltaService;->instance:Ldev/delta/quest/DeltaService;
+    if-eqz v0, :done
+    sget-object v0, Ldev/delta/quest/DeltaService;->instance:Ldev/delta/quest/DeltaService;
+    iget v1, p0, Ldev/delta/quest/MainActivity;->longArmsOffset:F
+    invoke-virtual {v0, v1}, Ldev/delta/quest/DeltaService;->setLongArmsOffset(F)V
+    :done
+    return-void
+.end method"""
+s, n = slider_callback.subn(lambda _: slider_replacement, s)
+if n != 1:
+    raise SystemExit(f"Expected one Long Arms slider callback, found {n}")
+# Keep the dynamically-added label readable on Moonlit's dark background.
+s = s.replace('    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V\n    const/4 v3, 0x3',
+              '    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V\n    const v3, -0x1\n    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V\n    const/4 v3, 0x3')
+
 MAIN.write_text(s)
 print("Patched Connect dialog entry, installed the missing Long Arms slider/listener, and synced saved slider value.")
