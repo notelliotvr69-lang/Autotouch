@@ -64,5 +64,47 @@ pattern = re.compile(r"(?ms)^\.method private currentAccent\(\)I.*?^\.end method
 s, n = pattern.subn(lambda _: current, s)
 if n != 1:
     raise SystemExit(f"Expected one currentAccent method, found {n}")
+
+# Remove the perpetual logo pulse and animated title loop. These are purely
+# decorative and continuously schedule UI work while the menu is open.
+main = ROOT / "MainActivity.smali"
+s = main.read_text()
+pulse = """    iget-object v0, p0, Ldev/delta/quest/MainActivity;->titleHandler:Landroid/os/Handler;
+
+    iget-object v1, p0, Ldev/delta/quest/MainActivity;->logoPulse:Ljava/lang/Runnable;
+
+    const-wide/16 v3, 0x226
+
+    invoke-virtual {v0, v1, v3, v4}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z"""
+if pulse in s:
+    s = s.replace(pulse, "", 1)
+else:
+    print("Logo pulse scheduling was already absent.")
+
+restart = """.method private restartTitleAnimation()V
+    .locals 2
+
+    iget-object v0, p0, Ldev/delta/quest/MainActivity;->titleHandler:Landroid/os/Handler;
+    iget-object v1, p0, Ldev/delta/quest/MainActivity;->titleAnimator:Ljava/lang/Runnable;
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+
+    const/4 v0, 0x0
+    iput-boolean v0, p0, Ldev/delta/quest/MainActivity;->animatedTitleEnabled:Z
+    iput-boolean v0, p0, Ldev/delta/quest/MainActivity;->titleAnimationRunning:Z
+
+    iget-object v0, p0, Ldev/delta/quest/MainActivity;->titleText:Landroid/widget/TextView;
+    if-eqz v0, :done
+    sget v1, Ldev/delta/quest/R$string;->app_name:I
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(I)V
+    :done
+    return-void
+.end method"""
+pat = re.compile(r"(?ms)^\.method private restartTitleAnimation\(\)V.*?^\.end method")
+s, n = pat.subn(lambda _: restart, s)
+if n != 1:
+    raise SystemExit(f"Expected one restartTitleAnimation method, found {n}")
+main.write_text(s)
+print("Disabled continuous logo/title animations to reduce menu rendering work.")
+
 main.write_text(s)
 print("Removed animated starfield and old RGB/preset theme logic; custom picker hook installed.")
