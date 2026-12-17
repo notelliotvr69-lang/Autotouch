@@ -8,6 +8,7 @@ on:
       - "MoonlitV2.apk"
       - ".github/workflows/decompile-moonlit.yml"
       - "scripts/patch_moonlit_cross_device.py"
+      - "scripts/patch_moonlit_controls.py"
       - "scripts/patch_moonlit_performance.py"
       - "scripts/patch_moonlit_long_arms.py"
       - "scripts/MoonlitColorPicker.java"
@@ -38,6 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/patch_moonlit_cross_device.py
+          python3 scripts/patch_moonlit_controls.py
           grep -n -A3 -B2 'mAdbDaemonDiscoveredListener' apktool-decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali | tail -n 12
 
       - name: Disable Pull Mod command
