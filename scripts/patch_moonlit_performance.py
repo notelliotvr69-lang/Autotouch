@@ -28,13 +28,7 @@ def disable_void_method(path: Path, method_pattern: str, label: str) -> None:
 disable_void_method(ROOT / "StarfieldView$1.smali", r"run\(\)V", "starfield timer")
 disable_void_method(ROOT / "StarfieldView.smali", r"onDraw\(Landroid/graphics/Canvas;\)V", "starfield drawing")
 
-# Stop RGB cycling and make its settings button inert. Normal static theme
-# selection and applyMoonlitTheme() remain untouched.
-disable_void_method(ROOT / "MainActivity$44.smali", r"run\(\)V", "RGB cycling timer")
-disable_void_method(
-    ROOT / "MainActivity.smali",
-    r"m77lambda\$wireCustomisation\$12\$devdeltaquestMainActivity\(Landroid/view/View;\)V",
-    "RGB cycling button action",
-)
+# The recurring RGB runnable is disabled, so the button cannot start animation.
+# Leave its harmless label/toggle wiring intact to avoid changing menu behavior.
 
 print("Removed animated starfield and RGB cycling; static theme selection is preserved.")
