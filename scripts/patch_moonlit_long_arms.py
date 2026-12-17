@@ -43,7 +43,7 @@ replacement = r""".method private applyLongArms()V
     goto :execute
 
     :disable
-    const-string v1, "setprop debug.oculus.headlock.translation.x 0; setprop debug.oculus.headlock.translation.y 0; setprop debug.oculus.headlock.translation.z 0; setprop debug.oculus.headlock.rotation.x \"\\\"\\\"; setprop debug.oculus.headlock.rotation.y \"\\\"\\\"; setprop debug.oculus.headlock.rotation.z \"\\\"\\\"; setprop debug.oculus.headlock 0; dumpsys DumpsysProxy VrRuntime cmd input controllers override none"
+    const-string v1, "setprop debug.oculus.headlock.translation.x 0; setprop debug.oculus.headlock.translation.y 0; setprop debug.oculus.headlock.translation.z 0; setprop debug.oculus.headlock.rotation.x 0; setprop debug.oculus.headlock.rotation.y 0; setprop debug.oculus.headlock.rotation.z 0; setprop debug.oculus.headlock 0; dumpsys DumpsysProxy VrRuntime cmd input controllers override none"
 
     :execute
     iget-object v0, p0, Ldev/delta/quest/DeltaService;->adb:Ldev/delta/quest/AdbManager;
