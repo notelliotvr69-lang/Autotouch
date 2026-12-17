@@ -9,6 +9,7 @@ on:
       - ".github/workflows/decompile-moonlit.yml"
       - "scripts/patch_moonlit_cross_device.py"
       - "scripts/patch_moonlit_performance.py"
+      - "scripts/MoonlitColorPicker.java"
 
 permissions:
   contents: write
@@ -62,15 +63,25 @@ jobs:
           set -euo pipefail
           python3 scripts/patch_moonlit_performance.py
 
+      - name: Set up Android build tools
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-35,build-tools;35.0.0"
+
+      - name: Compile custom colour picker
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/moonlit-picker-classes /tmp/moonlit-picker-dex
+          javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d /tmp/moonlit-picker-classes scripts/MoonlitColorPicker.java
+          mapfile -t CLASS_FILES < <(find /tmp/moonlit-picker-classes -name '*.class' -print)
+          "$ANDROID_HOME/build-tools/35.0.0/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output /tmp/moonlit-picker-dex "${CLASS_FILES[@]}"
+          cp /tmp/moonlit-picker-dex/classes.dex apktool-decoded/classes5.dex
+          test -s apktool-decoded/classes5.dex
+
       - name: Rebuild APK
         run: |
           set -euo pipefail
           java -jar /tmp/apktool.jar b apktool-decoded -o MoonlitV2-patched-unsigned.apk
-
-      - name: Set up Android build tools
-        uses: android-actions/setup-android@v3
-        with:
-          packages: "build-tools;35.0.0"
 
       - name: Align and sign APK
         run: |
