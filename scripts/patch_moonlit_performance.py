@@ -103,6 +103,44 @@ pat = re.compile(r"(?ms)^\.method private restartTitleAnimation\(\)V.*?^\.end me
 s, n = pat.subn(lambda _: restart, s)
 if n != 1:
     raise SystemExit(f"Expected one restartTitleAnimation method, found {n}")
+
+# The FPS label was driven by a Choreographer callback on every rendered frame.
+# It is diagnostic-only, so stop scheduling it while keeping the menu functional.
+frame = re.compile(r"(?ms)^\.method public doFrame\(J\)V.*?^\.end method")
+frame_replacement = """.method public doFrame(J)V
+    .locals 0
+    return-void
+.end method"""
+s, n = frame.subn(lambda _: frame_replacement, s)
+if n != 1:
+    raise SystemExit(f"Expected one FPS frame callback, found {n}")
+frame_start = """    const/4 v0, 0x1
+
+    iput-boolean v0, p0, Ldev/delta/quest/MainActivity;->frameCounterRunning:Z
+
+    .line 1166
+    const/4 v0, 0x0
+
+    iput v0, p0, Ldev/delta/quest/MainActivity;->framesSinceSample:I
+
+    .line 1167
+    const-wide/16 v0, 0x0
+
+    iput-wide v0, p0, Ldev/delta/quest/MainActivity;->sampleStartNanos:J
+
+    .line 1168
+    invoke-static {}, Landroid/view/Choreographer;->getInstance()Landroid/view/Choreographer;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p0}, Landroid/view/Choreographer;->postFrameCallback(Landroid/view/Choreographer$FrameCallback;)V"""
+if frame_start in s:
+    s = s.replace(frame_start, "", 1)
+else:
+    print("FPS callback startup was already absent.")
+main.write_text(s)
+print("Disabled the per-frame FPS callback to remove constant menu-thread work.")
+
 main.write_text(s)
 print("Disabled continuous logo/title animations to reduce menu rendering work.")
 
