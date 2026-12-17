@@ -5,17 +5,19 @@ ROOT = Path("apktool-decoded/smali_classes4/dev/delta/quest")
 ANDROID_UTILS = Path("apktool-decoded/smali_classes4/io/github/muntashirakon/adb/android/AndroidUtils.smali")
 MAIN = ROOT / "MainActivity.smali"
 
-# Restore the wildcard bind address used for local ADB/mDNS socket checks.
+# Restore the wildcard bind address used by the local ADB/mDNS socket check.
+# This is a bind address only; the outbound Quest destination is discovered by mDNS.
 s = ANDROID_UTILS.read_text()
-method = re.compile(r"(?ms)(^\.method public static getHostIpAddress\(Landroid/content/Context;\)Ljava/lang/String;.*?^\.end method)")
-m = method.search(s)
-if not m:
-    raise SystemExit("AndroidUtils.getHostIpAddress not found")
-body = m.group(1)
-if body.count('const-string v1, "127.0.0.1"') != 1:
-    raise SystemExit("Expected one loopback fallback in getHostIpAddress")
-body = body.replace('const-string v1, "127.0.0.1"', 'const-string v1, "0.0.0.0"')
-ANDROID_UTILS.write_text(s[:m.start(1)] + body + s[m.end(1):])
+method = re.compile(r"(?ms)^\\.method public static getHostIpAddress\\(Landroid/content/Context;\\)Ljava/lang/String;.*?^\\.end method")
+replacement = """.method public static getHostIpAddress(Landroid/content/Context;)Ljava/lang/String;
+    .locals 1
+    const-string v0, "0.0.0.0"
+    return-object v0
+.end method"""
+s, n = method.subn(lambda _: replacement, s)
+if n != 1:
+    raise SystemExit(f"Expected one getHostIpAddress method, found {n}")
+ANDROID_UTILS.write_text(s)
 print("Restored 0.0.0.0 for local socket binding; outbound Quest host remains discovered separately.")
 
 s = MAIN.read_text()
