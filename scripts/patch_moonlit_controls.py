@@ -135,7 +135,7 @@ s = s.replace('const-string v4, ". Connecting to 127.0.0.1:"',
 
 # Manual pairing retries must preserve the pairing port and six-digit code.
 # The old retries resent only the ADB port, overwriting the pairing request.
-custom = re.compile(r"(?ms)(^\\.method private connectCustom\\(IILjava/lang/String;\\)V.*?)(^\\.end method)")
+custom = re.compile(r"(?ms)(^\.method private connectCustom\(IILjava/lang/String;\)V.*?)(^\.end method)")
 m = custom.search(s)
 if not m:
     raise SystemExit("connectCustom() not found")
