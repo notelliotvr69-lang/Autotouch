@@ -8,7 +8,7 @@ MAIN = ROOT / "MainActivity.smali"
 # Restore the wildcard bind address used by the local ADB/mDNS socket check.
 # This is a bind address only; the outbound Quest destination is discovered by mDNS.
 s = ANDROID_UTILS.read_text()
-method = re.compile(r"(?ms)^\\.method public static getHostIpAddress\\(Landroid/content/Context;\\)Ljava/lang/String;.*?^\\.end method")
+method = re.compile(r"(?ms)^\.method public static getHostIpAddress\(Landroid/content/Context;\)Ljava/lang/String;.*?^\.end method")
 replacement = """.method public static getHostIpAddress(Landroid/content/Context;)Ljava/lang/String;
     .locals 1
     const-string v0, "0.0.0.0"
