@@ -109,16 +109,10 @@ if n != 1:
 # colour control, so the continuous animation and its button are unnecessary.
 main = ROOT / "MainActivity.smali"
 s = main.read_text()
-create = re.compile(r"(?ms)(^\.method protected onCreate\(Landroid/os/Bundle;\)V.*?)(^\.end method)")
-m = create.search(s)
-if not m:
-    raise SystemExit("MainActivity.onCreate() not found")
-body = m.group(1)
 rgb_assignment = "    iput-boolean v2, p0, Ldev/delta/quest/MainActivity;->rgbCyclerEnabled:Z"
-if body.count(rgb_assignment) != 1:
+if s.count(rgb_assignment) != 1:
     raise SystemExit("Expected one RGB preference assignment")
-body = body.replace(rgb_assignment, "    const/4 v2, 0x0\n" + rgb_assignment)
-s = s[:m.start(1)] + body + s[m.end(1):]
+s = s.replace(rgb_assignment, "    const/4 v2, 0x0\\n" + rgb_assignment)
 
 cycler = re.compile(r"(?ms)^\.method synthetic lambda\$wireCustomisation\$12\$dev-delta-quest-MainActivity\(Landroid/view/View;\)V.*?^\.end method")
 cycler_replacement = """.method synthetic lambda$wireCustomisation$12$dev-delta-quest-MainActivity(Landroid/view/View;)V
