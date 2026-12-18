@@ -187,7 +187,7 @@ print("Removed animated starfield and old RGB/preset theme logic; custom picker 
 # animations and animated page swipes active on every menu navigation.
 def replace_method(name, signature, body):
     global main, s
-    pattern = re.compile(r"(?ms)^\\.method private " + re.escape(name) + re.escape(signature) + r".*?^\\.end method")
+    pattern = re.compile(r"(?ms)^\.method private " + re.escape(name) + re.escape(signature) + r".*?^\\.end method")
     s, count = pattern.subn(lambda _: body, s)
     if count != 1:
         raise SystemExit(f"Expected one {name}{signature}, found {count}")
