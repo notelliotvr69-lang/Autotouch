@@ -210,9 +210,12 @@ end_marker = "    invoke-static {}, Ljava/lang/System;->nanoTime()J"
 end = mb.index(end_marker, start)
 prefix, suffix = mb[:start], mb[end:]
 guard = "    if-eqz v4, :cond_9\n"
-if suffix.count(guard) != 1:
-    raise SystemExit("Could not locate unique inactive-movement guard")
-suffix = suffix.replace(guard, guard + camera_read, 1)
+if guard not in suffix:
+    raise SystemExit("Could not locate inactive-movement guard")
+# movementTick has separate early exits for flying, movement intent, and
+# connection state; insert after the final connected-state guard.
+guard_pos = suffix.rfind(guard)
+suffix = suffix[:guard_pos] + guard + camera_read + suffix[guard_pos + len(guard):]
 mb2 = prefix + suffix
 ss = ss[:mm.start()] + mb2 + ss[mm.end():]
 service.write_text(ss)
