@@ -131,5 +131,18 @@ if n != 1:
 s = s.replace('    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V\n    const/4 v3, 0x3',
               '    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSize(F)V\n    const v3, -0x1\n    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextColor(I)V\n    const/4 v3, 0x3')
 
+# Connect must open the pairing dialog on the first tap. The stock first-tap
+# path starts the foreground ADB service before the user can enter pairing
+# details, which is the observed crash path on the affected build.
+connect_click = re.compile(r"(?ms)^\\.method public lambda\\$wireButtons\\$0\\(Landroid/view/View;\\)V.*?^\\.end method")
+connect_dialog = """.method public lambda$wireButtons$0(Landroid/view/View;)V
+    .locals 0
+    invoke-direct {p0}, Ldev/delta/quest/MainActivity;->showCustomConnectionDialog()V
+    return-void
+.end method"""
+s, n = connect_click.subn(lambda _: connect_dialog, s)
+if n != 1:
+    raise SystemExit(f"Expected one Connect button click handler, found {n}")
+
 MAIN.write_text(s)
-print("Patched Connect dialog entry, installed the missing Long Arms slider/listener, and synced saved slider value.")
+print("Connect now opens pairing details on the first tap without starting the ADB service.")
