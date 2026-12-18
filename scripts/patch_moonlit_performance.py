@@ -180,3 +180,49 @@ print("Disabled continuous logo/title animations to reduce menu rendering work."
 
 main.write_text(s)
 print("Removed animated starfield and old RGB/preset theme logic; custom picker hook installed.")
+
+
+# Remove the remaining menu transition workload. The previous performance
+# pass removed the starfield/title loops but left per-button staggered
+# animations and animated page swipes active on every menu navigation.
+def replace_method(name, signature, body):
+    global main, s
+    pattern = re.compile(r"(?ms)^\\.method private " + re.escape(name) + re.escape(signature) + r".*?^\\.end method")
+    s, count = pattern.subn(lambda _: body, s)
+    if count != 1:
+        raise SystemExit(f"Expected one {name}{signature}, found {count}")
+
+main = ROOT / "MainActivity.smali"
+s = main.read_text()
+replace_method("animateDropIn", r"(Landroid/view/View;)V", """.method private animateDropIn(Landroid/view/View;)V
+    .locals 1
+    if-eqz p1, :done
+    const/high16 v0, 0x3f800000
+    invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
+    const/4 v0, 0x0
+    invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationY(F)V
+    const/high16 v0, 0x3f800000
+    invoke-virtual {p1, v0}, Landroid/view/View;->setScaleX(F)V
+    invoke-virtual {p1, v0}, Landroid/view/View;->setScaleY(F)V
+    :done
+    return-void
+.end method""")
+replace_method("staggerButtons", r"(Landroid/view/View;)V", """.method private staggerButtons(Landroid/view/View;)V
+    .locals 0
+    return-void
+.end method""")
+replace_method("swipeOut", r"(Landroid/view/View;Ljava/lang/Runnable;)V", """.method private swipeOut(Landroid/view/View;Ljava/lang/Runnable;)V
+    .locals 1
+    if-eqz p1, :run_action
+    const/high16 v0, 0x3f800000
+    invoke-virtual {p1, v0}, Landroid/view/View;->setAlpha(F)V
+    const/4 v0, 0x0
+    invoke-virtual {p1, v0}, Landroid/view/View;->setTranslationX(F)V
+    :run_action
+    if-eqz p2, :done
+    invoke-interface {p2}, Ljava/lang/Runnable;->run()V
+    :done
+    return-void
+.end method""")
+main.write_text(s)
+print("Removed staggered button entrance animations and animated page swipes; menu navigation now switches immediately.")
