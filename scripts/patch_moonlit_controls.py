@@ -2,46 +2,9 @@ from pathlib import Path
 import re
 
 ROOT = Path("apktool-decoded/smali_classes4/dev/delta/quest")
-ANDROID_UTILS = Path("apktool-decoded/smali_classes4/io/github/muntashirakon/adb/android/AndroidUtils.smali")
 MAIN = ROOT / "MainActivity.smali"
 
-# Restore the wildcard bind address used by the local ADB/mDNS socket check.
-# This is a bind address only; the outbound Quest destination is discovered by mDNS.
-s = ANDROID_UTILS.read_text()
-method = re.compile(r"(?ms)^\.method public static getHostIpAddress\(Landroid/content/Context;\)Ljava/lang/String;.*?^\.end method")
-replacement = """.method public static getHostIpAddress(Landroid/content/Context;)Ljava/lang/String;
-    .locals 1
-    const-string v0, "0.0.0.0"
-    return-object v0
-.end method"""
-s, n = method.subn(lambda _: replacement, s)
-if n != 1:
-    raise SystemExit(f"Expected one getHostIpAddress method, found {n}")
-ANDROID_UTILS.write_text(s)
-print("Restored 0.0.0.0 for local socket binding; outbound Quest host remains discovered separately.")
-
 s = MAIN.read_text()
-
-# The Connect button should open the pairing form immediately, not require a
-# failed connection followed by a rapid second click.
-click = re.compile(r"(?ms)^\.method public lambda\$wireButtons\$0\(Landroid/view/View;\)V.*?^\.end method")
-replacement = """.method public lambda$wireButtons$0(Landroid/view/View;)V
-    .locals 1
-    invoke-direct {p0}, Ldev/delta/quest/MainActivity;->showCustomConnectionDialog()V
-    return-void
-.end method"""
-s, n = click.subn(lambda _: replacement, s)
-if n != 1:
-    raise SystemExit(f"Expected one Connect button click handler, found {n}")
-
-# Keep the failure hint consistent with the new single-tap Connect behavior.
-receiver = ROOT / "MainActivity$3.smali"
-rs = receiver.read_text()
-old_hint = r'\nDouble-click Connect for custom settings'
-new_hint = r'\nTap Connect to open pairing settings'
-if rs.count(old_hint) != 1:
-    raise SystemExit("Expected one stale double-click hint")
-receiver.write_text(rs.replace(old_hint, new_hint))
 
 # The slider callback existed but was never attached to a SeekBar. Add the
 # missing control in the Locomotion page and connect its existing listener.
@@ -141,19 +104,6 @@ if "longArmsSlider;->setProgress" not in body:
 s = s.replace('const-string v4, ". Connecting to 127.0.0.1:"',
               'const-string v4, ". ADB connection port: "')
 
-
-# Manual pairing retries must preserve the pairing port and six-digit code.
-# The old retries resent only the ADB port, overwriting the pairing request.
-custom = re.compile(r"(?ms)(^\.method private connectCustom\(IILjava/lang/String;\)V.*?)(^\.end method)")
-m = custom.search(s)
-if not m:
-    raise SystemExit("connectCustom() not found")
-body = m.group(1)
-retry = "    invoke-direct {p0, p1}, Ldev/delta/quest/MainActivity;->scheduleConnectionRetries(I)V"
-if body.count(retry) != 1:
-    raise SystemExit("Expected one retry call in connectCustom(); refusing to patch")
-body = body.replace(retry, "    # Manual pairing runs once with the complete code and both ports.")
-s = s[:m.start(1)] + body + s[m.end(1):]
 
 # Avoid rebuilding every menu control while the user drags the slider.
 slider_callback = re.compile(r"(?ms)^\.method public lambda\$longArmsSliderChange\(Landroid/widget/SeekBar;IZ\)V.*?^\.end method")
