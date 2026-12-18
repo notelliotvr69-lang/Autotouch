@@ -188,7 +188,7 @@ print("Removed animated starfield and old RGB/preset theme logic; custom picker 
 def replace_method(name, signature, body):
     global s
     # Match the exact private smali method declaration and its real terminator.
-    pattern = re.compile(r"(?ms)^\\.method private " + re.escape(name + signature) + r".*?^\\.end method")
+    pattern = re.compile(r"(?ms)^\.method private " + re.escape(name + signature) + r".*?^\.end method")
     s, count = pattern.subn(lambda _: body, s)
     if count != 1:
         raise SystemExit(f"Expected one {name}{signature}, found {count}")
