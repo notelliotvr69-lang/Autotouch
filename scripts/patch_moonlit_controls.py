@@ -134,7 +134,7 @@ s = s.replace('    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTextSi
 # Connect must open the pairing dialog on the first tap. The stock first-tap
 # path starts the foreground ADB service before the user can enter pairing
 # details, which is the observed crash path on the affected build.
-connect_click = re.compile(r"(?ms)^\\.method public lambda\\$wireButtons\\$0\\(Landroid/view/View;\\)V.*?^\\.end method")
+connect_click = re.compile(r"(?ms)^\.method public lambda\$wireButtons\$0\(Landroid/view/View;\)V.*?^\.end method")
 connect_dialog = """.method public lambda$wireButtons$0(Landroid/view/View;)V
     .locals 0
     invoke-direct {p0}, Ldev/delta/quest/MainActivity;->showCustomConnectionDialog()V
