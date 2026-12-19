@@ -1,4 +1,4 @@
-name: Build Moonlit Mobile
+name: Build Moonlit Mobile (original + 0.0.0.0)
 
 on:
   workflow_dispatch:
@@ -7,11 +7,7 @@ on:
     paths:
       - "MoonlitV2.apk"
       - ".github/workflows/decompile-moonlit.yml"
-      - "scripts/patch_moonlit_cross_device.py"
-      - "scripts/patch_moonlit_controls.py"
-      - "scripts/patch_moonlit_performance.py"
-      - "scripts/patch_moonlit_long_arms.py"
-      - "scripts/MoonlitColorPicker.java"
+      - "scripts/patch_moonlit_host.py"
 
 permissions:
   contents: write
@@ -20,7 +16,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout original Moonlit APK
         uses: actions/checkout@v4
 
       - name: Set up Java
@@ -29,106 +25,28 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Decode APK with apktool
+      - name: Decode original APK
         run: |
           set -euo pipefail
           curl -L --fail --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o /tmp/apktool.jar
           java -jar /tmp/apktool.jar d -f MoonlitV2.apk -o apktool-decoded
 
-      - name: Export original ADB backend and Long Arms source
+      - name: Replace 127.0.0.1 with 0.0.0.0 only
         run: |
           set -euo pipefail
-          mkdir -p /tmp/moonlit-original/quest /tmp/moonlit-original/adb
-          cp apktool-decoded/smali_classes4/dev/delta/quest/AdbManager.smali /tmp/moonlit-original/quest/
-          cp apktool-decoded/smali_classes4/dev/delta/quest/AdbManager\$OcularManager.smali /tmp/moonlit-original/quest/
-          cp apktool-decoded/smali_classes4/dev/delta/quest/DeltaService.smali /tmp/moonlit-original/quest/
-          cp apktool-decoded/smali_classes4/dev/delta/quest/MainActivity.smali /tmp/moonlit-original/quest/
-          mkdir -p /tmp/moonlit-original/adb/android
-          cp apktool-decoded/smali_classes4/io/github/muntashirakon/adb/android/*.smali /tmp/moonlit-original/adb/android/
-          for d in apktool-decoded/smali*/io/github/muntashirakon/adb; do
-            if [ -d "$d" ]; then
-              find "$d" -maxdepth 1 -type f -name '*.smali' -exec cp {} /tmp/moonlit-original/adb/ \;
-            fi
-          done
-          cd /tmp
-          zip -qr moonlit-original-source.zip moonlit-original
-      - name: Upload original source diagnostics
-        uses: actions/upload-artifact@v4
-        with:
-          name: Moonlit-Original-Source
-          path: /tmp/moonlit-original-source.zip
-          retention-days: 3
+          python3 scripts/patch_moonlit_host.py
 
-      - name: Patch Moonlit cross-device ADB
-        run: |
-          set -euo pipefail
-          python3 scripts/patch_moonlit_cross_device.py
-          python3 scripts/patch_moonlit_controls.py
-          grep -n -A3 -B2 'mAdbDaemonDiscoveredListener' apktool-decoded/smali_classes4/io/github/muntashirakon/adb/android/AdbMdns.smali | tail -n 12
-
-      - name: Disable Pull Mod command
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("apktool-decoded/smali_classes4/dev/delta/quest/DeltaService.smali")
-          s = p.read_text()
-          commands = [
-              r'''    const-string v4, "setprop debug.oculus.headlock 1; i=1; while [ $i -lt 5 ]; do setprop debug.oculus.headlock.translation.z -$(awk -v i=$i \'BEGIN {print i * 0.5}\'); i=$((i + 1)); done; setprop debug.oculus.headlock.translation.z 999999; setprop debug.oculus.headlock 0"''',
-              r'''    const-string v4, "setprop debug.oculus.headlock 1; setprop debug.oculus.headlock.translation.z -0.5; setprop debug.oculus.headlock.translation.z -1.0; setprop debug.oculus.headlock.translation.z -1.5; setprop debug.oculus.headlock.translation.z -2.0; setprop debug.oculus.headlock.translation.z 999999; setprop debug.oculus.headlock 0"'''
-          ]
-          found = [cmd for cmd in commands if s.count(cmd) == 1]
-          if len(found) != 1:
-              raise SystemExit(f"Expected exactly one known Pull Mod command, found {len(found)}; refusing to build.")
-          p.write_text(s.replace(found[0], '    const-string v4, "true"'))
-          print("Disabled Pull Mod command execution.")
-          PY
-          grep -n 'const-string v4, "true"' apktool-decoded/smali_classes4/dev/delta/quest/DeltaService.smali
-
-      - name: Remove animated starfield and RGB cycling
-        run: |
-          set -euo pipefail
-          python3 scripts/patch_moonlit_performance.py
-          python3 scripts/patch_moonlit_long_arms.py
-
-      - name: Export patched source for connection and UI diagnostics
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/moonlit-diagnostics
-          cp -a apktool-decoded/smali_classes4/dev/delta/quest /tmp/moonlit-diagnostics/
-          cp -a apktool-decoded/smali_classes4/io/github/muntashirakon/adb /tmp/moonlit-diagnostics/adb-library
-          cp -a apktool-decoded/res/layout /tmp/moonlit-diagnostics/layouts
-          cp -a apktool-decoded/res/xml /tmp/moonlit-diagnostics/xml 2>/dev/null || true
-          cd /tmp
-          zip -qr moonlit-source-diagnostics.zip moonlit-diagnostics
-      - name: Upload source diagnostics
-        uses: actions/upload-artifact@v4
-        with:
-          name: Moonlit-Source-Diagnostics
-          path: /tmp/moonlit-source-diagnostics.zip
-          retention-days: 3
-
-      - name: Set up Android build tools
-        uses: android-actions/setup-android@v3
-        with:
-          packages: "platforms;android-35 build-tools;35.0.0"
-
-      - name: Compile custom colour picker
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/moonlit-picker-classes /tmp/moonlit-picker-dex
-          javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d /tmp/moonlit-picker-classes scripts/MoonlitColorPicker.java
-          mapfile -t CLASS_FILES < <(find /tmp/moonlit-picker-classes -name '*.class' -print)
-          "$ANDROID_HOME/build-tools/35.0.0/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output /tmp/moonlit-picker-dex "${CLASS_FILES[@]}"
-          cp /tmp/moonlit-picker-dex/classes.dex apktool-decoded/classes5.dex
-          test -s apktool-decoded/classes5.dex
-
-      - name: Rebuild APK
+      - name: Rebuild original Moonlit APK
         run: |
           set -euo pipefail
           java -jar /tmp/apktool.jar b apktool-decoded -o MoonlitV2-patched-unsigned.apk
 
       - name: Align and sign APK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-35 build-tools;35.0.0"
+
+      - name: Sign APK
         run: |
           set -euo pipefail
           BT="$ANDROID_HOME/build-tools/35.0.0"
@@ -138,7 +56,7 @@ jobs:
           "$BT/apksigner" verify --verbose Moonlit-Mobile.apk
           sha256sum Moonlit-Mobile.apk
 
-      - name: Upload test APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Moonlit-Mobile
@@ -150,8 +68,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: moonlit-mobile-latest
-          name: Moonlit Mobile latest test build
-          body: "Latest automated Moonlit Mobile test build. The APK is signed with a generated test key."
+          name: Moonlit Mobile (original + 0.0.0.0)
+          body: "Original Moonlit APK with only the requested 127.0.0.1 to 0.0.0.0 replacement."
           files: Moonlit-Mobile.apk
           overwrite_files: true
           make_latest: true
