@@ -1,4 +1,4 @@
-name: Build Moonlit Mobile (original + 0.0.0.0 + performance)
+name: Build Moonlit Mobile (original + 0.0.0.0 safe rollback)
 
 on:
   workflow_dispatch:
@@ -8,8 +8,6 @@ on:
       - "MoonlitV2.apk"
       - ".github/workflows/decompile-moonlit.yml"
       - "scripts/patch_moonlit_host.py"
-      - "scripts/patch_moonlit_performance.py"
-      - "scripts/MoonlitColorPicker.java"
 
 permissions:
   contents: write
@@ -27,38 +25,18 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Decode original APK
+      - name: Decode original Moonlit APK
         run: |
           set -euo pipefail
           curl -L --fail --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o /tmp/apktool.jar
           java -jar /tmp/apktool.jar d -f MoonlitV2.apk -o apktool-decoded
 
-      - name: Preserve cross-device host setting
+      - name: Preserve existing cross-device host setting only
         run: |
           set -euo pipefail
           python3 scripts/patch_moonlit_host.py
 
-      - name: Apply menu-only performance optimizations
-        run: |
-          set -euo pipefail
-          python3 scripts/patch_moonlit_performance.py
-
-      - name: Set up Android build tools
-        uses: android-actions/setup-android@v3
-        with:
-          packages: "platforms;android-35 build-tools;35.0.0"
-
-      - name: Compile existing custom colour picker
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/moonlit-picker-classes /tmp/moonlit-picker-dex
-          javac -source 8 -target 8 -classpath "$ANDROID_HOME/platforms/android-35/android.jar" -d /tmp/moonlit-picker-classes scripts/MoonlitColorPicker.java
-          mapfile -t CLASS_FILES < <(find /tmp/moonlit-picker-classes -name '*.class' -print)
-          "$ANDROID_HOME/build-tools/35.0.0/d8" --lib "$ANDROID_HOME/platforms/android-35/android.jar" --output /tmp/moonlit-picker-dex "${CLASS_FILES[@]}"
-          cp /tmp/moonlit-picker-dex/classes.dex apktool-decoded/classes5.dex
-          test -s apktool-decoded/classes5.dex
-
-      - name: Rebuild original Moonlit APK
+      - name: Rebuild original Moonlit APK without UI or performance patches
         run: |
           set -euo pipefail
           java -jar /tmp/apktool.jar b apktool-decoded -o MoonlitV2-patched-unsigned.apk
@@ -76,7 +54,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Moonlit-Mobile
+          name: Moonlit-Mobile-Safe
           path: Moonlit-Mobile.apk
           if-no-files-found: error
           retention-days: 14
@@ -85,8 +63,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: moonlit-mobile-latest
-          name: Moonlit Mobile (original + 0.0.0.0 + performance)
-          body: "Original Moonlit APK with the existing cross-device host setting preserved and menu-only performance optimizations. Listen and Connect behavior is unchanged."
+          name: Moonlit Mobile (original + 0.0.0.0 safe rollback)
+          body: "Original Moonlit APK rebuilt with only the existing 0.0.0.0 host setting preserved. No Listen, Connect, ADB, UI, colour-picker, or performance patches."
           files: Moonlit-Mobile.apk
           overwrite_files: true
           make_latest: true
