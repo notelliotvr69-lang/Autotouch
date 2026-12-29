@@ -1,33 +1,115 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808"><meta name="description" content="Direct APK downloads.">
-<title>Downloads</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Upload a ZIP archive and get a shareable download link.">
+<title>File Drop</title>
 <style>
-:root{color-scheme:dark;--bg:#080808;--panel:#151515;--line:#303030;--text:#f5f5f5;--muted:#aaa;--accent:#ff8c00}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#291600 0,transparent 42%),var(--bg);color:var(--text);font:16px system-ui,Segoe UI,sans-serif;padding:26px}
-main{max-width:900px;margin:auto}.brand{display:flex;align-items:center;gap:16px;margin:34px 0 28px}.logo{display:grid;place-items:center;width:60px;height:60px;border:2px solid var(--accent);border-radius:15px;background:#111;color:var(--accent);font-size:27px;font-weight:900}
-h1{font-size:clamp(2.7rem,8vw,4.8rem);letter-spacing:-.06em;line-height:1;margin:0}.eyebrow{color:var(--accent);font-size:.8rem;font-weight:900;letter-spacing:.18em;margin-top:7px}.muted{color:var(--muted)}
-.panel{background:var(--panel);border:1px solid #343434;border-radius:18px;padding:24px;margin:16px 0}.files{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.file{background:#1d1d1d;border:1px solid #383838;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.file h2{font-size:1.08rem;margin:0;overflow-wrap:anywhere}.file p{font-size:.9rem;margin:0;color:var(--muted)}
-.mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#39200f;color:var(--accent);font-weight:900}
-a.button{display:inline-block;text-align:center;background:var(--accent);color:#100a04;text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:900;margin-top:auto}
-a.button:hover{filter:brightness(1.1)}.zip{border-color:#754000;background:linear-gradient(145deg,#25180e,#171717)}
-.notice{border-left:4px solid var(--accent);background:#21180d;padding:13px 16px;border-radius:8px;color:#ffd5a6}
-footer{color:#777;font-size:12px;text-align:center;padding:18px}
-@media(max-width:650px){body{padding:16px}.files{grid-template-columns:1fr}.brand{margin-top:14px}}
-</style></head>
-<body><main>
-<header class="brand"><div class="logo">DL</div><div><h1>Downloads</h1><div class="eyebrow">DIRECT FILES · ANDROID</div><div class="muted">Choose an APK or grab the complete ZIP.</div></div></header>
+:root{color-scheme:dark;--bg:#090909;--panel:#151515;--line:#333;--text:#f5f5f5;--muted:#aaa;--orange:#ff8c00}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px;background:radial-gradient(ellipse at 50% -10%,#39200b 0,transparent 48%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center}
+main{width:min(100%,620px)}
+header{text-align:center;margin:0 0 26px}
+.logo{width:58px;height:58px;margin:0 auto 16px;border:2px solid var(--orange);border-radius:17px;display:grid;place-items:center;color:var(--orange);font-size:26px;font-weight:900}
+h1{font-size:clamp(2.5rem,10vw,4rem);letter-spacing:-.06em;line-height:1;margin:0}
+header p{color:var(--muted);margin:12px 0 0}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,#191919,#111);border-radius:22px;padding:24px;box-shadow:0 18px 70px #0008}
+.drop{border:2px dashed #5b4936;border-radius:16px;padding:30px 18px;text-align:center;background:#100e0b;transition:.15s}
+.drop.active{border-color:var(--orange);background:#21170d}
+.fileicon{font-size:34px;color:var(--orange);margin-bottom:8px}
+.drop strong{display:block;font-size:1.1rem}
+.drop p{margin:8px 0 18px;color:var(--muted);font-size:.9rem}
+input[type=file]{display:none}
+button,.pick{border:0;border-radius:11px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer}
+.pick,.upload{background:var(--orange);color:#160d04}
+.upload{width:100%;margin-top:16px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.selected{margin:14px 2px 0;color:#ddd;font-size:.9rem;overflow-wrap:anywhere}
+.progress-wrap{height:9px;border-radius:99px;background:#303030;overflow:hidden;margin-top:18px;display:none}
+.progress{height:100%;width:0;background:var(--orange);transition:width .12s}
+.status{margin-top:16px;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.result{display:none;margin-top:18px;padding:16px;border:1px solid #57401f;border-radius:13px;background:#20170d}
+.result strong{display:block;margin-bottom:8px;color:#ffc47a}
+.result a{color:#ffb45b;overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.secondary{background:#292929;color:#fff}
+.note{font-size:.8rem;color:#888;line-height:1.5;margin:18px 2px 0}
+@media(max-width:480px){body{padding:15px}.panel{padding:16px}.drop{padding:24px 12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">↑</div><h1>File Drop</h1><p>Upload a ZIP and get a shareable GoFile link.</p></header>
 <section class="panel">
-<div class="files">
-<article class="file zip"><div class="mark">ZIP</div><h2>APK Bundle</h2><p>Both Android packages in one archive.</p><a class="button" href="./downloads/apks-bundle.zip">Download ZIP</a></article>
-<article class="file"><div class="mark">APK</div><h2>KernelModding-Root.apk</h2><p>Android application package.</p><a class="button" href="./downloads/KernelModding-Root.apk">Download APK</a></article>
-<article class="file"><div class="mark">APK</div><h2>ZakoLauncher-1.0.8.apk</h2><p>Android application package.</p><a class="button" href="./downloads/ZakoLauncher-1.0.8.apk">Download APK</a></article>
+<div class="drop" id="drop">
+<div class="fileicon">▣</div>
+<strong>Choose your ZIP file</strong>
+<p>Pick the archive from your device. It uploads directly to GoFile.</p>
+<label class="pick" for="file">Choose ZIP</label>
+<input id="file" type="file" accept=".zip,application/zip">
+<div class="selected" id="selected">No file selected</div>
 </div>
+<button class="upload" id="upload" disabled>Upload to GoFile</button>
+<div class="progress-wrap" id="progressWrap"><div class="progress" id="progress"></div></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="result" id="result">
+<strong>Upload complete</strong>
+<a id="link" href="#" target="_blank" rel="noopener">Open your GoFile link</a>
+<div class="actions"><button class="secondary" id="copy" type="button">Copy link</button><button class="secondary" id="open" type="button">Open link</button></div>
+</div>
+<p class="note">Uploads create a shareable link. Anyone who has that link may be able to access the uploaded file, so only upload files you are allowed to share. This page does not ask for or store a GoFile account token.</p>
 </section>
-<section class="panel"><div class="notice">Only install APKs from sources you trust. If a download is unavailable, its file has not yet been published.</div></section>
-<footer>Downloads</footer>
-</main></body></html>
+</main>
+<script>
+const fileInput=document.getElementById('file');
+const drop=document.getElementById('drop');
+const uploadButton=document.getElementById('upload');
+const selected=document.getElementById('selected');
+const statusBox=document.getElementById('status');
+const progressWrap=document.getElementById('progressWrap');
+const progress=document.getElementById('progress');
+const result=document.getElementById('result');
+const link=document.getElementById('link');
+let chosen=null;
+function selectFile(file){
+  chosen=file||null;
+  result.style.display='none';
+  statusBox.textContent='';
+  if(!chosen){selected.textContent='No file selected';uploadButton.disabled=true;return;}
+  if(!chosen.name.toLowerCase().endsWith('.zip')){
+    chosen=null;selected.textContent='Please choose a .zip file.';uploadButton.disabled=true;return;
+  }
+  selected.textContent=chosen.name+' · '+(chosen.size/1024/1024).toFixed(1)+' MB';
+  uploadButton.disabled=false;
+}
+fileInput.addEventListener('change',()=>selectFile(fileInput.files[0]));
+['dragenter','dragover'].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.add('active')}));
+['dragleave','drop'].forEach(type=>drop.addEventListener(type,e=>{e.preventDefault();drop.classList.remove('active')}));
+drop.addEventListener('drop',e=>selectFile(e.dataTransfer.files[0]));
+document.getElementById('upload').addEventListener('click',()=>{
+  if(!chosen)return;
+  uploadButton.disabled=true;progressWrap.style.display='block';progress.style.width='0%';statusBox.textContent='Starting upload…';result.style.display='none';
+  const data=new FormData();data.append('file',chosen,chosen.name);
+  const xhr=new XMLHttpRequest();
+  xhr.open('POST','https://upload.gofile.io/uploadfile');
+  xhr.upload.onprogress=e=>{if(e.lengthComputable){const pct=Math.round(e.loaded/e.total*100);progress.style.width=pct+'%';statusBox.textContent='Uploading… '+pct+'%';}};
+  xhr.onload=()=>{
+    uploadButton.disabled=false;
+    try{
+      const response=JSON.parse(xhr.responseText);
+      if(xhr.status>=200&&xhr.status<300&&response.status==='ok'&&response.data&&response.data.downloadPage){
+        link.href=response.data.downloadPage;link.textContent=response.data.downloadPage;result.style.display='block';statusBox.textContent='Your ZIP is uploaded.';
+      }else{statusBox.textContent='GoFile could not complete the upload: '+(response.status||'unexpected response');}
+    }catch(e){statusBox.textContent='Could not read the upload response. Please try again.';}
+  };
+  xhr.onerror=()=>{uploadButton.disabled=false;statusBox.textContent='Upload connection failed. Check your connection and try again.';};
+  xhr.onabort=()=>{uploadButton.disabled=false;statusBox.textContent='Upload cancelled.';};
+  xhr.send(data);
+});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(link.href);statusBox.textContent='Link copied.';}catch(e){statusBox.textContent='Copy was blocked by your browser. Press and hold the link to copy it.';}});
+document.getElementById('open').addEventListener('click',()=>window.open(link.href,'_blank','noopener'));
+</script>
+</body>
+</html>
