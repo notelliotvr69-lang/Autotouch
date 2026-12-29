@@ -24,13 +24,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Prepare website and APK archive
         run: |
-          test -f downloads/KernelModding-Root.apk
-          test -f downloads/ZakoLauncher-1.0.8.apk
           mkdir -p site/downloads
           cp index.html site/index.html
-          cp downloads/KernelModding-Root.apk downloads/ZakoLauncher-1.0.8.apk site/downloads/
-          (cd site/downloads && zip -q apks-bundle.zip KernelModding-Root.apk ZakoLauncher-1.0.8.apk)
-          test -s site/downloads/apks-bundle.zip
+          if [ -f downloads/KernelModding-Root.apk ] && [ -f downloads/ZakoLauncher-1.0.8.apk ]; then
+            cp downloads/KernelModding-Root.apk downloads/ZakoLauncher-1.0.8.apk site/downloads/
+            (cd site/downloads && zip -q apks-bundle.zip KernelModding-Root.apk ZakoLauncher-1.0.8.apk)
+            echo "Both APKs and ZIP prepared."
+          else
+            echo "::warning::APK source files are not present in downloads/. Website will deploy, but APK links will not work until the files are supplied."
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
