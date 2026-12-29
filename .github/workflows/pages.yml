@@ -23,12 +23,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Prepare downloads bundle
+        run: |
+          mkdir -p site/downloads
+          cp -a index.html site/
+          if [ -d downloads ]; then cp -a downloads/. site/downloads/; fi
+          if [ -f downloads/KernelModding-Root.apk ] && [ -f downloads/ZakoLauncher-1.0.8.apk ]; then
+            (cd downloads && zip -q -j ../site/downloads/apks-bundle.zip KernelModding-Root.apk ZakoLauncher-1.0.8.apk)
+            echo "Created apks-bundle.zip"
+          else
+            echo "::warning::APK files are not both present in downloads/. The ZIP will be created automatically once both are committed there."
+          fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
