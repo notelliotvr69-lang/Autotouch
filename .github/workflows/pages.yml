@@ -1,4 +1,4 @@
-name: Deploy downloads site
+name: Deploy downloads website
 on:
   push:
     branches: [main]
@@ -12,7 +12,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: downloads-pages
   cancel-in-progress: true
 jobs:
   deploy:
@@ -21,25 +21,19 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Prepare downloads bundle
+      - uses: actions/checkout@v4
+      - name: Prepare website and APK archive
         run: |
+          test -f downloads/KernelModding-Root.apk
+          test -f downloads/ZakoLauncher-1.0.8.apk
           mkdir -p site/downloads
-          cp -a index.html site/
-          if [ -d downloads ]; then cp -a downloads/. site/downloads/; fi
-          if [ -f downloads/KernelModding-Root.apk ] && [ -f downloads/ZakoLauncher-1.0.8.apk ]; then
-            (cd downloads && zip -q -j ../site/downloads/apks-bundle.zip KernelModding-Root.apk ZakoLauncher-1.0.8.apk)
-            echo "Created apks-bundle.zip"
-          else
-            echo "::warning::APK files are not both present in downloads/. The ZIP will be created automatically once both are committed there."
-          fi
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Upload site
-        uses: actions/upload-pages-artifact@v3
+          cp index.html site/index.html
+          cp downloads/KernelModding-Root.apk downloads/ZakoLauncher-1.0.8.apk site/downloads/
+          (cd site/downloads && zip -q apks-bundle.zip KernelModding-Root.apk ZakoLauncher-1.0.8.apk)
+          test -s site/downloads/apks-bundle.zip
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: site
-      - name: Deploy to GitHub Pages
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
